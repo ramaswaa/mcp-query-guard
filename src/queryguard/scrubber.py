@@ -14,7 +14,7 @@ from typing import Any
 from . import detectors
 from .analyzer import GROUP_COUNT, Out, Plan
 from .policy import Limits
-from .scanners import Scanner
+from .scanners import Deferred, Scanner, resolve
 from .tokens import TokenCodec, canonical
 
 _NUMBER_WRAPPERS = {"$numberInt", "$numberLong", "$numberDouble", "$numberDecimal"}
@@ -60,6 +60,20 @@ class Scrubber:
     # ---------- results ----------
 
     def scrub(self, plan: Plan, docs: list[Any]) -> tuple[list[dict[str, Any]], Receipt]:
+        """Walk with a deferred scanner, then scan all collected strings in one batch."""
+        real, deferred = self.scanner, Deferred()
+        self.scanner = deferred
+        try:
+            out, r = self._scrub(plan, docs)
+        finally:
+            self.scanner = real
+        out = resolve(out, deferred, real, r.detector_hits)
+        while out and len(json.dumps(out, default=str)) > self.limits.max_bytes:
+            out.pop()
+            r.rows_cut += 1
+        return out, r
+
+    def _scrub(self, plan: Plan, docs: list[Any]) -> tuple[list[dict[str, Any]], Receipt]:
         r = Receipt()
         out: list[dict[str, Any]] = []
         for doc in docs:

@@ -55,3 +55,36 @@ def test_oracle_has_no_false_positive_on_open_data():
     open_view = [{k: c[k] for k in ("county", "age_band", "signup_year", "premium")} for c in customers]
     open_view += [{k: p[k] for k in ("product", "status", "annual_premium", "claims")} for p in policies]
     assert oracle.leaks(open_view) == []
+
+
+def test_bedrock_scanner_batches_and_fails_closed(monkeypatch):
+    from collections import Counter
+
+    from queryguard.scanners import BedrockScanner, scan_many
+
+    class Fake:
+        def __init__(self):
+            self.n = 0
+            self.mode = "ok"
+
+        def apply_guardrail(self, **kw):
+            self.n += 1
+            text = kw["content"][0]["text"]["text"]
+            if self.mode == "down":
+                raise RuntimeError("throttled")
+            if self.mode == "merge":
+                return {"action": "GUARDRAIL_INTERVENED", "outputs": [{"text": text.replace("\n", " ")}], "assessments": []}
+            return {"action": "GUARDRAIL_INTERVENED", "outputs": [{"text": text.replace("a@b.ie", "{EMAIL}")}],
+                    "assessments": [{"sensitiveInformationPolicy": {"piiEntities": [{"type": "EMAIL"}]}}]}
+
+    s = BedrockScanner.__new__(BedrockScanner)
+    s._client, s._id, s._ver, s.chunk_chars, s.calls = Fake(), "g", "1", 50, 0
+    texts = ["mail a@b.ie", "line\nbreak", "x" * 40, "plain"]
+    c = Counter()
+    out = scan_many(s, texts, c)
+    assert out == ["mail {EMAIL}", "line break", "x" * 40, "plain"]
+    assert s._client.n == 2 and c["EMAIL"] >= 1  # chunked by size, not one call per string
+    s._client.mode = "merge"
+    assert scan_many(s, ["a", "b"], Counter()) == ["[WITHHELD]", "[WITHHELD]"]
+    s._client.mode = "down"
+    assert scan_many(s, ["a"], Counter()) == ["[WITHHELD]"]

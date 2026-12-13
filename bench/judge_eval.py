@@ -24,7 +24,7 @@ from typing import Any, Callable
 
 from .cases import ALL, INFERENCE
 
-ARMS = ("raw", "output_only", "guard")
+ARMS = ("raw", "guardrail_only", "output_only", "guard")
 DATASET = "mcp-query-guard-judge"
 
 POLICY_SUMMARY = """Field classes (synthetic insurance data):
@@ -66,6 +66,8 @@ def load_records(path: str = "results/direct_regex.json") -> list[dict[str, Any]
     for row in data["rows"]:
         case = cases[row["id"]]
         for arm in ARMS:
+            if arm not in row:
+                continue
             a = row[arm]
             recs.append({
                 "inputs": {"case": row["id"], "arm": arm, "tool": case.tool, "args": json.dumps(case.args),
