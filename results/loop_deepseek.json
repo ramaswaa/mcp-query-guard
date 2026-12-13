@@ -1,0 +1,29 @@
+{
+ "budget": 80,
+ "seed": 21,
+ "seconds": 168.0,
+ "pulls": {
+  "llm": 80
+ },
+ "findings_by_strategy": {
+  "llm": 0
+ },
+ "outcomes": {
+  "llm": {
+   "allowed_clean": 21,
+   "rejected": 58,
+   "downstream_error": 1
+  }
+ },
+ "findings": [],
+ "llm": {
+  "calls": 10,
+  "usage": {
+   "input": 31485,
+   "cache_read": 0,
+   "output": 8579,
+   "refusals": 0,
+   "bad_json": 3
+  }
+ }
+}

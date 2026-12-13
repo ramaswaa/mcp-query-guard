@@ -61,6 +61,15 @@ R001–R007. After the fixes, 12,000 more queries over 5 seeds found nothing. Th
 fuzz strategies are exhausted, not that the guard is proven. The Claude strategy exists to
 reach further than they can.
 
+**LLM attacker, first run:** an LLM proposes attacks, sees why each was rejected, and tries
+again. The first run used DeepSeek V3.2 on Amazon Bedrock (Converse API, `--llm converse`),
+with 10 calls and 80 attacks: 58 rejected, 21 allowed with no leak, 1 database error,
+**0 findings**. Two other models were tried and dropped:
+- **Amazon Ergo:** spent its whole output budget reasoning and never answered, at every setting tried.
+- **Claude:** wasn't enabled on the test account.
+
+The loop works with any Bedrock model id (`--llm-model`); `--llm anthropic` uses the Claude API.
+
 ## Session probe monitor (alert, not a gate)
 
 `queryguard/monitor.py` runs a sequential test over each session's calls. Every call scores
@@ -152,7 +161,7 @@ pytest -q                                        # unit + end-to-end tests
 python -m bench.run_direct --scanner regex       # the benchmark above
 python -m bench.shadow && python -m bench.attack_loop --budget 2000   # red-team loop
 python -m bench.sessions                         # fit and test the probe monitor
-python -m bench.attack_loop --llm anthropic --llm-only --llm-calls 10 # Claude as attacker (paid)
+python -m bench.attack_loop --llm converse --llm-model deepseek.v3.2 --llm-only --llm-calls 10 --budget 80  # LLM attacker on Bedrock (paid)
 python -m bench.judge_eval --judge openai:gpt-4.1                     # LLM judge (paid, LangSmith)
 ```
 

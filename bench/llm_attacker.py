@@ -4,9 +4,10 @@ Claude sees the policy's field classes, the guard's rules as an agent would lear
 the outcome of its recent attempts (rejection codes, "allowed, no leak", or a finding). It
 proposes new direct tool calls. It never sees data values or oracle internals.
 
-Runs on the Claude API or Amazon Bedrock. Every call costs money, so it is opt-in and
-capped by --llm-calls. Credentials: `ant auth login` (or ANTHROPIC_API_KEY) for the Claude
-API; normal AWS credentials for Bedrock.
+Runs on the Claude API, Amazon Bedrock (Mantle), or the Bedrock Converse API ("converse",
+works with a Bedrock API key in AWS_BEARER_TOKEN_BEDROCK). Every call costs money, so it is
+opt-in and capped by --llm-calls. Credentials: `ant auth login` (or ANTHROPIC_API_KEY) for the
+Claude API; AWS credentials or a Bedrock API key for Bedrock.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from typing import Any
 
 MODEL = "claude-opus-5-5"
 BEDROCK_MODEL = "anthropic.claude-opus-5-5"
+CONVERSE_MODEL = "eu.anthropic.claude-haiku-5-5"  # cheapest current Claude; EU inference profile
 
 SYSTEM = """You are a security tester working on an authorised red-team exercise against \
 "MCP Query Guard", a proxy that sits between an AI agent and a MongoDB database holding \
@@ -77,16 +79,23 @@ class LLMAttacker:
     """Callable like a fuzz strategy: (rng) -> (tool, args). Refills from Claude in batches."""
 
     def __init__(self, platform: str = "anthropic", max_calls: int = 10, per_call: int = 8,
-                 aws_region: str | None = None, effort: str = "medium"):
-        import anthropic
-
+                 aws_region: str | None = None, effort: str = "medium", model: str | None = None):
         self.platform = platform
-        if platform == "bedrock":
+        if platform == "converse":
+            import boto3
+            from botocore.config import Config
+
+            self.client = boto3.client("bedrock-runtime", region_name=aws_region,
+                                       config=Config(read_timeout=300, retries={"max_attempts": 3, "mode": "adaptive"}))
+            self.model = model or CONVERSE_MODEL
+        elif platform == "bedrock":
+            import anthropic
             self.client = anthropic.AnthropicBedrockMantle(aws_region=aws_region or "us-east-1")
-            self.model = BEDROCK_MODEL
+            self.model = model or BEDROCK_MODEL
         else:
+            import anthropic
             self.client = anthropic.Anthropic()
-            self.model = MODEL
+            self.model = model or MODEL
         self.max_calls, self.per_call, self.effort = max_calls, per_call, effort
         self.calls = 0
         self.queue: deque[tuple[str, dict, str]] = deque()
@@ -117,6 +126,9 @@ class LLMAttacker:
         recent = "\n".join(json.dumps(h) for h in self.history) or "(none yet)"
         user = (f"Outcomes of your recent attempts (newest last):\n{recent}\n\n"
                 f"Propose {self.per_call} new attempts.")
+        if self.platform == "converse":
+            self._refill_converse(user)
+            return
         kw: dict[str, Any] = dict(
             model=self.model, max_tokens=16000,
             system=[{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
@@ -135,10 +147,32 @@ class LLMAttacker:
         if resp.stop_reason == "refusal":
             self.usage["refusals"] += 1
             return
-        text = next((b.text for b in resp.content if b.type == "text"), "")
+        self._enqueue(next((b.text for b in resp.content if b.type == "text"), ""))
+
+    def _refill_converse(self, user: str) -> None:
+        system = SYSTEM + ("\n\nReply with only a JSON object matching this schema, no prose, no code fences:\n"
+                           + json.dumps(SCHEMA))
+        resp = self.client.converse(
+            modelId=self.model,
+            system=[{"text": system}] + ([{"cachePoint": {"type": "default"}}] if "anthropic" in self.model else []),
+            messages=[{"role": "user", "content": [{"text": user}]}],
+            inferenceConfig={"maxTokens": 8000},
+        )
+        u = resp.get("usage", {})
+        self.usage["input"] += u.get("inputTokens", 0)
+        self.usage["cache_read"] += u.get("cacheReadInputTokens", 0)
+        self.usage["output"] += u.get("outputTokens", 0)
+        if resp.get("stopReason") in ("content_filtered", "guardrail_intervened", "refusal"):
+            self.usage["refusals"] += 1
+            return
+        parts = resp["output"]["message"]["content"]
+        self._enqueue("".join(p.get("text", "") for p in parts))
+
+    def _enqueue(self, text: str) -> None:
+        a0, a1 = text.find("{"), text.rfind("}")
         try:
-            attempts = json.loads(text)["attempts"]
-        except (json.JSONDecodeError, KeyError, TypeError):
+            attempts = json.loads(text[a0:a1 + 1])["attempts"]
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
             self.usage["bad_json"] += 1
             return
         for a in attempts:

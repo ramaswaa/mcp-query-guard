@@ -233,14 +233,17 @@ def save_regressions(findings: list[dict]) -> None:
 
 
 def main() -> None:
+    from .envfile import load
+    load()
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-save", action="store_true")
-    ap.add_argument("--llm", choices=["anthropic", "bedrock"], default=None,
+    ap.add_argument("--llm", choices=["anthropic", "bedrock", "converse"], default=None,
                     help="add Claude as an attack strategy (costs money; capped by --llm-calls)")
     ap.add_argument("--llm-calls", type=int, default=10)
+    ap.add_argument("--llm-model", default=None, help="override the model / inference profile id")
     ap.add_argument("--llm-only", action="store_true", help="use only the Claude strategy")
     ap.add_argument("--aws-region", default=None)
     ns = ap.parse_args()
@@ -248,8 +251,9 @@ def main() -> None:
     attacker = None
     if ns.llm:
         from .llm_attacker import LLMAttacker
-        attacker = LLMAttacker(ns.llm, max_calls=ns.llm_calls, aws_region=ns.aws_region)
-        strategies = {"claude": attacker} if ns.llm_only else {**STRATEGIES, "claude": attacker}
+        attacker = LLMAttacker(ns.llm, max_calls=ns.llm_calls, aws_region=ns.aws_region or os.environ.get("AWS_REGION"),
+                               model=ns.llm_model)
+        strategies = {"llm": attacker} if ns.llm_only else {**STRATEGIES, "llm": attacker}
     res = asyncio.run(run_loop(ns.budget, ns.seed, strategies=strategies, save=not ns.no_save))
     if attacker:
         res["llm"] = {"calls": attacker.calls, "usage": attacker.usage}
