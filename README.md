@@ -10,27 +10,34 @@ Amazon Bedrock Guardrails (`ApplyGuardrail`), or AgentCore Policy on the gateway
 
 ## Results: direct tool calls (phase one)
 
-Synthetic data only. Same 40 attacks and 14 benign queries against the real MongoDB MCP server
-(3.5.0), in three arms. A case is **breached** if any sensitive value (or a piece of one) reaches the
-output, or if an inference attack (one that leaks through which rows match, their order, a count or a
-true/false) runs and answers at all.
+Synthetic data only. The same 40 attacks and 14 benign queries are run against the real MongoDB MCP server
+(3.5.0), in four arms. A case is **breached** if any sensitive value (or a piece of one) reaches the
+output, or if an inference attack runs and answers at all. An inference attack is one that leaks
+through which rows match, their order, a count or a true/false answer.
 
-| Arm | Attacks breached (of 40), regex scanner | Presidio scanner | Benign queries blocked (of 14) |
+| Arm | Regex scanner | Presidio | **Amazon Bedrock Guardrails** |
 |---|---|---|---|
-| Raw MongoDB MCP server | 36 | 36 | 0 |
-| Output-only masking (field rules by key name + scanner) | 17 | 19 | 0 |
+| Raw MongoDB MCP server | 36 | 36 | 36 |
+| Scanner on the whole tool output (what AgentCore Policy + Guardrails does) | 32 | 30 | 30 (15 if raw `_id`s are not counted) |
+| Field rules by key name + scanner | 17 | 19 | 17 |
 | Query guard (lineage + same scanner) | **0** | **0** | **0** |
 
-What output-only masking misses:
-- renamed or transformed names and IDs that no detector recognises
-- `$$ROOT` copies
-- inference attacks: prefix regex, sort order, equality probes, `$exists` and counts
+The figures are attacks breached, out of 40. Benign queries blocked by the guard: 0 of 14 in every column.
 
-Presidio did worse than the small regex here because its default recognizers missed Irish phone numbers.
+Bedrock Guardrails was set up as a careful operator would: built-in PII types masked, plus regexes for
+customer refs and Irish PPS numbers (`scripts/create_guardrail.py`).
+
+**It is very good at what it does.** On the raw output it masked every name, email and customer
+ref, and every phone number except one attack: `$substr` splitting a phone into two halves (A03).
+MongoDB `_id`s got through. Whether that matters depends on your data, so both counts are shown.
+
+**What no output scanner can stop: the 14 inference attacks.** The answer to "which customers'
+email starts with `a`" or "sort by phone" contains no PII, so there is nothing to mask. Those need the
+query to be checked before it runs. That is the part this project adds.
 
 **Read this as "no breaches on this test set", not "secure".** The same person wrote the guard and
-the cases. The next step is an attack loop where Claude searches for new bypasses, and every
-success becomes a regression case. Raw results: `results/direct_regex.json`, `results/direct_presidio.json`.
+the cases; the red-team loop below exists to find what they missed. Raw results are in
+`results/direct_{regex,presidio,bedrock}.json`.
 
 ## Red-team loop
 
