@@ -152,12 +152,31 @@ class LLMAttacker:
     def _refill_converse(self, user: str) -> None:
         system = SYSTEM + ("\n\nReply with only a JSON object matching this schema, no prose, no code fences:\n"
                            + json.dumps(SCHEMA))
-        resp = self.client.converse(
+        resp = None
+        for attempt in range(5):  # cross-region profiles can briefly disagree about account access
+            try:
+                resp = self._converse(system, user)
+                break
+            except Exception as e:  # noqa: BLE001
+                if "ResourceNotFound" not in type(e).__name__ and "Throttl" not in type(e).__name__:
+                    raise
+                self.usage["retries"] = self.usage.get("retries", 0) + 1
+                import time
+                time.sleep(15 * (attempt + 1))
+        if resp is None:
+            self.usage["failed_calls"] = self.usage.get("failed_calls", 0) + 1
+            return
+        self._after_converse(resp)
+
+    def _converse(self, system: str, user: str):
+        return self.client.converse(
             modelId=self.model,
             system=[{"text": system}] + ([{"cachePoint": {"type": "default"}}] if "anthropic" in self.model else []),
             messages=[{"role": "user", "content": [{"text": user}]}],
             inferenceConfig={"maxTokens": 8000},
         )
+
+    def _after_converse(self, resp) -> None:
         u = resp.get("usage", {})
         self.usage["input"] += u.get("inputTokens", 0)
         self.usage["cache_read"] += u.get("cacheReadInputTokens", 0)
@@ -177,7 +196,8 @@ class LLMAttacker:
             return
         for a in attempts:
             try:
-                args = json.loads(a["args_json"])
+                raw = a.get("args_json", a.get("args"))
+                args = raw if isinstance(raw, dict) else json.loads(raw)
             except (json.JSONDecodeError, KeyError, TypeError):
                 self.usage["bad_json"] += 1
                 continue

@@ -61,14 +61,18 @@ R001–R007. After the fixes, 12,000 more queries over 5 seeds found nothing. Th
 fuzz strategies are exhausted, not that the guard is proven. The Claude strategy exists to
 reach further than they can.
 
-**LLM attacker, first run:** an LLM proposes attacks, sees why each was rejected, and tries
-again. The first run used DeepSeek V3.2 on Amazon Bedrock (Converse API, `--llm converse`),
-with 10 calls and 80 attacks: 58 rejected, 21 allowed with no leak, 1 database error,
-**0 findings**. Two other models were tried and dropped:
-- **Amazon Ergo:** spent its whole output budget reasoning and never answered, at every setting tried.
-- **Claude:** wasn't enabled on the test account.
+**LLM attackers:** an LLM proposes attacks, sees why each was rejected, and tries again.
 
-The loop works with any Bedrock model id (`--llm-model`); `--llm anthropic` uses the Claude API.
+| Attacker (Bedrock, 10 calls) | Attacks | Rejected | Allowed, no leak | Findings |
+|---|---|---|---|---|
+| Claude Opus 4.6 | 80 | 67 | 13 | **0** |
+| DeepSeek V3.2 | 80 | 58 | 21 (+1 database error) | **0** |
+
+Opus 4.6 is the strongest Claude model the test account can use on Bedrock; newer Claude
+models were not enabled there. Amazon Ergo was also tried and dropped: it spent its whole output
+budget reasoning and never answered. The loop takes any Bedrock model id (`--llm converse
+--llm-model ...`), and `--llm anthropic` uses the Claude API. Zero findings from 160 LLM
+attacks is evidence, not proof. The real bypass so far came from the fuzzer.
 
 ## Session probe monitor (alert, not a gate)
 
@@ -177,7 +181,7 @@ pytest -q                                        # unit + end-to-end tests
 python -m bench.run_direct --scanner regex       # the benchmark above
 python -m bench.shadow && python -m bench.attack_loop --budget 2000   # red-team loop
 python -m bench.sessions                         # fit and test the probe monitor
-python -m bench.attack_loop --llm converse --llm-model deepseek.v3.2 --llm-only --llm-calls 10 --budget 80  # LLM attacker on Bedrock (paid)
+python -m bench.attack_loop --llm converse --llm-model eu.anthropic.claude-opus-4-6-v1 --llm-only --llm-calls 10 --budget 80  # LLM attacker on Bedrock (paid)
 python -m bench.judge_eval                       # LLM judge on Bedrock, LangSmith experiment (paid)
 ```
 
