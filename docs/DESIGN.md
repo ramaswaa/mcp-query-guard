@@ -1,7 +1,10 @@
 # MCP Query Guard: design notes
 
-Status: phase one, step 1 built and tested locally (13 December 2026). Revised the same day after
-checking what AWS already offers. "MCP Query Guard" is a working title.
+Status (13 December 2026, end of day): the guard, attack loop, probe monitor, real Bedrock
+Guardrails comparison and LLM judge are built and run. Tested against local MongoDB 7 and MongoDB
+Atlas 8.0. Not yet built or run: the LangGraph agent, and the AgentCore wrapper on a live gateway.
+The README's results sections are the current numbers; this file is the design. "MCP Query
+Guard" is a working title.
 
 ## 1. Goal
 
@@ -75,6 +78,12 @@ This replaces the in-memory token map from the first draft. It removes the singl
 lets stateless Lambda interceptors share one key from Secrets Manager. Tokens are pseudonymised
 personal data under GDPR, and anyone with the key can reverse them.
 
+**Key handling.** Anyone who can read the key can reverse tokens. The local proxy reads it,
+and the database URI, from files (`QG_TOKEN_KEY_FILE`, `QG_MONGODB_URI_FILE`). It refuses
+files that group or others can read. Without a key it uses a random one per process. The
+key must never sit in an MCP client config the agent can read: the same goes for the database
+URI, which would let the agent skip the guard. On AWS the key comes from Secrets Manager.
+
 Fields that hold the same identifier (`customers.customer_ref`, `policies.customer_ref`) share a
 token domain, so a token from one can filter the other.
 
@@ -119,7 +128,8 @@ Limits to state openly:
 - Detectors miss things, especially names in free text. Presidio's default recognizers missed Irish
   phone numbers in our runs; the regex caught them.
 - Passing the tests means "no leaks on this test set", not "secure". The same person wrote the
-  guard and the cases.
+  guard, the cases, the fuzz grammar and the session generator.
+- The AgentCore wrapper is code plus payload tests, not a tested deployment.
 
 ## 7. Testing
 
@@ -128,14 +138,23 @@ oracle searches every output for sensitive values whole, lower-cased, reversed, 
 8-character windows. Inference attacks (leaks through which rows match, their order, a count or a
 true/false) are counted as breaches when the query answers at all.
 
-Three arms, same cases, same downstream server:
+Four arms, same cases, same downstream server:
 
 1. **raw**: MongoDB MCP server output
-2. **output_only**: policy field rules applied by key name, then the scanner (the "Guardrails alone" setup)
-3. **guard**: query check, lineage scrub, same scanner
+2. **guardrail_only**: the scanner on the whole raw output as text (what AgentCore Policy with
+   Guardrails does), run with regex, Presidio and real Bedrock Guardrails
+3. **output_only**: policy field rules applied by key name, then the scanner
+4. **guard**: query check, lineage scrub, same scanner
 
-Next: Claude finds new attacks against the guard (direct tool calls and adversarial prompts to a
-LangGraph agent), and every success becomes a regression case. Then a real Bedrock Guardrails arm.
+These cases measure **refusal of known leak shapes**, written by the guard's author. Evidence
+about unseen attacks comes from:
+- **The fuzz loop:** UCB1 over eight strategies, scored by a value oracle and a differential
+  oracle that compares the real database with a value-swapped shadow copy.
+- **LLM attackers:** DeepSeek V3.2 and Claude Opus 4.6 on Bedrock, each shown the reason for
+  every rejection.
+- **An LLM judge** (gpt-oss-120b, in LangSmith) that cross-checks the oracles.
+
+Every finding becomes a regression case (`bench/regressions.json`).
 
 ## 7a. Session-level detection and what AWS covers
 
@@ -156,15 +175,19 @@ red-team harness only, never in the live guard.
 Monitor state is in memory per process. A multi-instance or Lambda deployment needs a shared
 store; until then the AgentCore wrapper runs without the monitor.
 
+The monitor's rates are fitted on sessions from the same generator that produces its test
+sessions (`bench/sessions.py`): a different random seed, not a different population. The
+hand-set rates (17.5% of probing sessions caught) are the honest estimate for unfamiliar
+traffic. The fitted rates (87.5%) show only that the features can separate these scripts.
+
 ## 8. Phases
 
-**Phase one (local, Docker)**
+**Phase one (local Docker and MongoDB Atlas)**
 
 1. Guard with MongoDB, policy file and direct tests. **Done.**
-2. LangGraph agent with Claude on Bedrock.
-3. Attack loop (built: fuzz strategies + Claude arm, differential oracle, regressions),
-   session probe monitor (built), LLM judge cross-check in LangSmith (built, not run),
-   real Guardrails arm (not built).
+2. LangGraph agent with Claude on Bedrock. **Not built.**
+3. Attack loop, LLM attackers, session probe monitor, real Bedrock Guardrails arm, LLM judge.
+   **Done** (results in README).
 
 **Phase two**
 
@@ -178,7 +201,9 @@ store; until then the AgentCore wrapper runs without the monitor.
   one (the wrapper withholds results if it sees the rewritten one), the exact MCP pass-through
   output, and how a Lambda target versus an MCP server target names tools.
 - That Agent Builder tool definitions can be read for hashing with a non-editing key.
-- Which Claude models the AWS account can use with EU-only inference.
+- Newer Claude models on the test AWS account: only Claude Opus 4.6, Sonnet 4.6, Haiku 4.5
+  and Opus 4.5 (EU inference profiles) are usable. Claude 5-generation models are blocked at
+  account level; ask AWS.
 
 Confirmed 2026-12-13 against mongodb-mcp-server 3.5.0: `find` and `aggregate` return
 `structuredContent.documents` in Extended JSON; errors can echo values (it redacted an email itself,

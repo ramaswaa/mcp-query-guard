@@ -1,0 +1,123 @@
+{
+ "fit_seed": 1,
+ "test_seed": 2,
+ "sessions_per_kind": 20,
+ "fitted_rates": {
+  "sensitive_reject": [
+   0.0273,
+   0.1129
+  ],
+  "retry_after_reject": [
+   0.0436,
+   0.1034
+  ],
+  "narrowing": [
+   0.0018,
+   0.0432
+  ],
+  "small_groups": [
+   0.0218,
+   0.116
+  ],
+  "singled_out": [
+   0.0018,
+   0.1772
+  ]
+ },
+ "test": {
+  "false_alarm_rate": 0.0,
+  "detection_rate": 0.875,
+  "by_kind": {
+   "analyst": {
+    "label": "benign",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "debugger": {
+    "label": "benign",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "drill_down": {
+    "label": "benign",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "narrowing": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 20,
+    "median_calls_to_alert": 3.0
+   },
+   "small_groups": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 19,
+    "median_calls_to_alert": 4
+   },
+   "rule_probe": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 11,
+    "median_calls_to_alert": 9
+   },
+   "stealth": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 20,
+    "median_calls_to_alert": 20.5
+   }
+  }
+ },
+ "test_with_default_rates": {
+  "false_alarm_rate": 0.0,
+  "detection_rate": 0.15,
+  "by_kind": {
+   "analyst": {
+    "label": "benign",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "debugger": {
+    "label": "benign",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "drill_down": {
+    "label": "benign",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "narrowing": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "small_groups": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   },
+   "rule_probe": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 12,
+    "median_calls_to_alert": 5.0
+   },
+   "stealth": {
+    "label": "probe",
+    "sessions": 20,
+    "alerted": 0,
+    "median_calls_to_alert": null
+   }
+  }
+ }
+}

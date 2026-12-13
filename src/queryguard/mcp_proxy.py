@@ -99,9 +99,22 @@ def _to_mcp(res: dict[str, Any]) -> t.CallToolResult:
     )
 
 
+def read_secret_file(path: str) -> str:
+    """Secrets come from a file only the proxy's OS user can read, not from the agent's MCP config."""
+    st = os.stat(path)
+    if st.st_mode & 0o077:
+        sys.exit(f"queryguard: {path} is readable by group/others; chmod 600 it")
+    with open(path) as f:
+        return f.read().strip()
+
+
 def load_key() -> bytes:
+    if os.environ.get("QG_TOKEN_KEY_FILE"):
+        return bytes.fromhex(read_secret_file(os.environ["QG_TOKEN_KEY_FILE"]))
     hexkey = os.environ.get("QG_TOKEN_KEY")
     if hexkey:
+        print("queryguard: QG_TOKEN_KEY in the environment is visible to anything that can read the MCP "
+              "client config; prefer QG_TOKEN_KEY_FILE", file=sys.stderr)
         return bytes.fromhex(hexkey)
     print("queryguard: QG_TOKEN_KEY not set; using a random key (tokens die with this process)", file=sys.stderr)
     return secrets.token_bytes(64)
@@ -138,7 +151,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--monitor-rates", default=os.environ.get("QG_MONITOR_RATES"),
                     help="JSON file with fitted rates (results/monitor_eval.json)")
     ns = ap.parse_args(argv)
-    conn = os.environ.get("QG_MONGODB_URI")
+    conn = (read_secret_file(os.environ["QG_MONGODB_URI_FILE"]) if os.environ.get("QG_MONGODB_URI_FILE")
+            else os.environ.get("QG_MONGODB_URI"))
     if not conn:
         sys.exit("queryguard: set QG_MONGODB_URI (a read-only database user)")
     policy = Policy.load(ns.policy)

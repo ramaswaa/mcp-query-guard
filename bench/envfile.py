@@ -16,3 +16,13 @@ def load(path: str = ".env") -> None:
             continue
         k, v = line.split("=", 1)
         os.environ.setdefault(k.strip().removeprefix("export ").strip(), v.strip().strip('"').strip("'"))
+    # Accept the Atlas UI's usual name too.
+    if not os.environ.get("QG_MONGODB_URI") and os.environ.get("MONGODB_URI"):
+        os.environ["QG_MONGODB_URI"] = os.environ["MONGODB_URI"]
+    # python.org builds on macOS ship without system CAs; use certifi's bundle for TLS (Atlas).
+    if not os.environ.get("SSL_CERT_FILE"):
+        try:
+            import certifi
+            os.environ["SSL_CERT_FILE"] = certifi.where()
+        except ImportError:
+            pass

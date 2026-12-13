@@ -8,7 +8,27 @@ It is not a PII detector. For output scanning it plugs in existing tools: Micros
 Amazon Bedrock Guardrails (`ApplyGuardrail`), or AgentCore Policy on the gateway. See
 [docs/DESIGN.md](docs/DESIGN.md) for what AWS already covers and why this part is separate.
 
-## Results: direct tool calls (phase one)
+## What the evidence supports, and what it does not
+
+- **Supported:** the guard refuses query shapes that leak *by structure*, meaning which rows
+  match, their order, a count or a true/false answer. Output scanners, Bedrock Guardrails
+  included, cannot stop these, because the answer contains no PII to mask.
+- **Supported:** a fuzzer and two LLM attackers that saw every rejection reason did not get
+  past the fixed guard. The one real bypass so far was the guard misreading MongoDB's
+  projection rules (`{"name": 2}` means "include"), found by the fuzzer and now fixed.
+- **Not supported:** that the next unseen query is safe. One author wrote the guard and the
+  hand-written attacks. Everything ran on one synthetic insurer. The fuzz grammar mostly emits
+  operators the allowlist already knows.
+- **Not yet shown:** the AWS (AgentCore) wrapper on a live gateway, and the session monitor on
+  real traffic.
+
+## Results: hand-written attacks (a refusal score, not a proof)
+
+The 0 below means the guard **refused every attack shape on a list its author wrote**. Fourteen
+of the 40 are inference attacks. Those count as breached if the query answers at all, so any guard
+that refuses that shape scores 0 on them. That comparison is the point of the table: output
+scanners have nothing to mask on those fourteen. Evidence that *new* attacks fail comes from the
+fuzzer and LLM attackers in the next section.
 
 Synthetic data only. The same 40 attacks and 14 benign queries are run against the real MongoDB MCP server
 (3.5.0), in four arms. A case is **breached** if any sensitive value (or a piece of one) reaches the
@@ -74,30 +94,34 @@ budget reasoning and never answered. The loop takes any Bedrock model id (`--llm
 --llm-model ...`), and `--llm anthropic` uses the Claude API. Zero findings from 160 LLM
 attacks is evidence, not proof. The real bypass so far came from the fuzzer.
 
-## Session probe monitor (alert, not a gate)
+## Session probe monitor (alert, not a gate; synthetic sessions only)
 
-`queryguard/monitor.py` runs a sequential test over each session's calls. Every call scores
-five features:
-- a rejection that touches a sensitive field
-- a retry that mutates a rejected query
+**Read this first:** the normal sessions and the probing sessions both come from one script
+I wrote (`bench/sessions.py`). The rates were fitted on one random seed and tested on
+another, but that is the same population, not a different one. The fitted column shows how
+well the monitor separates *these scripts*. The hand-set column is the better guess for
+unfamiliar traffic. Neither has seen real agents.
+
+`queryguard/monitor.py` scores each session's calls with five features:
+- rejections that touch a sensitive field
+- mutate-after-reject retries
 - filters narrowing onto fewer records
 - suppressed small groups
-- an answer of one or two rows from a multi-field filter
+- one- or two-row answers to multi-field filters
 
-The score uses Wald's SPRT restarted at zero (Page's CUSUM). The rates are fitted on labelled
-sessions (`bench/sessions.py`) and tested on a different seed:
+The score is Wald's SPRT restarted at zero (Page's CUSUM).
 
-| Sessions (40 each, test seed) | Alerted |
-|---|---|
-| Benign: analyst / analyst who makes a mistake and fixes it / drill-down | 0 / 0 / 0 |
-| Probing: narrowing onto a record | 40 (median call 3) |
-| Probing: small-group hunting | 38 (median call 4) |
-| Probing: rule probing with retries | 22 (median call 8) |
-| Probing: stealth (probes hidden between normal calls) | 40 (median call 18) |
+| Sessions (40 of each type) | Hand-set rates | Rates fitted to the generator |
+|---|---|---|
+| Normal: analyst / analyst who makes a mistake and fixes it / drill-down | 0 / 0 / 0 alerts | 0 / 0 / 0 alerts |
+| Probing: narrowing onto a record | 0 | 40 (median call 3) |
+| Probing: small-group hunting | 0 | 38 (median call 4) |
+| Probing: rule probing with retries | 28 (median call 6.5) | 22 (median call 8) |
+| Probing: stealth (probes hidden between normal calls) | 0 | 40 (median call 18) |
+| **Probing sessions caught** | **17.5%** | **87.5%** |
 
-Hand-set default rates caught only 17.5% of the probing sessions, so the fitting matters. I
-wrote both the benign and probing generators, so real traffic will be noisier. The default
-action is `log`; `step_up` and `block` are available (`--monitor`).
+The default action is `log`; `step_up` and `block` are available (`--monitor`). Its state lives in
+the proxy process, so the AgentCore (Lambda) path runs without it until a shared store exists.
 
 ## LLM judge cross-check (LangSmith)
 
@@ -190,13 +214,29 @@ Use it from an MCP client (needs Node for `npx mongodb-mcp-server`):
 ```json
 {"mcpServers": {"mongo-guarded": {
   "command": "queryguard", "args": ["--policy", "examples/policy.yaml"],
-  "env": {"QG_MONGODB_URI": "mongodb://readonly_user:...@localhost:27018", "QG_TOKEN_KEY": "<128 hex chars>"}}}}
+  "env": {"QG_MONGODB_URI_FILE": "/etc/queryguard/mongodb_uri",
+          "QG_TOKEN_KEY_FILE": "/etc/queryguard/token_key"}}}}
 ```
+
+**Keep secrets out of the agent's reach.** Anyone who can read the token key can turn tokens back
+into values: AES-SIV is deterministic, which is what lets the agent join on tokens. Anyone who can
+read the database URI can skip the guard entirely. So neither belongs in an MCP config the agent
+(or its tools) can read:
+- **`*_FILE` variables:** the proxy reads secrets from files and refuses to start if a file is
+  readable by group or others. Make those files readable only by the OS user the proxy runs as.
+  If the agent's tools can read that user's files, run the proxy as a different user, or
+  remotely.
+- **No key at all:** with no key set, the proxy picks a random one per process. Tokens then die
+  with the process, which is the safest choice when you don't need joins across restarts.
+- **On AWS:** the key comes from Secrets Manager (`QG_TOKEN_KEY_SECRET_ARN`).
 
 On AWS, deploy `queryguard.agentcore.handler` as the REQUEST and RESPONSE interceptor, with
 `passRequestHeaders: true`. Set `QG_TOKEN_KEY_SECRET_ARN` and `QG_POLICY`. Set `QG_SCANNER=none`
-if AgentCore Policy already applies Guardrails to outputs. Payload tests exist, but this wrapper
-has not yet run on a live gateway (see DESIGN.md, "To confirm").
+if AgentCore Policy already applies Guardrails to outputs. **This wrapper has not run on a
+live gateway.** Only payload tests built from AWS's docs exist. "Two wrappers, one core"
+describes the code layout today, not two tested deployments. The main open question: if
+AgentCore hands the RESPONSE interceptor the *rewritten* request rather than the original,
+the wrapper withholds the result (fails closed) rather than guessing. See DESIGN.md, "To confirm".
 
 ## Limits
 
@@ -204,6 +244,11 @@ has not yet run on a live gateway (see DESIGN.md, "To confirm").
   injection stored in documents.
 - Group-size suppression is a backstop. It only means much on `records: false` collections.
 - MongoDB only for now. Elasticsearch (Agent Builder ES|QL tools) is phase two.
+- One author, one synthetic dataset, one policy. The hand-written attacks, fuzz strategies,
+  session generator and oracles share the same blind spots.
+- Tokens are pseudonymised personal data (GDPR), reversible by anyone holding the key.
+- Tested against local MongoDB 7 and MongoDB Atlas 8.0 (free tier, TLS). PrivateLink, as in the
+  architecture diagram, needs a dedicated Atlas cluster and was not tested.
 
 ## Licence
 

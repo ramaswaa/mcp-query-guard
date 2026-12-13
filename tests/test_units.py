@@ -88,3 +88,18 @@ def test_bedrock_scanner_batches_and_fails_closed(monkeypatch):
     assert scan_many(s, ["a", "b"], Counter()) == ["[WITHHELD]", "[WITHHELD]"]
     s._client.mode = "down"
     assert scan_many(s, ["a"], Counter()) == ["[WITHHELD]"]
+
+
+def test_secret_files_must_be_private(tmp_path, monkeypatch):
+    import pytest
+
+    from queryguard.mcp_proxy import load_key
+
+    f = tmp_path / "key"
+    f.write_text("ab" * 64)
+    f.chmod(0o644)
+    monkeypatch.setenv("QG_TOKEN_KEY_FILE", str(f))
+    with pytest.raises(SystemExit):
+        load_key()
+    f.chmod(0o600)
+    assert load_key() == bytes.fromhex("ab" * 64)
