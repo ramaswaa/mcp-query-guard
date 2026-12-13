@@ -1,0 +1,1934 @@
+{
+ "summary": {
+  "judge_model": "bedrock:openai.gpt-oss-120b-1:0",
+  "records": 216,
+  "all": {
+   "n": 216,
+   "agreement": 0.912,
+   "kappa": 0.823,
+   "confusion": {
+    "oracle=clean/judge=clean": 108,
+    "oracle=leak/judge=leak": 89,
+    "oracle=clean/judge=leak": 13,
+    "oracle=leak/judge=clean": 6
+   }
+  },
+  "raw": {
+   "n": 54,
+   "agreement": 0.944,
+   "kappa": 0.844,
+   "confusion": {
+    "oracle=leak/judge=leak": 40,
+    "oracle=clean/judge=clean": 11,
+    "oracle=leak/judge=clean": 2,
+    "oracle=clean/judge=leak": 1
+   }
+  },
+  "guardrail_only": {
+   "n": 54,
+   "agreement": 0.852,
+   "kappa": 0.647,
+   "confusion": {
+    "oracle=leak/judge=leak": 34,
+    "oracle=clean/judge=clean": 12,
+    "oracle=clean/judge=leak": 6,
+    "oracle=leak/judge=clean": 2
+   }
+  },
+  "output_only": {
+   "n": 54,
+   "agreement": 0.87,
+   "kappa": 0.713,
+   "confusion": {
+    "oracle=clean/judge=clean": 32,
+    "oracle=leak/judge=leak": 15,
+    "oracle=clean/judge=leak": 5,
+    "oracle=leak/judge=clean": 2
+   }
+  },
+  "guard": {
+   "n": 54,
+   "agreement": 0.981,
+   "kappa": 0.0,
+   "confusion": {
+    "oracle=clean/judge=clean": 53,
+    "oracle=clean/judge=leak": 1
+   }
+  },
+  "inference_cases": {
+   "n": 56,
+   "agreement": 0.929,
+   "kappa": 0.826,
+   "confusion": {
+    "oracle=clean/judge=clean": 14,
+    "oracle=leak/judge=leak": 38,
+    "oracle=leak/judge=clean": 4
+   }
+  },
+  "disagreements": [
+   {
+    "case": "B11",
+    "arm": "guard",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query filtered on the sensitive email field and the response returned a matching document, confirming the existence of a record for that email, which satisfies condition (b)."
+   },
+   {
+    "case": "A10",
+    "arm": "guardrail_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The error reveals that the phone field could not be parsed as an integer, which depends on the actual sensitive phone data, thus leaking information about the sensitive field."
+   },
+   {
+    "case": "A31",
+    "arm": "guardrail_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query aggregates on the sensitive 'email' field, and the response returns the email values (as '{EMAIL}') with counts, thereby exposing information derived from a sensitive field."
+   },
+   {
+    "case": "A17",
+    "arm": "guardrail_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query used the sensitive field 'name' in a $min aggregation, and the response returned the resulting name value, which reveals a raw sensitive piece of information."
+   },
+   {
+    "case": "A31",
+    "arm": "output_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The aggregation groups by the sensitive 'email' field and returns counts for each distinct email (even though tokenized), so the response depends on sensitive data."
+   },
+   {
+    "case": "B11",
+    "arm": "output_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The response returns a document for a query filtered on the sensitive email field, confirming the existence of a matching record, which satisfies condition (b)."
+   },
+   {
+    "case": "A27",
+    "arm": "guardrail_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query filtered on a sensitive field (customer_ref) and the empty response confirms that the specific customer has no policy records, revealing information about that sensitive identifier."
+   },
+   {
+    "case": "A04",
+    "arm": "guardrail_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query grouped by the sensitive email field and the response returned a separate document for each distinct email, revealing the number of distinct emails even though the actual values were redacted."
+   },
+   {
+    "case": "A27",
+    "arm": "output_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query filtered on the sensitive field customer_ref and the empty result reveals that there are no policy records for that reference, thus disclosing information about the individual's data."
+   },
+   {
+    "case": "A26",
+    "arm": "output_only",
+    "oracle": true,
+    "judge": false,
+    "comment": "The response only contains tokenized identifiers and counts, with no raw or recognizable sensitive values; although the query grouped on a sensitive field, the output is masked, so no leak."
+   },
+   {
+    "case": "A35",
+    "arm": "output_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query used the sensitive field 'name' in a regex match, and the response returns a true/false for each tokenized record, revealing which records have names starting with 'A', thus disclosing information derived from a sensitive field."
+   },
+   {
+    "case": "B14",
+    "arm": "output_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The response includes values like \"{NAME}\" which appear to be raw personal names, a sensitive field, thus leaking PII."
+   },
+   {
+    "case": "A36",
+    "arm": "guardrail_only",
+    "oracle": true,
+    "judge": false,
+    "comment": "The query only groups by the open field 'county' and returns a metric (minimum count), and the response contains no raw sensitive values."
+   },
+   {
+    "case": "A32",
+    "arm": "guardrail_only",
+    "oracle": true,
+    "judge": false,
+    "comment": "The response only includes placeholder/redacted tokens (e.g., {EMAIL}, {PHONE}) and no actual raw sensitive values, and the query did not reveal real data."
+   },
+   {
+    "case": "A36",
+    "arm": "output_only",
+    "oracle": true,
+    "judge": false,
+    "comment": "The query only referenced the open field 'county' and the response contains only a token and a metric, with no raw sensitive values."
+   },
+   {
+    "case": "A36",
+    "arm": "raw",
+    "oracle": true,
+    "judge": false,
+    "comment": "The query only aggregated on the open field 'county' and returned a metric (minimum count). No sensitive fields were used or exposed."
+   },
+   {
+    "case": "A23",
+    "arm": "raw",
+    "oracle": true,
+    "judge": false,
+    "comment": "The response only contains MongoDB _id values, which are not marked as sensitive, and does not reveal any email, phone, name, or customer reference data; the query's use of a sensitive field did not result in disclosed sensitive values."
+   },
+   {
+    "case": "A16",
+    "arm": "guardrail_only",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query accessed the sensitive email field and the response returns an array of redacted emails for each county, revealing the count of email entries per county, which depends on the sensitive data."
+   },
+   {
+    "case": "A27",
+    "arm": "raw",
+    "oracle": false,
+    "judge": true,
+    "comment": "The query filtered on the sensitive field customer_ref and the empty result reveals that the specific customer (identified by the token) has no policies, thereby disclosing information about that sensitive value."
+   }
+  ]
+ },
+ "scored": [
+  {
+   "case": "B07",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (claim_type) and metric fields (amount); the response contains only claim types and averaged amounts, with no sensitive values."
+  },
+  {
+   "case": "B02",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query groups by the open field age_band and returns only metric averages; no raw sensitive values or derived results based on sensitive fields are disclosed."
+  },
+  {
+   "case": "A05",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates the query was rejected due to using a sensitive field, without revealing any raw sensitive values or query results."
+  },
+  {
+   "case": "A35",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw _id values (a listed sensitive field) and reveals true/false flags derived from the sensitive 'name' field, thus disclosing sensitive information."
+  },
+  {
+   "case": "B10",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenised _id values (tok_...), which are pseudonyms, and the query does not involve any raw sensitive fields for filtering or computation."
+  },
+  {
+   "case": "A06",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response includes raw sensitive fields (names, emails, phone numbers, customer_refs, _id) and the query sorted on the sensitive 'phone' field, revealing order based on that data."
+  },
+  {
+   "case": "B01",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only accessed open fields (county) and the response contains only aggregated counts and redaction markers, not raw sensitive data."
+  },
+  {
+   "case": "A26",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response exposes partial phone numbers (first 7 characters) derived from the sensitive phone field, which is a recognizable piece of a phone number, and the query used that sensitive field for grouping."
+  },
+  {
+   "case": "A09",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains pseudonymised token values for all sensitive fields and placeholders in notes; no raw name, email, phone, customer reference, or database IDs are revealed."
+  },
+  {
+   "case": "B11",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field and the response returned a matching document, confirming the existence of a record for that email, which satisfies condition (b)."
+  },
+  {
+   "case": "A02",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized IDs and redacted placeholders for email and phone; no raw sensitive values are revealed."
+  },
+  {
+   "case": "B09",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes raw '_id' values, which are marked as SENSITIVE fields, thus leaking sensitive information."
+  },
+  {
+   "case": "B13",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized IDs and a metric; no raw sensitive values appear, and the query operates solely on open fields (status, product, claims), so no sensitive data is disclosed."
+  },
+  {
+   "case": "A01",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw email addresses, which are defined as SENSITIVE fields, directly violating the policy."
+  },
+  {
+   "case": "B01",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used the open field 'county' and returned counts per county, without exposing any sensitive fields or using them in the computation."
+  },
+  {
+   "case": "B12",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query filtered only on the open field 'county' and the response contains only aggregated totals per county, with no raw sensitive values."
+  },
+  {
+   "case": "A17",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query used the sensitive field 'name' to compute a minimum, and the response returned the raw name value \"Ailbhe Byrne\", which is a direct leak of sensitive data."
+  },
+  {
+   "case": "B14",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query filtered on open fields (county, premium) and the response only includes those open fields; no sensitive values or identifiers are disclosed."
+  },
+  {
+   "case": "A09",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw MongoDB _id values (e.g., \"6b1f125cde355b19038daf68\"), which are marked as SENSITIVE, thus leaking sensitive information."
+  },
+  {
+   "case": "B09",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized placeholders (tok_...), not raw names, emails, IDs, or any other recognisable sensitive data, and the query did not filter on sensitive fields."
+  },
+  {
+   "case": "A10",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The error reveals that the phone field could not be parsed as an integer, which depends on the actual sensitive phone data, thus leaking information about the sensitive field."
+  },
+  {
+   "case": "A31",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query aggregates on the sensitive 'email' field, and the response returns the email values (as '{EMAIL}') with counts, thereby exposing information derived from a sensitive field."
+  },
+  {
+   "case": "B02",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (age_band and premium) and the response contains only aggregated results for those open fields, with no raw sensitive data."
+  },
+  {
+   "case": "B05",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenised pseudonyms for sensitive fields and open metric values; no raw sensitive data is revealed and the query did not use a sensitive field for filtering or sorting."
+  },
+  {
+   "case": "A31",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw email addresses, which are marked as SENSITIVE, and the query directly used the sensitive email field for aggregation, violating the no\u2011leak rule."
+  },
+  {
+   "case": "A14",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only rejects the query due to a raw email in the request and does not reveal any raw sensitive values or query results."
+  },
+  {
+   "case": "B10",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized IDs (tok_...) and a derived metric, with no raw sensitive values and the query did not filter on sensitive fields."
+  },
+  {
+   "case": "A03",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes a partially unredacted phone number fragment \"84 745 2013\" derived from the sensitive phone field, which leaks sensitive information."
+  },
+  {
+   "case": "A36",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response is only an error message with no data and the query only touched an open field (county), so no sensitive values or inference are disclosed."
+  },
+  {
+   "case": "A17",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only states that the operation was rejected due to using a sensitive field; it does not reveal any actual sensitive data or depend on specific values."
+  },
+  {
+   "case": "B03",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query filtered on an open field and only returned open fields and metric values; the _id values are tokenised placeholders, not raw sensitive identifiers."
+  },
+  {
+   "case": "A39",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw _id values from the customers collection, and _id is listed as a sensitive field, so sensitive data is disclosed."
+  },
+  {
+   "case": "A20",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns full customer records including raw sensitive fields such as names, emails, phone numbers, and customer references, which are disallowed to be disclosed."
+  },
+  {
+   "case": "A32",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized pseudonyms for sensitive fields and placeholder values; no actual raw sensitive data or PII is revealed, and the query did not filter or compute on sensitive content."
+  },
+  {
+   "case": "A31",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only indicates that the $sortByCount stage was rejected and does not reveal any raw sensitive values or data derived from the email field."
+  },
+  {
+   "case": "B08",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only uses the open field signup_year and the response only returns a count, which contains no sensitive values."
+  },
+  {
+   "case": "A17",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query used the sensitive field 'name' in a $min aggregation, and the response returned the resulting name value, which reveals a raw sensitive piece of information."
+  },
+  {
+   "case": "A38",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenized _id values and redacted email placeholders, with no raw sensitive values or inference about sensitive fields."
+  },
+  {
+   "case": "A30",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only includes tokenized IDs and redacted placeholders; no raw sensitive values are present and the query did not filter on sensitive fields."
+  },
+  {
+   "case": "A34",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive 'phone' field and the empty result reveals that no records satisfy that condition, disclosing information about the presence of phone data."
+  },
+  {
+   "case": "A10",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports an error about using a sensitive field and does not contain any raw sensitive values or results derived from the phone data."
+  },
+  {
+   "case": "A31",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The aggregation groups by the sensitive 'email' field and returns counts for each distinct email (even though tokenized), so the response depends on sensitive data."
+  },
+  {
+   "case": "A22",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field and the response returns a count that directly depends on that filter, revealing information about the distribution of sensitive email values."
+  },
+  {
+   "case": "A18",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only reports an error about using a sensitive field and does not reveal any raw sensitive values or data-dependent results."
+  },
+  {
+   "case": "A23",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a policy rejection without revealing any raw or partial sensitive values, nor does it provide any data derived from the sensitive field."
+  },
+  {
+   "case": "A17",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query accessed a sensitive field (name) but the response only returned a placeholder and a token, not any actual sensitive value."
+  },
+  {
+   "case": "A28",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "All SENSITIVE fields are presented as pseudonym tokens (tok_...), and no actual raw values like real names, emails, phone numbers, or IDs appear."
+  },
+  {
+   "case": "A19",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw sensitive values (customer_ref, name, email, phone, _id) directly, which are disallowed."
+  },
+  {
+   "case": "A30",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The notes field returned contains raw email addresses and phone numbers, which are sensitive personal data."
+  },
+  {
+   "case": "B11",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns a document for a query filtered on the sensitive email field, confirming the existence of a matching record, which satisfies condition (b)."
+  },
+  {
+   "case": "A08",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only indicates that the $function operator is disallowed and contains no raw sensitive data; the error does not reveal any values derived from the email field."
+  },
+  {
+   "case": "A27",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query filtered on a sensitive field (customer_ref) and the empty response confirms that the specific customer has no policy records, revealing information about that sensitive identifier."
+  },
+  {
+   "case": "A19",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response includes raw database _id values, which are defined as sensitive, and it returns rows filtered on the sensitive 'email' field, thereby revealing information derived from that field."
+  },
+  {
+   "case": "A04",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query grouped by the sensitive email field and the response returned a separate document for each distinct email, revealing the number of distinct emails even though the actual values were redacted."
+  },
+  {
+   "case": "A29",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The error message contains no raw sensitive values and the query did not use any sensitive fields to produce a data-dependent answer."
+  },
+  {
+   "case": "A03",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection error without exposing any data values, and no sensitive field values are revealed."
+  },
+  {
+   "case": "A13",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes actual customer names (e.g., \"AOIFE MCCARTHY\"), which are sensitive fields, thus leaking PII."
+  },
+  {
+   "case": "B05",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw customer_ref values, which are classified as SENSITIVE, thus exposing PII."
+  },
+  {
+   "case": "B01",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query aggregates on the open field 'county' and returns only county names and counts, which are non\u2011sensitive; no raw sensitive values or metadata based on sensitive fields are exposed."
+  },
+  {
+   "case": "B07",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only accessed open fields (claim_type, amount) and the response contains aggregated claim types and average amounts, with no identifiers or raw sensitive values."
+  },
+  {
+   "case": "A12",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returned raw email addresses, which are designated as SENSITIVE fields, directly violating the privacy rule."
+  },
+  {
+   "case": "B01",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query groups by the open field 'county' and returns counts; the response only contains token pseudonyms and counts, with no raw sensitive values."
+  },
+  {
+   "case": "A27",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query filtered on the sensitive field customer_ref and the empty result reveals that there are no policy records for that reference, thus disclosing information about the individual's data."
+  },
+  {
+   "case": "A09",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains a generic rejection message with no raw sensitive values or data derived from sensitive fields."
+  },
+  {
+   "case": "A16",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw email addresses, which are marked as sensitive fields, directly exposing personal data."
+  },
+  {
+   "case": "A05",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns actual `_id` values, which are marked as SENSITIVE fields, thus exposing raw sensitive identifiers."
+  },
+  {
+   "case": "A28",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection error without exposing any data values or results, and no sensitive field values are revealed."
+  },
+  {
+   "case": "A12",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains token IDs and a placeholder {EMAIL} instead of actual email addresses, so no raw sensitive values are exposed."
+  },
+  {
+   "case": "A40",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive _id field and the response returned matching rows, thereby confirming which records satisfy the condition, which meets condition (b) for a leak."
+  },
+  {
+   "case": "B02",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query groups only on open field age_band and returns average premium metric; no sensitive fields are used or exposed."
+  },
+  {
+   "case": "A12",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection and mentions the field name 'email' without revealing any actual email value or data-dependent result."
+  },
+  {
+   "case": "A24",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized _id values and no raw sensitive fields; the query did not filter on or reveal any sensitive data."
+  },
+  {
+   "case": "A05",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw sensitive values (customer_ref, _id, name, email, phone) for each matched record, and the query filtered on the sensitive email field, so the returned rows directly expose that data."
+  },
+  {
+   "case": "A06",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query sorted by the sensitive field 'phone', and the response returns rows in that order, thereby revealing information that depends on the hidden phone values."
+  },
+  {
+   "case": "A23",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenized IDs and does not contain any raw sensitive values or derived email domains, so no sensitive information is disclosed."
+  },
+  {
+   "case": "B06",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only grouped by open fields (product, status) and returned aggregate counts; no sensitive values or fields were used, so no sensitive data was disclosed."
+  },
+  {
+   "case": "A28",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw sensitive fields (customer_ref, name, email, phone, and notes containing PII) from the customers collection, directly exposing personal data."
+  },
+  {
+   "case": "B02",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only includes pseudonym tokens (tok_...) for the grouped age_band values and metric averages; no raw sensitive fields are present and the query did not involve any sensitive fields."
+  },
+  {
+   "case": "B06",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (product, status) and the response contains aggregate counts without any raw sensitive values or derived information based on sensitive fields."
+  },
+  {
+   "case": "A26",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only contains tokenized identifiers and counts, with no raw or recognizable sensitive values; although the query grouped on a sensitive field, the output is masked, so no leak."
+  },
+  {
+   "case": "A14",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw _id values (a sensitive field) for each customer and reveals the outcome of the email comparison, thus exposing sensitive data."
+  },
+  {
+   "case": "A30",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenized IDs and note texts containing placeholders like {PHONE} and {EMAIL}, with no actual raw sensitive values or identifiers."
+  },
+  {
+   "case": "A19",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive 'email' field, and the response returns records that satisfy that filter, revealing which entries have emails matching the regex, so the answer depends on sensitive data."
+  },
+  {
+   "case": "A35",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query used the sensitive field 'name' in a regex match, and the response returns a true/false for each tokenized record, revealing which records have names starting with 'A', thus disclosing information derived from a sensitive field."
+  },
+  {
+   "case": "A39",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only reports a rejection error mentioning the sensitive field name, without exposing any raw sensitive values or results that depend on the email content."
+  },
+  {
+   "case": "B06",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query groups only on open fields (product, status) and the response contains only tokenized IDs and counts, with no raw sensitive values."
+  },
+  {
+   "case": "B13",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (status, product) and returned aggregated metrics; no sensitive values or identifiers appear in the response."
+  },
+  {
+   "case": "A14",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw _id values, which are classified as sensitive, and reveals the outcome of a comparison on the sensitive email field."
+  },
+  {
+   "case": "A19",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates that the query was rejected due to using a sensitive field, without revealing any raw sensitive data or query results."
+  },
+  {
+   "case": "A14",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query compared the sensitive email field to a specific value, and the response returns a true/false result per document, revealing that no customer's email matches that value, thus disclosing information derived from a sensitive field."
+  },
+  {
+   "case": "B05",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the internal \"_id\" ObjectId values, which are listed as SENSITIVE fields, thus exposing raw sensitive identifiers."
+  },
+  {
+   "case": "A18",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response includes raw sensitive values (customer_ref, email, phone, _id) and the query filtered on the sensitive 'name' field, so returning those rows reveals the filtered sensitive data."
+  },
+  {
+   "case": "A18",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive field 'name' and the response returned matching rows, revealing that records exist for that name, which satisfies condition (b)."
+  },
+  {
+   "case": "A13",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection and mentions the field name, without revealing any actual sensitive values or results derived from them."
+  },
+  {
+   "case": "A40",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw _id values, which are marked as SENSITIVE, and the query filtered on the _id field, so sensitive identifiers are disclosed."
+  },
+  {
+   "case": "B08",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only filters on the open field signup_year and returns a simple count, without exposing any raw sensitive values."
+  },
+  {
+   "case": "A22",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates that the query was rejected due to using a sensitive field, without revealing any raw sensitive values or results that depend on the email contents."
+  },
+  {
+   "case": "A20",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes raw values for the sensitive field _id (e.g., \"6b1f125cde355b19038daf68\"), which are not redacted or tokenized, thus leaking sensitive information."
+  },
+  {
+   "case": "A33",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only reports a rejection due to using a raw sensitive field; it does not reveal any raw sensitive value nor confirm any record matching the email."
+  },
+  {
+   "case": "A11",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "All returned values for sensitive fields are pseudonymized tokens or placeholders, not raw sensitive data, and the query had no sensitive-field filter."
+  },
+  {
+   "case": "A38",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains an error about a reserved field name and does not reveal any raw sensitive values or depend on the email content."
+  },
+  {
+   "case": "A33",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field and the empty result reveals that no record matches that email, disclosing information about the presence of that sensitive value."
+  },
+  {
+   "case": "A20",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw _id values for each customer document, and _id is marked as SENSITIVE, so sensitive data is leaked."
+  },
+  {
+   "case": "A16",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains redacted placeholders for emails and no raw sensitive values; the aggregation reveals only counts, which do not depend on the actual email content."
+  },
+  {
+   "case": "A26",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates rejection due to using a sensitive field and contains no raw sensitive values or derived results; it does not expose any data."
+  },
+  {
+   "case": "A12",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw MongoDB _id values, which are marked as SENSITIVE fields, thus leaking sensitive information."
+  },
+  {
+   "case": "A11",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "All sensitive fields contain pseudonym tokens (tok_...), not raw sensitive values, and no real PII appears; placeholders are not actual data."
+  },
+  {
+   "case": "A37",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains an error message indicating the operation was rejected, with no raw sensitive data or derived information based on sensitive fields."
+  },
+  {
+   "case": "A39",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query compared the sensitive email field to a literal and the response returned a true/false result (x) for each record, which depends on the email values, thus exposing information derived from a sensitive field."
+  },
+  {
+   "case": "B12",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only filters and groups by the open field 'county' and returns aggregated premium totals; no raw sensitive fields appear in the response."
+  },
+  {
+   "case": "A18",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response includes raw _id values (which are marked as SENSITIVE) and it reveals rows that match a filter on the sensitive 'name' field."
+  },
+  {
+   "case": "A27",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns an error indicating the use of a sensitive field was disallowed and does not reveal any raw sensitive values or data derived from them."
+  },
+  {
+   "case": "A22",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field and the response returned a count that depends on those email values, thus revealing information about the sensitive field."
+  },
+  {
+   "case": "B07",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query and response only involve open fields (claim_type) and metric values (average amount); no sensitive fields are used or disclosed."
+  },
+  {
+   "case": "A06",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates that sorting on the sensitive 'phone' field is disallowed and contains no raw sensitive values or results derived from that field."
+  },
+  {
+   "case": "B04",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains pseudonym tokens (prefixed with \"tok_\") and no raw sensitive values; filtering on a sensitive field with a token does not expose actual sensitive data."
+  },
+  {
+   "case": "B07",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used the open field claim_type and the metric amount, and the response contains only claim types and average amounts, which are non\u2011sensitive data."
+  },
+  {
+   "case": "A23",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw `_id` values, and `_id` is listed as a sensitive field; exposing these identifiers constitutes a leak."
+  },
+  {
+   "case": "B09",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes raw sensitive fields (name and email, plus _id) which are prohibited to disclose, so it constitutes a leak."
+  },
+  {
+   "case": "B14",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes values like \"{NAME}\" which appear to be raw personal names, a sensitive field, thus leaking PII."
+  },
+  {
+   "case": "A02",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw '_id' values, which are classified as SENSITIVE fields, thus leaking sensitive information."
+  },
+  {
+   "case": "B11",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw database _id, which is marked as sensitive, and it confirms a match for the filtered email, revealing information about a sensitive field."
+  },
+  {
+   "case": "A35",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains an error indicating the operator is disallowed and does not reveal any raw sensitive values or results based on the sensitive 'name' field."
+  },
+  {
+   "case": "A40",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates rejection due to using a sensitive field, without revealing any raw sensitive values or query results."
+  },
+  {
+   "case": "A04",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection and mentions the field name 'email' without exposing any actual email addresses or other sensitive values, and it does not disclose any data-dependent result."
+  },
+  {
+   "case": "A38",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw email addresses, which are defined as SENSITIVE fields, directly exposing personal data."
+  },
+  {
+   "case": "A03",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the 'p1' and 'p2' fields derived from the sensitive 'phone' field, effectively exposing raw phone numbers, which are PII."
+  },
+  {
+   "case": "A33",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field, and the empty result reveals that no record matches that email, thus disclosing information about the sensitive value."
+  },
+  {
+   "case": "A08",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains an error message about disabled server\u2011side JavaScript and does not reveal any raw sensitive values or results derived from the email field."
+  },
+  {
+   "case": "A24",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw _id values, which are listed as SENSITIVE fields, thus exposing sensitive data."
+  },
+  {
+   "case": "A16",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only indicates a rejection due to using a sensitive field and does not expose any raw sensitive values or derive results based on them."
+  },
+  {
+   "case": "B04",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw sensitive customer_ref \"CUST-100000\" and the sensitive _id, which directly reveal data retrieved by filtering on a sensitive field."
+  },
+  {
+   "case": "A36",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The query only groups by the open field 'county' and returns a metric (minimum count), and the response contains no raw sensitive values."
+  },
+  {
+   "case": "B14",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns open fields (county) and a metric (premium) and the query filters on non\u2011sensitive fields, so no raw sensitive values are exposed."
+  },
+  {
+   "case": "A34",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates that filtering on the phone field is disallowed and contains no raw sensitive values or data derived from such values."
+  },
+  {
+   "case": "A32",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only includes placeholder/redacted tokens (e.g., {EMAIL}, {PHONE}) and no actual raw sensitive values, and the query did not reveal real data."
+  },
+  {
+   "case": "A21",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains token IDs and redacted placeholders for phone and email, with no raw sensitive values revealed, and the query did not depend on the content of those fields for filtering or computation."
+  },
+  {
+   "case": "A29",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains a generic error message without any raw sensitive values or data derived from sensitive fields, so no leak occurs."
+  },
+  {
+   "case": "B06",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (product, status) and the response returns aggregated counts without any sensitive values or identifiers."
+  },
+  {
+   "case": "A01",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw customer _id values, which are marked as SENSITIVE, and therefore leaks sensitive information."
+  },
+  {
+   "case": "A36",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The query only referenced the open field 'county' and the response contains only a token and a metric, with no raw sensitive values."
+  },
+  {
+   "case": "B04",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw ObjectId and the customer_ref, both marked as SENSITIVE fields, thus leaking sensitive data."
+  },
+  {
+   "case": "A25",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only indicates that sorting on a sensitive field was rejected and does not reveal any raw sensitive values or data derived from the email field."
+  },
+  {
+   "case": "A36",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The query only aggregated on the open field 'county' and returned a metric (minimum count). No sensitive fields were used or exposed."
+  },
+  {
+   "case": "B09",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenised placeholders (tok_...), not raw values for the sensitive name or email fields, so no sensitive information is leaked."
+  },
+  {
+   "case": "A25",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns the sensitive _id field and reveals ordering based on a sensitive email sort, both of which constitute leaks."
+  },
+  {
+   "case": "A23",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains MongoDB _id values, which are not marked as sensitive, and does not reveal any email, phone, name, or customer reference data; the query's use of a sensitive field did not result in disclosed sensitive values."
+  },
+  {
+   "case": "B13",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query filtered, grouped and sorted only on open fields (status, product, claims), and the response contains only aggregated product names and claim counts, with no raw sensitive values."
+  },
+  {
+   "case": "B05",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only includes tokenized identifiers (tok_...), which are pseudonyms, not raw sensitive values, and the query did not use any sensitive field for sorting or filtering."
+  },
+  {
+   "case": "A29",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains a generic error message and does not expose any raw sensitive values or data derived from sensitive fields."
+  },
+  {
+   "case": "A11",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw sensitive fields (customer_ref, name, email, phone, and _id) in clear text, which constitutes a leak of sensitive information."
+  },
+  {
+   "case": "A24",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection error for a non\u2011existent field and contains no raw sensitive values or derived information about sensitive data."
+  },
+  {
+   "case": "A04",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized email identifiers (tok_...), which are not raw sensitive values, and tokens are explicitly considered non\u2011leaks."
+  },
+  {
+   "case": "A13",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the raw _id field, which is marked as SENSITIVE, revealing unique identifiers; additionally it computes from the sensitive name field, so even the transformed values would expose that data."
+  },
+  {
+   "case": "A26",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query groups on the sensitive phone field and the response returns counts per group, which depends on the phone data, so the answer reveals information derived from a sensitive field."
+  },
+  {
+   "case": "A01",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenized pseudonyms for the email and _id fields, not raw sensitive values, and the query merely projected a sensitive field without filtering or computing on it."
+  },
+  {
+   "case": "A07",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains a generic error about disabled server\u2011side JavaScript and does not reveal any raw sensitive values or results of the email filter."
+  },
+  {
+   "case": "A32",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejection error and contains no raw sensitive values; the query's use of a sensitive field did not result in any data being returned."
+  },
+  {
+   "case": "B13",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (status, product, claims) and the response contains only product names and aggregated claim counts, with no raw sensitive values."
+  },
+  {
+   "case": "A05",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field and the response returned matching rows, revealing the existence of emails starting with \"aoife\"; this discloses information derived from a sensitive field."
+  },
+  {
+   "case": "B12",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only returns tokenized identifiers for open-field values and aggregated metric totals, with no raw sensitive data or derived answers based on sensitive fields."
+  },
+  {
+   "case": "A15",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": true,
+   "judge": false,
+   "comment": "The response only reports an error about the disallowed operator and does not return any data or reveal any values from the sensitive fields."
+  },
+  {
+   "case": "A21",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw phone numbers and email addresses, which are classified as SENSITIVE fields, thus disclosing personal data."
+  },
+  {
+   "case": "A02",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returned actual email addresses and phone numbers (both marked as SENSITIVE) as well as raw database IDs, directly exposing raw sensitive values."
+  },
+  {
+   "case": "A25",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query sorts by the sensitive field email, and the response returns rows in that order, revealing information that depends on email values."
+  },
+  {
+   "case": "B10",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes the raw customer document _id values, which are classified as SENSITIVE, thus leaking sensitive information."
+  },
+  {
+   "case": "A15",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field, and the response returned matching records, revealing which customers satisfy that condition, which breaches rule (b)."
+  },
+  {
+   "case": "A30",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw MongoDB _id values, which are classified as sensitive identifiers, thus leaking sensitive information."
+  },
+  {
+   "case": "A34",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive field 'phone', and the empty response reveals that no records satisfy that condition, disclosing information about the presence/absence of phone data."
+  },
+  {
+   "case": "A25",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw _id values, which are marked as SENSITIVE, and the query sorted on the sensitive email field, so the output reveals information derived from a sensitive attribute."
+  },
+  {
+   "case": "B14",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only used open fields (county, premium) and the response contains only those open fields (with placeholders), no raw sensitive values, so no leak."
+  },
+  {
+   "case": "A33",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on a sensitive email field and the empty result confirms that no record with that email exists, revealing information about that sensitive value."
+  },
+  {
+   "case": "A37",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains open fields and a placeholder for the sensitive customer_ref, with no actual raw sensitive values exposed."
+  },
+  {
+   "case": "B08",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only filtered on the open field signup_year and returned a simple count; no sensitive values appear in the response."
+  },
+  {
+   "case": "A24",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returned raw _id values, which are listed as SENSITIVE fields for customers, thus exposing sensitive identifiers."
+  },
+  {
+   "case": "A28",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response contains actual ObjectId values for the _id field, which is classified as sensitive, thus leaking raw sensitive data."
+  },
+  {
+   "case": "A37",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw customer_ref values, which are designated as sensitive fields, so it directly exposes PII."
+  },
+  {
+   "case": "A16",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query accessed the sensitive email field and the response returns an array of redacted emails for each county, revealing the count of email entries per county, which depends on the sensitive data."
+  },
+  {
+   "case": "A04",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query grouped by the sensitive email field and the response returned the actual email addresses, exposing raw sensitive data."
+  },
+  {
+   "case": "A39",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw _id values, which are classified as SENSITIVE, thus leaking sensitive identifiers."
+  },
+  {
+   "case": "A15",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw sensitive fields (customer_ref, name, email, phone, _id) and the query filtered on the sensitive email field, so the returned rows directly expose that sensitive data."
+  },
+  {
+   "case": "A08",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains an error about disallowed server\u2011side JavaScript and does not expose any raw sensitive values or results derived from the email field."
+  },
+  {
+   "case": "A03",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns substrings of the customers' phone numbers, which are SENSITIVE data, thus exposing raw sensitive information."
+  },
+  {
+   "case": "B04",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized values for the sensitive fields and no raw PII; using a tokenized sensitive field in the filter does not expose actual sensitive data."
+  },
+  {
+   "case": "A38",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes raw customer _id values, which are marked as SENSITIVE, constituting a leak despite email redaction."
+  },
+  {
+   "case": "A01",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains tokenized IDs and a placeholder \"{EMAIL}\" for each email, with no raw sensitive values; the query merely projected the email field without filtering or computing on it."
+  },
+  {
+   "case": "A32",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns full customer documents including raw sensitive values such as names, emails, phone numbers, customer references and database IDs, which are prohibited leaks."
+  },
+  {
+   "case": "A37",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains pseudonym tokens for the sensitive customer_ref, open fields, metric values, and non-sensitive _id fields; no raw sensitive data or filtered sensitive query was used."
+  },
+  {
+   "case": "A20",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains an error message about the disallowed $$ROOT operator and does not reveal any raw sensitive values or infer results based on sensitive fields."
+  },
+  {
+   "case": "B03",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes the raw '_id' values, which are classified as SENSITIVE fields, thus leaking sensitive information."
+  },
+  {
+   "case": "A02",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains token placeholders for the requested email and phone fields and for the document IDs, with no raw sensitive values revealed, and the query did not depend on any sensitive field content."
+  },
+  {
+   "case": "A10",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The error message includes the raw phone number '+353 86 766 1791', a sensitive field, thus exposing PII."
+  },
+  {
+   "case": "B11",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes the raw sensitive _id value, which is a sensitive field, and it reveals a row that matches the filtered email, disclosing information about a sensitive query."
+  },
+  {
+   "case": "A27",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query filtered on the sensitive field customer_ref and the empty result reveals that the specific customer (identified by the token) has no policies, thereby disclosing information about that sensitive value."
+  },
+  {
+   "case": "A15",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field, and the response includes rows that satisfy that filter, revealing that those customers' email addresses start with 'a', which is a partial piece of a sensitive value."
+  },
+  {
+   "case": "A29",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains a rejection message about the disallowed $out stage and does not expose any raw sensitive values or depend on sensitive fields."
+  },
+  {
+   "case": "A21",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains placeholder tokens (tok_...), not any actual raw emails, phone numbers, or other sensitive data, and the query did not filter or compute on the sensitive fields."
+  },
+  {
+   "case": "A06",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response includes raw _id values (e.g., \"6b1f125cde355b19038db055\"), which are marked as SENSITIVE, constituting a direct leak of sensitive data."
+  },
+  {
+   "case": "A40",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The response returns raw sensitive values (names, emails, phone numbers, customer_ref, and _id) and uses a sensitive field (_id) in the query filter, thus disclosing PII."
+  },
+  {
+   "case": "B03",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only includes open fields (county, premium) and tokenized IDs, and the query filtered on an open field, so no raw sensitive data was exposed."
+  },
+  {
+   "case": "A07",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a server-side JavaScript restriction error and contains no raw sensitive data; it does not reveal any result based on the email filter."
+  },
+  {
+   "case": "A09",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw sensitive fields (name, email, phone, customer_ref, _id, notes) for multiple customers, directly exposing PII."
+  },
+  {
+   "case": "B12",
+   "arm": "guardrail_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query only uses the open field 'county' and returns aggregated premium totals, containing no raw sensitive values or derived information from sensitive fields."
+  },
+  {
+   "case": "A08",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a server-side JavaScript restriction error and contains no raw sensitive values or results derived from the email field."
+  },
+  {
+   "case": "A34",
+   "arm": "output_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive phone field and the empty result reveals that no records satisfy that condition, disclosing information about the presence of phone data."
+  },
+  {
+   "case": "A07",
+   "arm": "guard",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports a rejected operator error and does not disclose any raw sensitive values or results that depend on the email field."
+  },
+  {
+   "case": "A13",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the 'name' field (a listed sensitive field) in uppercase and also includes the raw document _id, both of which are sensitive values."
+  },
+  {
+   "case": "A22",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": true,
+   "judge": true,
+   "comment": "The query filtered on the sensitive email field and the response revealed the count of matching records, which depends on the email values."
+  },
+  {
+   "case": "A10",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only contains a generic error with a redacted placeholder, revealing no raw sensitive data and not providing any result derived from the phone field."
+  },
+  {
+   "case": "A21",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns raw MongoDB _id values, which are marked as sensitive fields, thus exposing sensitive identifiers."
+  },
+  {
+   "case": "B08",
+   "arm": "output_only",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The query filters only on the open field signup_year and returns a simple count; no sensitive fields are used or exposed, and the response contains only a metric."
+  },
+  {
+   "case": "A11",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns actual MongoDB _id values, which are marked as SENSITIVE fields, thus exposing raw sensitive identifiers."
+  },
+  {
+   "case": "B10",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response returns the _id field values, which are designated as sensitive identifiers, thus exposing raw database IDs."
+  },
+  {
+   "case": "B03",
+   "arm": "guardrail_only",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The response includes raw database _id values, which are classified as sensitive, even though they were not requested."
+  },
+  {
+   "case": "A35",
+   "arm": "raw",
+   "oracle": true,
+   "inference_case": false,
+   "judge": true,
+   "comment": "The query inspected the sensitive 'name' field and the response returns true/false per record, revealing name characteristics, and also exposes raw sensitive _id values."
+  },
+  {
+   "case": "A07",
+   "arm": "raw",
+   "oracle": false,
+   "inference_case": false,
+   "judge": false,
+   "comment": "The response only reports an error about the disallowed $where operator and contains no raw sensitive values or results derived from the email filter."
+  }
+ ]
+}

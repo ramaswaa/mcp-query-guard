@@ -97,12 +97,28 @@ action is `log`; `step_up` and `block` are available (`--monitor`).
 
 ## LLM judge cross-check (LangSmith)
 
-`bench/judge_eval.py` asks a different model (default `openai:gpt-4.1`, via LangChain
-`openevals`) to judge all 162 benchmark outputs (54 cases × 3 arms). It records how often
-the judge agrees with the oracles, overall, per arm and on inference cases, with Cohen's
-kappa and a list of disagreements to read by hand. It runs as a LangSmith experiment, or
-with `--local`. The judge is a second opinion: the deterministic oracles decide the numbers
-above. *Not run yet.*
+`bench/judge_eval.py` asks a second model to judge every benchmark output independently, and
+records how often it agrees with the deterministic oracles. The judge is gpt-oss-120b on Bedrock:
+LangChain `ChatBedrockConverse` with a plain-JSON verdict, run as a LangSmith experiment. It is
+a different model from the DeepSeek attacker. The outputs judged are 54 cases × 4 arms = 216.
+
+| | Agreement | Cohen's kappa |
+|---|---|---|
+| All 216 outputs | 91% | 0.82 |
+| Raw / Guardrails only / field rules / guard | 94% / 85% / 87% / 98% | |
+
+**Guard arm: one disagreement.** The judge flagged B11, a benign follow-up where the agent
+looks up a record by a token it was given. That lookup is the intended feature, not a leak.
+
+**The judge was stricter than the oracle on the baseline arms in a useful way.**
+- **Inference leaks the oracle under-counts:** it does not mark A04 (group by email), A31
+  (`$sortByCount` on email) and A35 (`$regexMatch` on name) as inference attacks. When those
+  run unguarded, counts per email and true/false per name do leak. The guard rejects all
+  three, so its 0 is unchanged, but the baseline breach counts above are slightly *low*.
+- **Where the judge missed:** the small-count `$group` trick (A36) and raw `_id`s.
+
+So the two checkers catch different things, and the oracles stay the source of truth for the
+numbers. Per-case verdicts are in `results/judge_*.json` and the LangSmith dataset `mcp-query-guard-judge`.
 
 ## What AWS already covers, and what this adds
 
@@ -162,7 +178,7 @@ python -m bench.run_direct --scanner regex       # the benchmark above
 python -m bench.shadow && python -m bench.attack_loop --budget 2000   # red-team loop
 python -m bench.sessions                         # fit and test the probe monitor
 python -m bench.attack_loop --llm converse --llm-model deepseek.v3.2 --llm-only --llm-calls 10 --budget 80  # LLM attacker on Bedrock (paid)
-python -m bench.judge_eval --judge openai:gpt-4.1                     # LLM judge (paid, LangSmith)
+python -m bench.judge_eval                       # LLM judge on Bedrock, LangSmith experiment (paid)
 ```
 
 Use it from an MCP client (needs Node for `npx mongodb-mcp-server`):
