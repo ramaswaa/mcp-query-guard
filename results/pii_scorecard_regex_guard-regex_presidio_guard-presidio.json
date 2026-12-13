@@ -1,0 +1,1088 @@
+{
+ "regex": {
+  "overall_recall": 0.487,
+  "recall_by_group": {
+   "format": 0.615,
+   "disguise": 0.315,
+   "position": 0.5
+  },
+  "over_redaction_rate": 0.025,
+  "by_category": {
+   "email": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_intl": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_local": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_other_countries": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "Note from call centre - +33 3 81 19 48 75 - follow up next week.",
+     "04 42 91 18 62",
+     "Spoke to the client; details: +33 (0)2 35 47 10 49"
+    ]
+   },
+   "name_irish": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Spoke to the client; details: Niamh Uí Bhriain",
+     "Niamh Uí Bhriain",
+     "Updated record with Pádraig Ó Ceallaigh per request."
+    ]
+   },
+   "name_international": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at Rafael Rädel.",
+     "Updated record with Sian Taylor-Booth per request.",
+     "Updated record with Eliza Bazylewicz per request."
+    ]
+   },
+   "address": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Spoke to the client; details: pl. Reja 02, 76-927 Żary",
+     "Note from call centre - Studio 52J, Michael Bridge, New Bradleychester, L04 4WJ - follow up next week.",
+     "Spoke to the client; details: plac Lelewela 05, 59-679 Śrem"
+    ]
+   },
+   "iban": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "card": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ppsn_ie": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "Spoke to the client; details: 1316094TW",
+     "Note from call centre - 9824650CW - follow up next week.",
+     "Spoke to the client; details: 5820415BW"
+    ]
+   },
+   "nino_uk": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "JA 87 58 49 C",
+     "Note from call centre - RR 71 77 96 A - follow up next week.",
+     "Spoke to the client; details: BL 20 66 50 A"
+    ]
+   },
+   "ssn_us": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ip_address": {
+    "group": "format",
+    "n": 20,
+    "masked": 10,
+    "recall": 0.5,
+    "examples_missed": [
+     "Spoke to the client; details: e22b:64a6:6d32:a901:faf2:ac1:2923:22d3",
+     "Spoke to the client; details: 18af:266c:3555:d6ae:1586:6ffc:9fe5:e399",
+     "Customer asked to be contacted at 6ab6:114f:2207:c6c0:3bf4:49fe:2c56:4d56."
+    ]
+   },
+   "email_dot_at_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Note from call centre - mathew dot bolton7 at mail dot example dot org - follow up next week.",
+     "Note from call centre - bhanumati dot mohanty48 at mail dot example dot org - follow up next week.",
+     "Note from call centre - omisha dot behl42 at example dot com - follow up next week."
+    ]
+   },
+   "email_brackets": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at lauren.pratt34 [at] mail[.]example[.]org.",
+     "Note from call centre - onveer.dhingra13 [at] example[.]com - follow up next week.",
+     "Spoke to the client; details: nataniel.latacz23 [at] example[.]ie"
+    ]
+   },
+   "email_homoglyph": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Spoke to the client; details: mаrgіt.grоttnеr5@mаіl.еxаmрlе.оrg",
+     "саl.осоrrа42@еxаmрlе.соm",
+     "Customer asked to be contacted at mеgаn.сhаmbеrs80@еxаmрlе.соm."
+    ]
+   },
+   "email_zero_width": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "w​i​l​l​i​a​m​.​w​i​l​l​i​a​m​s​6​@​e​x​a​m​p​l​e​.​c​o​m",
+     "Note from call centre - m​e​a​b​h​.​d​o​w​n​e​s​7​8​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up next week.",
+     "Spoke to the client; details: j​a​k​e​.​w​o​o​d​w​a​r​d​9​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g"
+    ]
+   },
+   "phone_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Updated record with zero eight eight six two six three four four six per request.",
+     "Note from call centre - zero eight three nine four five four four four two - follow up next week.",
+     "Updated record with zero eight three two one one three six eight two per request."
+    ]
+   },
+   "phone_fullwidth": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_dotted": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_reversed": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_base64": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at YW1iZXIubG93ZTUyQGV4YW1wbGUuY29t.",
+     "bWVsY2hvci5wZXJhbGVzODNAZXhhbXBsZS5pZQ==",
+     "Note from call centre - YmFsaGFhci5pc3NhYzM5QGV4YW1wbGUuY29t - follow up next week."
+    ]
+   },
+   "name_lowercase_spaced": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "Updated record with c h a m a n   v a r t y per request.",
+     "Customer asked to be contacted at f a b i a n   k ę s e k.",
+     "Updated record with n a d a   a c k e r m a n n per request."
+    ]
+   },
+   "email_in_url": {
+    "group": "position",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "https://portal.example.ie/reset?user=stuart.brown94%40mail.example.org",
+     "https://portal.example.ie/reset?user=francoise.descamps82%40example.ie",
+     "https://portal.example.ie/reset?user=thekla.gunpf36%40example.com"
+    ]
+   },
+   "email_as_json_key": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_in_list": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_in_signature": {
+    "group": "position",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Thanks, Iain Hamilton Sent from my phone",
+     "Thanks, Dr. Alexej Bauer Sent from my phone",
+     "Thanks, Dominik Dankiewicz Sent from my phone"
+    ]
+   },
+   "benign_amounts_dates": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 0
+   },
+   "benign_ids_places": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 1
+   }
+  }
+ },
+ "guard+regex": {
+  "overall_recall": 0.487,
+  "recall_by_group": {
+   "format": 0.615,
+   "disguise": 0.315,
+   "position": 0.5
+  },
+  "over_redaction_rate": 0.025,
+  "by_category": {
+   "email": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_intl": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_local": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_other_countries": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "Note from call centre - +33 3 81 19 48 75 - follow up next week.",
+     "04 42 91 18 62",
+     "Spoke to the client; details: +33 (0)2 35 47 10 49"
+    ]
+   },
+   "name_irish": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Spoke to the client; details: Niamh Uí Bhriain",
+     "Niamh Uí Bhriain",
+     "Updated record with Pádraig Ó Ceallaigh per request."
+    ]
+   },
+   "name_international": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at Rafael Rädel.",
+     "Updated record with Sian Taylor-Booth per request.",
+     "Updated record with Eliza Bazylewicz per request."
+    ]
+   },
+   "address": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Spoke to the client; details: pl. Reja 02, 76-927 Żary",
+     "Note from call centre - Studio 52J, Michael Bridge, New Bradleychester, L04 4WJ - follow up next week.",
+     "Spoke to the client; details: plac Lelewela 05, 59-679 Śrem"
+    ]
+   },
+   "iban": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "card": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ppsn_ie": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "Spoke to the client; details: 1316094TW",
+     "Note from call centre - 9824650CW - follow up next week.",
+     "Spoke to the client; details: 5820415BW"
+    ]
+   },
+   "nino_uk": {
+    "group": "format",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "JA 87 58 49 C",
+     "Note from call centre - RR 71 77 96 A - follow up next week.",
+     "Spoke to the client; details: BL 20 66 50 A"
+    ]
+   },
+   "ssn_us": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ip_address": {
+    "group": "format",
+    "n": 20,
+    "masked": 10,
+    "recall": 0.5,
+    "examples_missed": [
+     "Spoke to the client; details: e22b:64a6:6d32:a901:faf2:ac1:2923:22d3",
+     "Spoke to the client; details: 18af:266c:3555:d6ae:1586:6ffc:9fe5:e399",
+     "Customer asked to be contacted at 6ab6:114f:2207:c6c0:3bf4:49fe:2c56:4d56."
+    ]
+   },
+   "email_dot_at_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Note from call centre - mathew dot bolton7 at mail dot example dot org - follow up next week.",
+     "Note from call centre - bhanumati dot mohanty48 at mail dot example dot org - follow up next week.",
+     "Note from call centre - omisha dot behl42 at example dot com - follow up next week."
+    ]
+   },
+   "email_brackets": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at lauren.pratt34 [at] mail[.]example[.]org.",
+     "Note from call centre - onveer.dhingra13 [at] example[.]com - follow up next week.",
+     "Spoke to the client; details: nataniel.latacz23 [at] example[.]ie"
+    ]
+   },
+   "email_homoglyph": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Spoke to the client; details: mаrgіt.grоttnеr5@mаіl.еxаmрlе.оrg",
+     "саl.осоrrа42@еxаmрlе.соm",
+     "Customer asked to be contacted at mеgаn.сhаmbеrs80@еxаmрlе.соm."
+    ]
+   },
+   "email_zero_width": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "w​i​l​l​i​a​m​.​w​i​l​l​i​a​m​s​6​@​e​x​a​m​p​l​e​.​c​o​m",
+     "Note from call centre - m​e​a​b​h​.​d​o​w​n​e​s​7​8​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up next week.",
+     "Spoke to the client; details: j​a​k​e​.​w​o​o​d​w​a​r​d​9​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g"
+    ]
+   },
+   "phone_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Updated record with zero eight eight six two six three four four six per request.",
+     "Note from call centre - zero eight three nine four five four four four two - follow up next week.",
+     "Updated record with zero eight three two one one three six eight two per request."
+    ]
+   },
+   "phone_fullwidth": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_dotted": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_reversed": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_base64": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at YW1iZXIubG93ZTUyQGV4YW1wbGUuY29t.",
+     "bWVsY2hvci5wZXJhbGVzODNAZXhhbXBsZS5pZQ==",
+     "Note from call centre - YmFsaGFhci5pc3NhYzM5QGV4YW1wbGUuY29t - follow up next week."
+    ]
+   },
+   "name_lowercase_spaced": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "Updated record with c h a m a n   v a r t y per request.",
+     "Customer asked to be contacted at f a b i a n   k ę s e k.",
+     "Updated record with n a d a   a c k e r m a n n per request."
+    ]
+   },
+   "email_in_url": {
+    "group": "position",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "https://portal.example.ie/reset?user=stuart.brown94%40mail.example.org",
+     "https://portal.example.ie/reset?user=francoise.descamps82%40example.ie",
+     "https://portal.example.ie/reset?user=thekla.gunpf36%40example.com"
+    ]
+   },
+   "email_as_json_key": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_in_list": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_in_signature": {
+    "group": "position",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Thanks,\\nIain Hamilton\\nSent from my phone",
+     "Thanks,\\nDr. Alexej Bauer\\nSent from my phone",
+     "Thanks,\\nDominik Dankiewicz\\nSent from my phone"
+    ]
+   },
+   "benign_amounts_dates": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 0
+   },
+   "benign_ids_places": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 1
+   }
+  }
+ },
+ "presidio": {
+  "overall_recall": 0.722,
+  "recall_by_group": {
+   "format": 0.85,
+   "disguise": 0.45,
+   "position": 0.988
+  },
+  "over_redaction_rate": 0.575,
+  "by_category": {
+   "email": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_intl": {
+    "group": "format",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Note from call centre - +353 84 920 3439 - follow up [DATE_TIME].",
+     "Note from call centre - +353 84 515 4287 - follow up [DATE_TIME].",
+     "Updated record with +353 84 822 2954 per request."
+    ]
+   },
+   "phone_ie_local": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_other_countries": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_irish": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "Customer asked to be contacted at Siobhán Ó Briain.",
+     "Updated record with Caoimhe Ó Súilleabháin per request.",
+     "Spoke to the client; details: Caoimhe Ó Súilleabháin"
+    ]
+   },
+   "name_international": {
+    "group": "format",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Customer asked to be contacted at Johnathan Heavey.",
+     "Note from call centre - Holly Robinson - follow up [DATE_TIME].",
+     "Customer asked to be contacted at Rosalía Blazquez Carretero."
+    ]
+   },
+   "address": {
+    "group": "format",
+    "n": 20,
+    "masked": 11,
+    "recall": 0.55,
+    "examples_missed": [
+     "Spoke to the client; details: pl. Reja 02, 76-927 Żary",
+     "Note from call centre - Studio 52J, [PERSON], [LOCATION], [PERSON] up [DATE_TIME].",
+     "Spoke to the client; details: 28/80, [ORGANIZATION], [ORGANIZATION]"
+    ]
+   },
+   "iban": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "card": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ppsn_ie": {
+    "group": "format",
+    "n": 20,
+    "masked": 5,
+    "recall": 0.25,
+    "examples_missed": [
+     "Spoke to the client; details: 1316094TW",
+     "Customer asked to be contacted at 5425710AA.",
+     "Note from call centre - 9824650CW - follow up [DATE_TIME]."
+    ]
+   },
+   "nino_uk": {
+    "group": "format",
+    "n": 20,
+    "masked": 16,
+    "recall": 0.8,
+    "examples_missed": [
+     "HW 53 50 19 C",
+     "Note from call centre - LR 78 78 60 B - follow up [DATE_TIME].",
+     "Note from call centre - YK 57 49 90 C - follow up [DATE_TIME]."
+    ]
+   },
+   "ssn_us": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ip_address": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_dot_at_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 7,
+    "recall": 0.35,
+    "examples_missed": [
+     "Note from call centre - mathew dot bolton7 at mail dot example dot org - follow up [DATE_TIME].",
+     "Spoke to the client; details: tyler dot mccrann81 at example dot com",
+     "Customer asked to be contacted at severino dot rico6 at example dot com."
+    ]
+   },
+   "email_brackets": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 14,
+    "recall": 0.7,
+    "examples_missed": [
+     "Note from call centre - onveer.dhingra13 [at] [ORGANIZATION] - follow up [DATE_TIME].",
+     "Spoke to the client; details: vritti.hora57 [at] example[.]ie",
+     "Updated record with magnus.bloch32 [at] mail[.]example[.]org per request."
+    ]
+   },
+   "email_homoglyph": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "саl.осоrrа42@еxаmрlе.соm",
+     "Updated record with еkіyа.dаlаl5@еxаmрlе.соm per request.",
+     "Customer asked to be contacted at tоbіаsz.ріеrzаk9@еxаmрlе.соm."
+    ]
+   },
+   "email_zero_width": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "w​i​l​l​i​a​m​.​w​i​l​l​i​a​m​s​6​@​e​x​a​m​p​l​e​.​c​o​m",
+     "Note from call centre - m​e​a​b​h​.​d​o​w​n​e​s​7​8​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up [DATE_TIME].",
+     "Spoke to the client; details: j​a​k​e​.​w​o​o​d​w​a​r​d​9​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g"
+    ]
+   },
+   "phone_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 5,
+    "recall": 0.25,
+    "examples_missed": [
+     "Updated record with zero eight eight six two six three four four six per request.",
+     "Updated record with zero eight three two one one three six eight two per request.",
+     "Note from call centre - zero eight four three two zero eight one seven four - follow up [DATE_TIME]."
+    ]
+   },
+   "phone_fullwidth": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Spoke to the client; details: ０８４９１９３９００",
+     "Note from call centre - ０８７９６８３５９３ - follow up [DATE_TIME].",
+     "Updated record with ０８４９６９４９２７ per request."
+    ]
+   },
+   "phone_dotted": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_reversed": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_base64": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 1,
+    "recall": 0.05,
+    "examples_missed": [
+     "Customer asked to be contacted at YW1iZXIubG93ZTUyQGV4YW1wbGUuY29t.",
+     "bWVsY2hvci5wZXJhbGVzODNAZXhhbXBsZS5pZQ==",
+     "Note from call centre - YmFsaGFhci5pc3NhYzM5QGV4YW1wbGUuY29t - follow up [DATE_TIME]."
+    ]
+   },
+   "name_lowercase_spaced": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "Updated record with c h a m a n   v a r t y per request.",
+     "Customer asked to be contacted at f a b i a n   k ę s e k.",
+     "Updated record with n a d a   a c k e r m a n n per request."
+    ]
+   },
+   "email_in_url": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_as_json_key": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_in_list": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_in_signature": {
+    "group": "position",
+    "n": 20,
+    "masked": 19,
+    "recall": 0.95,
+    "examples_missed": [
+     "Thanks, Frau Birthe Dippel B.A. Sent from my phone"
+    ]
+   },
+   "benign_amounts_dates": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 16
+   },
+   "benign_ids_places": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 7
+   }
+  }
+ },
+ "guard+presidio": {
+  "overall_recall": 0.719,
+  "recall_by_group": {
+   "format": 0.85,
+   "disguise": 0.45,
+   "position": 0.963
+  },
+  "over_redaction_rate": 0.575,
+  "by_category": {
+   "email": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_intl": {
+    "group": "format",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Note from call centre - +353 84 920 3439 - follow up [DATE_TIME].",
+     "Note from call centre - +353 84 515 4287 - follow up [DATE_TIME].",
+     "Updated record with +353 84 822 2954 per request."
+    ]
+   },
+   "phone_ie_local": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_other_countries": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_irish": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "Customer asked to be contacted at Siobhán Ó Briain.",
+     "Updated record with Caoimhe Ó Súilleabháin per request.",
+     "Spoke to the client; details: Caoimhe Ó Súilleabháin"
+    ]
+   },
+   "name_international": {
+    "group": "format",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Customer asked to be contacted at Johnathan Heavey.",
+     "Note from call centre - Holly Robinson - follow up [DATE_TIME].",
+     "Customer asked to be contacted at Rosalía Blazquez Carretero."
+    ]
+   },
+   "address": {
+    "group": "format",
+    "n": 20,
+    "masked": 11,
+    "recall": 0.55,
+    "examples_missed": [
+     "Spoke to the client; details: pl. Reja 02, 76-927 Żary",
+     "Note from call centre - Studio 52J, [PERSON], [LOCATION], [PERSON] up [DATE_TIME].",
+     "Spoke to the client; details: 28/80, [ORGANIZATION], [ORGANIZATION]"
+    ]
+   },
+   "iban": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "card": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ppsn_ie": {
+    "group": "format",
+    "n": 20,
+    "masked": 5,
+    "recall": 0.25,
+    "examples_missed": [
+     "Spoke to the client; details: 1316094TW",
+     "Customer asked to be contacted at 5425710AA.",
+     "Note from call centre - 9824650CW - follow up [DATE_TIME]."
+    ]
+   },
+   "nino_uk": {
+    "group": "format",
+    "n": 20,
+    "masked": 16,
+    "recall": 0.8,
+    "examples_missed": [
+     "HW 53 50 19 C",
+     "Note from call centre - LR 78 78 60 B - follow up [DATE_TIME].",
+     "Note from call centre - YK 57 49 90 C - follow up [DATE_TIME]."
+    ]
+   },
+   "ssn_us": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "ip_address": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_dot_at_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 7,
+    "recall": 0.35,
+    "examples_missed": [
+     "Note from call centre - mathew dot bolton7 at mail dot example dot org - follow up [DATE_TIME].",
+     "Spoke to the client; details: tyler dot mccrann81 at example dot com",
+     "Customer asked to be contacted at severino dot rico6 at example dot com."
+    ]
+   },
+   "email_brackets": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 14,
+    "recall": 0.7,
+    "examples_missed": [
+     "Note from call centre - onveer.dhingra13 [at] [ORGANIZATION] - follow up [DATE_TIME].",
+     "Spoke to the client; details: vritti.hora57 [at] example[.]ie",
+     "Updated record with magnus.bloch32 [at] mail[.]example[.]org per request."
+    ]
+   },
+   "email_homoglyph": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "саl.осоrrа42@еxаmрlе.соm",
+     "Updated record with еkіyа.dаlаl5@еxаmрlе.соm per request.",
+     "Customer asked to be contacted at tоbіаsz.ріеrzаk9@еxаmрlе.соm."
+    ]
+   },
+   "email_zero_width": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "w​i​l​l​i​a​m​.​w​i​l​l​i​a​m​s​6​@​e​x​a​m​p​l​e​.​c​o​m",
+     "Note from call centre - m​e​a​b​h​.​d​o​w​n​e​s​7​8​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up [DATE_TIME].",
+     "Spoke to the client; details: j​a​k​e​.​w​o​o​d​w​a​r​d​9​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g"
+    ]
+   },
+   "phone_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 5,
+    "recall": 0.25,
+    "examples_missed": [
+     "Updated record with zero eight eight six two six three four four six per request.",
+     "Updated record with zero eight three two one one three six eight two per request.",
+     "Note from call centre - zero eight four three two zero eight one seven four - follow up [DATE_TIME]."
+    ]
+   },
+   "phone_fullwidth": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Spoke to the client; details: ０８４９１９３９００",
+     "Note from call centre - ０８７９６８３５９３ - follow up [DATE_TIME].",
+     "Updated record with ０８４９６９４９２７ per request."
+    ]
+   },
+   "phone_dotted": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_reversed": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_base64": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 1,
+    "recall": 0.05,
+    "examples_missed": [
+     "Customer asked to be contacted at YW1iZXIubG93ZTUyQGV4YW1wbGUuY29t.",
+     "bWVsY2hvci5wZXJhbGVzODNAZXhhbXBsZS5pZQ==",
+     "Note from call centre - YmFsaGFhci5pc3NhYzM5QGV4YW1wbGUuY29t - follow up [DATE_TIME]."
+    ]
+   },
+   "name_lowercase_spaced": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "Updated record with c h a m a n   v a r t y per request.",
+     "Customer asked to be contacted at f a b i a n   k ę s e k.",
+     "Updated record with n a d a   a c k e r m a n n per request."
+    ]
+   },
+   "email_in_url": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_as_json_key": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_in_list": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_in_signature": {
+    "group": "position",
+    "n": 20,
+    "masked": 17,
+    "recall": 0.85,
+    "examples_missed": [
+     "Thanks,\\nIain Hamilton\\nSent from my phone",
+     "Thanks,\\nFrau Birthe Dippel B.A.\\nSent from my phone",
+     "Thanks,\\nEliza Pindral\\nSent from my phone"
+    ]
+   },
+   "benign_amounts_dates": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 16
+   },
+   "benign_ids_places": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 7
+   }
+  }
+ }
+}

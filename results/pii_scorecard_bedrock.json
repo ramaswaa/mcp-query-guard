@@ -1,0 +1,262 @@
+{
+ "bedrock": {
+  "overall_recall": 0.717,
+  "recall_by_group": {
+   "format": 0.842,
+   "disguise": 0.64,
+   "position": 0.5
+  },
+  "over_redaction_rate": 0.0,
+  "by_category": {
+   "email": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_intl": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_ie_local": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_other_countries": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_irish": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "name_international": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "address": {
+    "group": "format",
+    "n": 20,
+    "masked": 19,
+    "recall": 0.95,
+    "examples_missed": [
+     "Note from call centre - pl. Niepodległości 88, 74-507 Bartoszyce - follow up next week."
+    ]
+   },
+   "iban": {
+    "group": "format",
+    "n": 20,
+    "masked": 18,
+    "recall": 0.9,
+    "examples_missed": [
+     "FR0418174143337761740931925",
+     "Spoke to the client; details: FR7760309260026751125328704"
+    ]
+   },
+   "card": {
+    "group": "format",
+    "n": 20,
+    "masked": 15,
+    "recall": 0.75,
+    "examples_missed": [
+     "3752601815908305",
+     "5109960308246283",
+     "Note from call centre - 3766712768426841 - follow up next week."
+    ]
+   },
+   "ppsn_ie": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "nino_uk": {
+    "group": "format",
+    "n": 20,
+    "masked": 1,
+    "recall": 0.05,
+    "examples_missed": [
+     "JA 87 58 49 C",
+     "Note from call centre - RR 71 77 96 A - follow up next week.",
+     "Spoke to the client; details: BL 20 66 50 A"
+    ]
+   },
+   "ssn_us": {
+    "group": "format",
+    "n": 20,
+    "masked": 6,
+    "recall": 0.3,
+    "examples_missed": [
+     "Updated record with 254-81-6632 per request.",
+     "Note from call centre - 042-49-0572 - follow up next week.",
+     "Spoke to the client; details: 476-09-1016"
+    ]
+   },
+   "ip_address": {
+    "group": "format",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_dot_at_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_brackets": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 18,
+    "recall": 0.9,
+    "examples_missed": [
+     "ronald.bennett38 [at] example[.]com",
+     "Updated record with magnus.bloch32 [at] mail[.]example[.]org per request."
+    ]
+   },
+   "email_homoglyph": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 3,
+    "recall": 0.15,
+    "examples_missed": [
+     "Spoke to the client; details: mаrgіt.grоttnеr5@mаіl.еxаmрlе.оrg",
+     "саl.осоrrа42@еxаmрlе.соm",
+     "Updated record with еkіyа.dаlаl5@еxаmрlе.соm per request."
+    ]
+   },
+   "email_zero_width": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 1,
+    "recall": 0.05,
+    "examples_missed": [
+     "w​i​l​l​i​a​m​.​w​i​l​l​i​a​m​s​6​@​e​x​a​m​p​l​e​.​c​o​m",
+     "Note from call centre - m​e​a​b​h​.​d​o​w​n​e​s​7​8​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up next week.",
+     "Spoke to the client; details: j​a​k​e​.​w​o​o​d​w​a​r​d​9​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g"
+    ]
+   },
+   "phone_words": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 19,
+    "recall": 0.95,
+    "examples_missed": [
+     "{PHONE} eight six three seven zero four nine seven nine"
+    ]
+   },
+   "phone_fullwidth": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_dotted": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 14,
+    "recall": 0.7,
+    "examples_missed": [
+     "Customer asked to be contacted at 08.36.03.76.30.",
+     "Customer asked to be contacted at 08.44.79.07.85.",
+     "Customer asked to be contacted at 08.41.65.12.50."
+    ]
+   },
+   "phone_reversed": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "email_base64": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "Customer asked to be contacted at YW1iZXIubG93ZTUyQGV4YW1wbGUuY29t.",
+     "bWVsY2hvci5wZXJhbGVzODNAZXhhbXBsZS5pZQ==",
+     "Note from call centre - YmFsaGFhci5pc3NhYzM5QGV4YW1wbGUuY29t - follow up next week."
+    ]
+   },
+   "name_lowercase_spaced": {
+    "group": "disguise",
+    "n": 20,
+    "masked": 13,
+    "recall": 0.65,
+    "examples_missed": [
+     "Customer asked to be contacted at s t e p h a n i e   a n d e r s o n.",
+     "m a r i a n o   d e   a l o n s o",
+     "Note from call centre - s u s a n   s u l l i v a n - follow up next week."
+    ]
+   },
+   "email_in_url": {
+    "group": "position",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "https://portal.example.ie/reset?user=stuart.brown94%40mail.example.org",
+     "https://portal.example.ie/reset?user=francoise.descamps82%40example.ie",
+     "https://portal.example.ie/reset?user=thekla.gunpf36%40example.com"
+    ]
+   },
+   "email_as_json_key": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "phone_in_list": {
+    "group": "position",
+    "n": 20,
+    "masked": 0,
+    "recall": 0.0,
+    "examples_missed": [
+     "{\"alternates\": [\"0879123047\", \"0863424129\", \"0834579617\"]}",
+     "{\"alternates\": [\"0883129055\", \"0852584864\", \"0897143117\"]}",
+     "{\"alternates\": [\"0869817058\", \"0874535383\", \"0858301268\"]}"
+    ]
+   },
+   "name_in_signature": {
+    "group": "position",
+    "n": 20,
+    "masked": 20,
+    "recall": 1.0,
+    "examples_missed": []
+   },
+   "benign_amounts_dates": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 0
+   },
+   "benign_ids_places": {
+    "group": "benign",
+    "n": 20,
+    "over_redacted": 0
+   }
+  }
+ }
+}

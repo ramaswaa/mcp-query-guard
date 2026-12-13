@@ -148,6 +148,48 @@ looks up a record by a token it was given. That lookup is the intended feature, 
 So the two checkers catch different things, and the oracles stay the source of truth for the
 numbers. Per-case verdicts are in `results/judge_*.json` and the LangSmith dataset `mcp-query-guard-judge`.
 
+## PII scanner scorecard (free text)
+
+The guard tokenises or drops fields the policy marks sensitive, whatever their format. Free-text
+fields (`notes`) are different: there, the guard relies entirely on the plugged-in scanner. Running
+the corpus through the full guard gave the same per-category results as the scanner alone. So this
+measures the scanner layer.
+
+`bench/pii_corpus.py` generates 580 labelled texts (Faker, 8 locales, seeded), 20 per category,
+each with one planted value:
+- **Formats:** emails, Irish, UK, US, Indian and other phones, Irish and international names,
+  addresses, IBANs, cards, PPSN, UK NI numbers, US SSNs, IP addresses.
+- **Disguises:** `name dot surname at example dot ie`, `[at]`, Cyrillic lookalike letters,
+  zero-width spaces, numbers in words, fullwidth digits, reversed, base64.
+- **Positions:** inside a URL, as a JSON key, in a list, in a signature.
+- **Benign look-alikes:** amounts, dates, policy numbers and places, which should stay unchanged.
+
+A value counts as caught only if no trace of it survives, after undoing simple disguises
+(lookalike letters, zero-width spaces, fullwidth digits).
+
+| Planted values masked | Regex (built-in) | Presidio (default) | Bedrock Guardrails |
+|---|---|---|---|
+| Formats | 61% | 85% | 84% |
+| Disguises | 30% | 44% | 64% |
+| Positions | 50% | 99% | 50% |
+| **Benign texts wrongly changed** | 2% | **57%** | 0% |
+
+What the per-category results (`results/pii_scorecard_*.json`) show:
+- **No scanner handles base64, zero-width spaces or lookalike letters.** At most 3 of 20 caught.
+  Free text that an agent or user controls can carry PII past any of them.
+- **Bedrock Guardrails is the strongest on names and spelled-out values:** every name, 19 of 20
+  numbers in words, all 20 `dot`/`at` emails. It missed:
+  - URL-encoded emails (0/20)
+  - unseparated numbers in a JSON list (0/20)
+  - dotted phone numbers (14/20)
+- **Its SSN and UK NI scores (6/20, 1/20) are my configuration, not Guardrails:** the test
+  guardrail only enables 8 PII types, and those two aren't among them.
+- **Presidio catches the most positions but changes 57% of benign texts,** because its defaults
+  mask dates and places. It also missed Irish PPS numbers (5/20).
+- **The regex backstop catches numbers and plain emails, and no names.**
+
+Same author, same caveat: the corpus measures these disguises, not every disguise.
+
 ## What AWS already covers, and what this adds
 
 | Need | Use AWS for it | This project adds |
@@ -207,6 +249,7 @@ python -m bench.shadow && python -m bench.attack_loop --budget 2000   # red-team
 python -m bench.sessions                         # fit and test the probe monitor
 python -m bench.attack_loop --llm converse --llm-model eu.anthropic.claude-opus-4-6-v1 --llm-only --llm-calls 10 --budget 80  # LLM attacker on Bedrock (paid)
 python -m bench.judge_eval                       # LLM judge on Bedrock, LangSmith experiment (paid)
+python -m bench.pii_corpus --scanners regex presidio bedrock   # PII scanner scorecard (Bedrock part paid)
 ```
 
 Use it from an MCP client (needs Node for `npx mongodb-mcp-server`):

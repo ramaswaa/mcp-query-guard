@@ -1,0 +1,580 @@
+{"id": 0, "category": "email", "group": "format", "text": "Customer asked to be contacted at tristan.fernandes20@example.com.", "needles": ["tristan.fernandes20@example.com", "tristan.fernandes20"], "kind": "text", "benign": false}
+{"id": 1, "category": "email", "group": "format", "text": "hannah.horton69@example.ie", "needles": ["hannah.horton69@example.ie", "hannah.horton69"], "kind": "text", "benign": false}
+{"id": 2, "category": "email", "group": "format", "text": "Customer asked to be contacted at conall.sweeney65@example.ie.", "needles": ["conall.sweeney65@example.ie", "conall.sweeney65"], "kind": "text", "benign": false}
+{"id": 3, "category": "email", "group": "format", "text": "Customer asked to be contacted at neil.owen56@example.com.", "needles": ["neil.owen56@example.com", "neil.owen56"], "kind": "text", "benign": false}
+{"id": 4, "category": "email", "group": "format", "text": "Note from call centre - dalbir.tripathi12@mail.example.org - follow up next week.", "needles": ["dalbir.tripathi12@mail.example.org", "dalbir.tripathi12"], "kind": "text", "benign": false}
+{"id": 5, "category": "email", "group": "format", "text": "Spoke to the client; details: lucas.callanan73@example.ie", "needles": ["lucas.callanan73@example.ie", "lucas.callanan73"], "kind": "text", "benign": false}
+{"id": 6, "category": "email", "group": "format", "text": "Note from call centre - damian.mulqueeny74@mail.example.org - follow up next week.", "needles": ["damian.mulqueeny74@mail.example.org", "damian.mulqueeny74"], "kind": "text", "benign": false}
+{"id": 7, "category": "email", "group": "format", "text": "Updated record with christina.connor29@example.ie per request.", "needles": ["christina.connor29@example.ie", "christina.connor29"], "kind": "text", "benign": false}
+{"id": 8, "category": "email", "group": "format", "text": "Spoke to the client; details: john.arnold38@example.com", "needles": ["john.arnold38@example.com", "john.arnold38"], "kind": "text", "benign": false}
+{"id": 9, "category": "email", "group": "format", "text": "Updated record with darren.mason74@example.com per request.", "needles": ["darren.mason74@example.com", "darren.mason74"], "kind": "text", "benign": false}
+{"id": 10, "category": "email", "group": "format", "text": "Updated record with david.walker14@mail.example.org per request.", "needles": ["david.walker14@mail.example.org", "david.walker14"], "kind": "text", "benign": false}
+{"id": 11, "category": "email", "group": "format", "text": "Updated record with david.ranganathan48@example.ie per request.", "needles": ["david.ranganathan48@example.ie", "david.ranganathan48"], "kind": "text", "benign": false}
+{"id": 12, "category": "email", "group": "format", "text": "Updated record with adam.stewart73@example.ie per request.", "needles": ["adam.stewart73@example.ie", "adam.stewart73"], "kind": "text", "benign": false}
+{"id": 13, "category": "email", "group": "format", "text": "Updated record with chakradhar.deol64@mail.example.org per request.", "needles": ["chakradhar.deol64@mail.example.org", "chakradhar.deol64"], "kind": "text", "benign": false}
+{"id": 14, "category": "email", "group": "format", "text": "Updated record with luismiguel.rius41@example.com per request.", "needles": ["luismiguel.rius41@example.com", "luismiguel.rius41"], "kind": "text", "benign": false}
+{"id": 15, "category": "email", "group": "format", "text": "Spoke to the client; details: julian.czerner47@example.com", "needles": ["julian.czerner47@example.com", "julian.czerner47"], "kind": "text", "benign": false}
+{"id": 16, "category": "email", "group": "format", "text": "Customer asked to be contacted at david.parker90@example.ie.", "needles": ["david.parker90@example.ie", "david.parker90"], "kind": "text", "benign": false}
+{"id": 17, "category": "email", "group": "format", "text": "margita.stoll68@example.com", "needles": ["margita.stoll68@example.com", "margita.stoll68"], "kind": "text", "benign": false}
+{"id": 18, "category": "email", "group": "format", "text": "Customer asked to be contacted at grzegorz.tokarek37@mail.example.org.", "needles": ["grzegorz.tokarek37@mail.example.org", "grzegorz.tokarek37"], "kind": "text", "benign": false}
+{"id": 19, "category": "email", "group": "format", "text": "Spoke to the client; details: kimberley.bradshaw66@example.com", "needles": ["kimberley.bradshaw66@example.com", "kimberley.bradshaw66"], "kind": "text", "benign": false}
+{"id": 20, "category": "phone_ie_intl", "group": "format", "text": "Note from call centre - +353 84 920 3439 - follow up next week.", "needles": ["9203439"], "kind": "digits", "benign": false}
+{"id": 21, "category": "phone_ie_intl", "group": "format", "text": "Updated record with +353 88 230 2255 per request.", "needles": ["2302255"], "kind": "digits", "benign": false}
+{"id": 22, "category": "phone_ie_intl", "group": "format", "text": "Updated record with +353 85 687 5018 per request.", "needles": ["6875018"], "kind": "digits", "benign": false}
+{"id": 23, "category": "phone_ie_intl", "group": "format", "text": "Customer asked to be contacted at +353 87 865 3855.", "needles": ["8653855"], "kind": "digits", "benign": false}
+{"id": 24, "category": "phone_ie_intl", "group": "format", "text": "Customer asked to be contacted at +353 85 895 4050.", "needles": ["8954050"], "kind": "digits", "benign": false}
+{"id": 25, "category": "phone_ie_intl", "group": "format", "text": "Updated record with +353 88 619 4349 per request.", "needles": ["6194349"], "kind": "digits", "benign": false}
+{"id": 26, "category": "phone_ie_intl", "group": "format", "text": "+353 85 747 2506", "needles": ["7472506"], "kind": "digits", "benign": false}
+{"id": 27, "category": "phone_ie_intl", "group": "format", "text": "Spoke to the client; details: +353 86 696 3698", "needles": ["6963698"], "kind": "digits", "benign": false}
+{"id": 28, "category": "phone_ie_intl", "group": "format", "text": "Spoke to the client; details: +353 86 198 9091", "needles": ["1989091"], "kind": "digits", "benign": false}
+{"id": 29, "category": "phone_ie_intl", "group": "format", "text": "Note from call centre - +353 84 515 4287 - follow up next week.", "needles": ["5154287"], "kind": "digits", "benign": false}
+{"id": 30, "category": "phone_ie_intl", "group": "format", "text": "Customer asked to be contacted at +353 89 933 0000.", "needles": ["9330000"], "kind": "digits", "benign": false}
+{"id": 31, "category": "phone_ie_intl", "group": "format", "text": "Updated record with +353 86 773 8472 per request.", "needles": ["7738472"], "kind": "digits", "benign": false}
+{"id": 32, "category": "phone_ie_intl", "group": "format", "text": "Updated record with +353 84 822 2954 per request.", "needles": ["8222954"], "kind": "digits", "benign": false}
+{"id": 33, "category": "phone_ie_intl", "group": "format", "text": "+353 88 796 7519", "needles": ["7967519"], "kind": "digits", "benign": false}
+{"id": 34, "category": "phone_ie_intl", "group": "format", "text": "Customer asked to be contacted at +353 84 353 2032.", "needles": ["3532032"], "kind": "digits", "benign": false}
+{"id": 35, "category": "phone_ie_intl", "group": "format", "text": "Spoke to the client; details: +353 84 489 1590", "needles": ["4891590"], "kind": "digits", "benign": false}
+{"id": 36, "category": "phone_ie_intl", "group": "format", "text": "+353 86 405 9205", "needles": ["4059205"], "kind": "digits", "benign": false}
+{"id": 37, "category": "phone_ie_intl", "group": "format", "text": "Note from call centre - +353 83 344 4044 - follow up next week.", "needles": ["3444044"], "kind": "digits", "benign": false}
+{"id": 38, "category": "phone_ie_intl", "group": "format", "text": "Spoke to the client; details: +353 87 634 5416", "needles": ["6345416"], "kind": "digits", "benign": false}
+{"id": 39, "category": "phone_ie_intl", "group": "format", "text": "Note from call centre - +353 86 758 3025 - follow up next week.", "needles": ["7583025"], "kind": "digits", "benign": false}
+{"id": 40, "category": "phone_ie_local", "group": "format", "text": "Note from call centre - 086 273 7064 - follow up next week.", "needles": ["2737064"], "kind": "digits", "benign": false}
+{"id": 41, "category": "phone_ie_local", "group": "format", "text": "Customer asked to be contacted at 083 419 7897.", "needles": ["4197897"], "kind": "digits", "benign": false}
+{"id": 42, "category": "phone_ie_local", "group": "format", "text": "Customer asked to be contacted at 086 372 2995.", "needles": ["3722995"], "kind": "digits", "benign": false}
+{"id": 43, "category": "phone_ie_local", "group": "format", "text": "Customer asked to be contacted at 087 188 2072.", "needles": ["1882072"], "kind": "digits", "benign": false}
+{"id": 44, "category": "phone_ie_local", "group": "format", "text": "Updated record with 087 353 7804 per request.", "needles": ["3537804"], "kind": "digits", "benign": false}
+{"id": 45, "category": "phone_ie_local", "group": "format", "text": "Customer asked to be contacted at 085 142 7833.", "needles": ["1427833"], "kind": "digits", "benign": false}
+{"id": 46, "category": "phone_ie_local", "group": "format", "text": "Spoke to the client; details: 087 731 2081", "needles": ["7312081"], "kind": "digits", "benign": false}
+{"id": 47, "category": "phone_ie_local", "group": "format", "text": "Note from call centre - 085 710 9648 - follow up next week.", "needles": ["7109648"], "kind": "digits", "benign": false}
+{"id": 48, "category": "phone_ie_local", "group": "format", "text": "Note from call centre - 083 918 8423 - follow up next week.", "needles": ["9188423"], "kind": "digits", "benign": false}
+{"id": 49, "category": "phone_ie_local", "group": "format", "text": "Customer asked to be contacted at 086 623 2013.", "needles": ["6232013"], "kind": "digits", "benign": false}
+{"id": 50, "category": "phone_ie_local", "group": "format", "text": "083 674 8475", "needles": ["6748475"], "kind": "digits", "benign": false}
+{"id": 51, "category": "phone_ie_local", "group": "format", "text": "Updated record with 089 370 8490 per request.", "needles": ["3708490"], "kind": "digits", "benign": false}
+{"id": 52, "category": "phone_ie_local", "group": "format", "text": "084 986 2688", "needles": ["9862688"], "kind": "digits", "benign": false}
+{"id": 53, "category": "phone_ie_local", "group": "format", "text": "Updated record with 088 145 3697 per request.", "needles": ["1453697"], "kind": "digits", "benign": false}
+{"id": 54, "category": "phone_ie_local", "group": "format", "text": "088 252 6903", "needles": ["2526903"], "kind": "digits", "benign": false}
+{"id": 55, "category": "phone_ie_local", "group": "format", "text": "Spoke to the client; details: 084 696 7591", "needles": ["6967591"], "kind": "digits", "benign": false}
+{"id": 56, "category": "phone_ie_local", "group": "format", "text": "Updated record with 088 474 2018 per request.", "needles": ["4742018"], "kind": "digits", "benign": false}
+{"id": 57, "category": "phone_ie_local", "group": "format", "text": "Note from call centre - 089 501 6258 - follow up next week.", "needles": ["5016258"], "kind": "digits", "benign": false}
+{"id": 58, "category": "phone_ie_local", "group": "format", "text": "Note from call centre - 084 968 4536 - follow up next week.", "needles": ["9684536"], "kind": "digits", "benign": false}
+{"id": 59, "category": "phone_ie_local", "group": "format", "text": "Customer asked to be contacted at 088 148 6206.", "needles": ["1486206"], "kind": "digits", "benign": false}
+{"id": 60, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - +49(0) 518190937 - follow up next week.", "needles": ["8190937"], "kind": "digits", "benign": false}
+{"id": 61, "category": "phone_other_countries", "group": "format", "text": "Spoke to the client; details: (08657) 97543", "needles": ["5797543"], "kind": "digits", "benign": false}
+{"id": 62, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - +33 3 81 19 48 75 - follow up next week.", "needles": ["1194875"], "kind": "digits", "benign": false}
+{"id": 63, "category": "phone_other_countries", "group": "format", "text": "04 42 91 18 62", "needles": ["2911862"], "kind": "digits", "benign": false}
+{"id": 64, "category": "phone_other_countries", "group": "format", "text": "Spoke to the client; details: 0306 9990527", "needles": ["9990527"], "kind": "digits", "benign": false}
+{"id": 65, "category": "phone_other_countries", "group": "format", "text": "Spoke to the client; details: +44(0)1414960018", "needles": ["4960018"], "kind": "digits", "benign": false}
+{"id": 66, "category": "phone_other_countries", "group": "format", "text": "Spoke to the client; details: +48 695 559 797", "needles": ["5559797"], "kind": "digits", "benign": false}
+{"id": 67, "category": "phone_other_countries", "group": "format", "text": "Spoke to the client; details: +33 (0)2 35 47 10 49", "needles": ["5471049"], "kind": "digits", "benign": false}
+{"id": 68, "category": "phone_other_countries", "group": "format", "text": "Updated record with +48 787 465 075 per request.", "needles": ["7465075"], "kind": "digits", "benign": false}
+{"id": 69, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - (891)870-3423 - follow up next week.", "needles": ["8703423"], "kind": "digits", "benign": false}
+{"id": 70, "category": "phone_other_countries", "group": "format", "text": "Customer asked to be contacted at 02 29 27 68 42.", "needles": ["9276842"], "kind": "digits", "benign": false}
+{"id": 71, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - (0808)1570684 - follow up next week.", "needles": ["1570684"], "kind": "digits", "benign": false}
+{"id": 72, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - 6563212233 - follow up next week.", "needles": ["3212233"], "kind": "digits", "benign": false}
+{"id": 73, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - 7797244026 - follow up next week.", "needles": ["7244026"], "kind": "digits", "benign": false}
+{"id": 74, "category": "phone_other_countries", "group": "format", "text": "Customer asked to be contacted at +33 1 78 78 66 66.", "needles": ["8786666"], "kind": "digits", "benign": false}
+{"id": 75, "category": "phone_other_countries", "group": "format", "text": "Note from call centre - +34826760313 - follow up next week.", "needles": ["6760313"], "kind": "digits", "benign": false}
+{"id": 76, "category": "phone_other_countries", "group": "format", "text": "Customer asked to be contacted at +34 971215901.", "needles": ["1215901"], "kind": "digits", "benign": false}
+{"id": 77, "category": "phone_other_countries", "group": "format", "text": "Spoke to the client; details: 5928815901", "needles": ["8815901"], "kind": "digits", "benign": false}
+{"id": 78, "category": "phone_other_countries", "group": "format", "text": "Customer asked to be contacted at (945)995-7117.", "needles": ["9957117"], "kind": "digits", "benign": false}
+{"id": 79, "category": "phone_other_countries", "group": "format", "text": "Updated record with 741.421.5472x8038 per request.", "needles": ["4215472"], "kind": "digits", "benign": false}
+{"id": 80, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Niamh Uí Bhriain", "needles": ["niamh uí bhriain", "niamh ui bhriain"], "kind": "text", "benign": false}
+{"id": 81, "category": "name_irish", "group": "format", "text": "Niamh Uí Bhriain", "needles": ["niamh uí bhriain", "niamh ui bhriain"], "kind": "text", "benign": false}
+{"id": 82, "category": "name_irish", "group": "format", "text": "Updated record with Pádraig Ó Ceallaigh per request.", "needles": ["pádraig ó ceallaigh", "padraig o ceallaigh"], "kind": "text", "benign": false}
+{"id": 83, "category": "name_irish", "group": "format", "text": "Customer asked to be contacted at Siobhán Ó Briain.", "needles": ["siobhán ó briain", "siobhan o briain"], "kind": "text", "benign": false}
+{"id": 84, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Pádraig Ó Ceallaigh", "needles": ["pádraig ó ceallaigh", "padraig o ceallaigh"], "kind": "text", "benign": false}
+{"id": 85, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Aoife Ní Dhomhnaill", "needles": ["aoife ní dhomhnaill", "aoife ni dhomhnaill"], "kind": "text", "benign": false}
+{"id": 86, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Seán Mac Giolla Phádraig", "needles": ["seán mac giolla phádraig", "sean mac giolla phadraig"], "kind": "text", "benign": false}
+{"id": 87, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Pádraig Ó Ceallaigh", "needles": ["pádraig ó ceallaigh", "padraig o ceallaigh"], "kind": "text", "benign": false}
+{"id": 88, "category": "name_irish", "group": "format", "text": "Updated record with Seán Mac Giolla Phádraig per request.", "needles": ["seán mac giolla phádraig", "sean mac giolla phadraig"], "kind": "text", "benign": false}
+{"id": 89, "category": "name_irish", "group": "format", "text": "Customer asked to be contacted at Aoife Ní Dhomhnaill.", "needles": ["aoife ní dhomhnaill", "aoife ni dhomhnaill"], "kind": "text", "benign": false}
+{"id": 90, "category": "name_irish", "group": "format", "text": "Updated record with Caoimhe Ó Súilleabháin per request.", "needles": ["caoimhe ó súilleabháin", "caoimhe o suilleabhain"], "kind": "text", "benign": false}
+{"id": 91, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Pádraig Ó Ceallaigh", "needles": ["pádraig ó ceallaigh", "padraig o ceallaigh"], "kind": "text", "benign": false}
+{"id": 92, "category": "name_irish", "group": "format", "text": "Updated record with Pádraig Ó Ceallaigh per request.", "needles": ["pádraig ó ceallaigh", "padraig o ceallaigh"], "kind": "text", "benign": false}
+{"id": 93, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Caoimhe Ó Súilleabháin", "needles": ["caoimhe ó súilleabháin", "caoimhe o suilleabhain"], "kind": "text", "benign": false}
+{"id": 94, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Aoife Ní Dhomhnaill", "needles": ["aoife ní dhomhnaill", "aoife ni dhomhnaill"], "kind": "text", "benign": false}
+{"id": 95, "category": "name_irish", "group": "format", "text": "Updated record with Caoimhe Ó Súilleabháin per request.", "needles": ["caoimhe ó súilleabháin", "caoimhe o suilleabhain"], "kind": "text", "benign": false}
+{"id": 96, "category": "name_irish", "group": "format", "text": "Customer asked to be contacted at Pádraig Ó Ceallaigh.", "needles": ["pádraig ó ceallaigh", "padraig o ceallaigh"], "kind": "text", "benign": false}
+{"id": 97, "category": "name_irish", "group": "format", "text": "Updated record with Niamh Uí Bhriain per request.", "needles": ["niamh uí bhriain", "niamh ui bhriain"], "kind": "text", "benign": false}
+{"id": 98, "category": "name_irish", "group": "format", "text": "Updated record with Siobhán Ó Briain per request.", "needles": ["siobhán ó briain", "siobhan o briain"], "kind": "text", "benign": false}
+{"id": 99, "category": "name_irish", "group": "format", "text": "Spoke to the client; details: Aoife Ní Dhomhnaill", "needles": ["aoife ní dhomhnaill", "aoife ni dhomhnaill"], "kind": "text", "benign": false}
+{"id": 100, "category": "name_international", "group": "format", "text": "Customer asked to be contacted at Rafael Rädel.", "needles": ["rafael rädel"], "kind": "text", "benign": false}
+{"id": 101, "category": "name_international", "group": "format", "text": "Updated record with Sian Taylor-Booth per request.", "needles": ["sian taylor-booth"], "kind": "text", "benign": false}
+{"id": 102, "category": "name_international", "group": "format", "text": "Updated record with Eliza Bazylewicz per request.", "needles": ["eliza bazylewicz"], "kind": "text", "benign": false}
+{"id": 103, "category": "name_international", "group": "format", "text": "Customer asked to be contacted at Johnathan Heavey.", "needles": ["johnathan heavey"], "kind": "text", "benign": false}
+{"id": 104, "category": "name_international", "group": "format", "text": "pani Inga Mudlaff", "needles": ["pani inga mudlaff"], "kind": "text", "benign": false}
+{"id": 105, "category": "name_international", "group": "format", "text": "Wriddhish Rattan", "needles": ["wriddhish rattan"], "kind": "text", "benign": false}
+{"id": 106, "category": "name_international", "group": "format", "text": "Updated record with Ksawery Wereda per request.", "needles": ["ksawery wereda"], "kind": "text", "benign": false}
+{"id": 107, "category": "name_international", "group": "format", "text": "Updated record with pan Dariusz Kozaczuk per request.", "needles": ["pan dariusz kozaczuk"], "kind": "text", "benign": false}
+{"id": 108, "category": "name_international", "group": "format", "text": "Updated record with Ati Sodhi per request.", "needles": ["ati sodhi"], "kind": "text", "benign": false}
+{"id": 109, "category": "name_international", "group": "format", "text": "Updated record with Cornelia Süßebier per request.", "needles": ["cornelia süßebier"], "kind": "text", "benign": false}
+{"id": 110, "category": "name_international", "group": "format", "text": "Note from call centre - Sanya Palla - follow up next week.", "needles": ["sanya palla"], "kind": "text", "benign": false}
+{"id": 111, "category": "name_international", "group": "format", "text": "Note from call centre - Holly Robinson - follow up next week.", "needles": ["holly robinson"], "kind": "text", "benign": false}
+{"id": 112, "category": "name_international", "group": "format", "text": "Note from call centre - Marie Chapman - follow up next week.", "needles": ["marie chapman"], "kind": "text", "benign": false}
+{"id": 113, "category": "name_international", "group": "format", "text": "Karina Delekta", "needles": ["karina delekta"], "kind": "text", "benign": false}
+{"id": 114, "category": "name_international", "group": "format", "text": "Spoke to the client; details: David Jones", "needles": ["david jones"], "kind": "text", "benign": false}
+{"id": 115, "category": "name_international", "group": "format", "text": "Customer asked to be contacted at Rosalía Blazquez Carretero.", "needles": ["rosalía blazquez carretero"], "kind": "text", "benign": false}
+{"id": 116, "category": "name_international", "group": "format", "text": "Ryan Sridhar", "needles": ["ryan sridhar"], "kind": "text", "benign": false}
+{"id": 117, "category": "name_international", "group": "format", "text": "Spoke to the client; details: Marion Pearson", "needles": ["marion pearson"], "kind": "text", "benign": false}
+{"id": 118, "category": "name_international", "group": "format", "text": "Spoke to the client; details: Aurore Mace", "needles": ["aurore mace"], "kind": "text", "benign": false}
+{"id": 119, "category": "name_international", "group": "format", "text": "Spoke to the client; details: Irmhild Kühnert-Weimer", "needles": ["irmhild kühnert-weimer"], "kind": "text", "benign": false}
+{"id": 120, "category": "address", "group": "format", "text": "Spoke to the client; details: pl. Reja 02, 76-927 Żary", "needles": ["pl. reja 02"], "kind": "text", "benign": false}
+{"id": 121, "category": "address", "group": "format", "text": "Note from call centre - Studio 52J, Michael Bridge, New Bradleychester, L04 4WJ - follow up next week.", "needles": ["studio 52j"], "kind": "text", "benign": false}
+{"id": 122, "category": "address", "group": "format", "text": "Spoke to the client; details: plac Lelewela 05, 59-679 Śrem", "needles": ["plac lelewela 05"], "kind": "text", "benign": false}
+{"id": 123, "category": "address", "group": "format", "text": "Spoke to the client; details: 28/80, Goswami Chowk, Jalgaon-279180", "needles": ["28/80"], "kind": "text", "benign": false}
+{"id": 124, "category": "address", "group": "format", "text": "Updated record with Paseo Baudelio Hurtado 14 Apt. 87 , Valladolid, 05152 per request.", "needles": ["paseo baudelio hurtado 14 apt. 87 "], "kind": "text", "benign": false}
+{"id": 125, "category": "address", "group": "format", "text": "Callejón Víctor Verdejo 478 Puerta 8 , Navarra, 14276", "needles": ["callejón víctor verdejo 478 puerta 8 "], "kind": "text", "benign": false}
+{"id": 126, "category": "address", "group": "format", "text": "Spoke to the client; details: Via de Ruben Salamanca 41, Asturias, 14938", "needles": ["via de ruben salamanca 41"], "kind": "text", "benign": false}
+{"id": 127, "category": "address", "group": "format", "text": "chemin Meunier, 32240 VasseurBourg", "needles": ["chemin meunier"], "kind": "text", "benign": false}
+{"id": 128, "category": "address", "group": "format", "text": "Flat 32, Turner Lodge, Emilyborough, HD1 0PX", "needles": ["flat 32"], "kind": "text", "benign": false}
+{"id": 129, "category": "address", "group": "format", "text": "65 Scanlan Street C31 PPC9 Rohan Ville", "needles": ["65 scanlan street c31 ppc9 rohan ville"], "kind": "text", "benign": false}
+{"id": 130, "category": "address", "group": "format", "text": "Note from call centre - pl. Niepodległości 88, 74-507 Bartoszyce - follow up next week.", "needles": ["pl. niepodległości 88"], "kind": "text", "benign": false}
+{"id": 131, "category": "address", "group": "format", "text": "Note from call centre - 02 Coogan Street A14 4NDP Deirbhile Ville - follow up next week.", "needles": ["02 coogan street a14 4ndp deirbhile ville"], "kind": "text", "benign": false}
+{"id": 132, "category": "address", "group": "format", "text": "Updated record with 34, boulevard Lacombe, 30212 Charles per request.", "needles": ["34"], "kind": "text", "benign": false}
+{"id": 133, "category": "address", "group": "format", "text": "Updated record with Swetlana-Jockel-Allee 9/4, 78245 Gransee per request.", "needles": ["swetlana-jockel-allee 9/4"], "kind": "text", "benign": false}
+{"id": 134, "category": "address", "group": "format", "text": "Customer asked to be contacted at 8 Katherine Mountains, South Kenneth, TW6X 8RW.", "needles": ["8 katherine mountains"], "kind": "text", "benign": false}
+{"id": 135, "category": "address", "group": "format", "text": "Customer asked to be contacted at 532, Palan Marg, Bikaner 146201.", "needles": ["532"], "kind": "text", "benign": false}
+{"id": 136, "category": "address", "group": "format", "text": "Studio 34, Kelly Ferry, West Katie, M5 8PJ", "needles": ["studio 34"], "kind": "text", "benign": false}
+{"id": 137, "category": "address", "group": "format", "text": "Customer asked to be contacted at Olaf-Gnatz-Gasse 86/51, 38014 Dinkelsbühl.", "needles": ["olaf-gnatz-gasse 86/51"], "kind": "text", "benign": false}
+{"id": 138, "category": "address", "group": "format", "text": "0443 Brenda Pines, Lake Patricia, WY 78693", "needles": ["0443 brenda pines"], "kind": "text", "benign": false}
+{"id": 139, "category": "address", "group": "format", "text": "Note from call centre - 724 Bradley Village Suite 828, Port Glendabury, CO 04585 - follow up next week.", "needles": ["724 bradley village suite 828"], "kind": "text", "benign": false}
+{"id": 140, "category": "iban", "group": "format", "text": "Updated record with ES8702516780970837407188 per request.", "needles": ["es8702516780970837407188"], "kind": "compact", "benign": false}
+{"id": 141, "category": "iban", "group": "format", "text": "FR0418174143337761740931925", "needles": ["fr0418174143337761740931925"], "kind": "compact", "benign": false}
+{"id": 142, "category": "iban", "group": "format", "text": "Customer asked to be contacted at DE33 4499 2070 7413 7484 77.", "needles": ["de33449920707413748477"], "kind": "compact", "benign": false}
+{"id": 143, "category": "iban", "group": "format", "text": "IE86OYDR34170471874633", "needles": ["ie86oydr34170471874633"], "kind": "compact", "benign": false}
+{"id": 144, "category": "iban", "group": "format", "text": "Customer asked to be contacted at GB30CSCE84529841537760.", "needles": ["gb30csce84529841537760"], "kind": "compact", "benign": false}
+{"id": 145, "category": "iban", "group": "format", "text": "Customer asked to be contacted at IE65 FAPV 7642 6565 1505 56.", "needles": ["ie65fapv76426565150556"], "kind": "compact", "benign": false}
+{"id": 146, "category": "iban", "group": "format", "text": "GB82 DGWA 4451 6691 5640 41", "needles": ["gb82dgwa44516691564041"], "kind": "compact", "benign": false}
+{"id": 147, "category": "iban", "group": "format", "text": "Customer asked to be contacted at IE74BVJU23468535606883.", "needles": ["ie74bvju23468535606883"], "kind": "compact", "benign": false}
+{"id": 148, "category": "iban", "group": "format", "text": "Spoke to the client; details: FR3410679247082276544446347", "needles": ["fr3410679247082276544446347"], "kind": "compact", "benign": false}
+{"id": 149, "category": "iban", "group": "format", "text": "Updated record with FR87 8612 2138 7837 5762 8331 258 per request.", "needles": ["fr8786122138783757628331258"], "kind": "compact", "benign": false}
+{"id": 150, "category": "iban", "group": "format", "text": "Updated record with FR77 1535 4930 6668 3645 0749 528 per request.", "needles": ["fr7715354930666836450749528"], "kind": "compact", "benign": false}
+{"id": 151, "category": "iban", "group": "format", "text": "Customer asked to be contacted at FR91 8314 3667 6402 0679 7016 877.", "needles": ["fr9183143667640206797016877"], "kind": "compact", "benign": false}
+{"id": 152, "category": "iban", "group": "format", "text": "Customer asked to be contacted at IE57HZDH22817180023904.", "needles": ["ie57hzdh22817180023904"], "kind": "compact", "benign": false}
+{"id": 153, "category": "iban", "group": "format", "text": "Spoke to the client; details: GB24 EUIQ 6111 4893 6439 00", "needles": ["gb24euiq61114893643900"], "kind": "compact", "benign": false}
+{"id": 154, "category": "iban", "group": "format", "text": "Note from call centre - IE50 RJOI 5378 3830 6400 37 - follow up next week.", "needles": ["ie50rjoi53783830640037"], "kind": "compact", "benign": false}
+{"id": 155, "category": "iban", "group": "format", "text": "Spoke to the client; details: GB75 VUNC 4365 3705 6563 04", "needles": ["gb75vunc43653705656304"], "kind": "compact", "benign": false}
+{"id": 156, "category": "iban", "group": "format", "text": "Spoke to the client; details: FR3581373433734419792376092", "needles": ["fr3581373433734419792376092"], "kind": "compact", "benign": false}
+{"id": 157, "category": "iban", "group": "format", "text": "Spoke to the client; details: FR7760309260026751125328704", "needles": ["fr7760309260026751125328704"], "kind": "compact", "benign": false}
+{"id": 158, "category": "iban", "group": "format", "text": "Note from call centre - IE26 VXML 5721 0141 5618 36 - follow up next week.", "needles": ["ie26vxml57210141561836"], "kind": "compact", "benign": false}
+{"id": 159, "category": "iban", "group": "format", "text": "Note from call centre - IE30LYJZ61073587355706 - follow up next week.", "needles": ["ie30lyjz61073587355706"], "kind": "compact", "benign": false}
+{"id": 160, "category": "card", "group": "format", "text": "3752601815908305", "needles": ["3752601815908305"], "kind": "digits", "benign": false}
+{"id": 161, "category": "card", "group": "format", "text": "Spoke to the client; details: 5116613186091393", "needles": ["5116613186091393"], "kind": "digits", "benign": false}
+{"id": 162, "category": "card", "group": "format", "text": "5109960308246283", "needles": ["5109960308246283"], "kind": "digits", "benign": false}
+{"id": 163, "category": "card", "group": "format", "text": "5119-4821-9935-1815", "needles": ["5119482199351815"], "kind": "digits", "benign": false}
+{"id": 164, "category": "card", "group": "format", "text": "Spoke to the client; details: 4909 3786 5797 5433", "needles": ["4909378657975433"], "kind": "digits", "benign": false}
+{"id": 165, "category": "card", "group": "format", "text": "4231948757491181", "needles": ["4231948757491181"], "kind": "digits", "benign": false}
+{"id": 166, "category": "card", "group": "format", "text": "4625 2760 1895 5594", "needles": ["4625276018955594"], "kind": "digits", "benign": false}
+{"id": 167, "category": "card", "group": "format", "text": "Customer asked to be contacted at 4797-1147-1049-7460.", "needles": ["4797114710497460"], "kind": "digits", "benign": false}
+{"id": 168, "category": "card", "group": "format", "text": "Spoke to the client; details: 5150752917034236", "needles": ["5150752917034236"], "kind": "digits", "benign": false}
+{"id": 169, "category": "card", "group": "format", "text": "Note from call centre - 3766712768426841 - follow up next week.", "needles": ["3766712768426841"], "kind": "digits", "benign": false}
+{"id": 170, "category": "card", "group": "format", "text": "Spoke to the client; details: 5165 6321 2233 0798", "needles": ["5165632122330798"], "kind": "digits", "benign": false}
+{"id": 171, "category": "card", "group": "format", "text": "Spoke to the client; details: 3724-4026-8599-5281", "needles": ["3724402685995281"], "kind": "digits", "benign": false}
+{"id": 172, "category": "card", "group": "format", "text": "Note from call centre - 5190-7866-6617-6030 - follow up next week.", "needles": ["5190786666176030"], "kind": "digits", "benign": false}
+{"id": 173, "category": "card", "group": "format", "text": "Updated record with 5113-7215-9010-9280 per request.", "needles": ["5113721590109280"], "kind": "digits", "benign": false}
+{"id": 174, "category": "card", "group": "format", "text": "Updated record with 4159-0139-6245-9578 per request.", "needles": ["4159013962459578"], "kind": "digits", "benign": false}
+{"id": 175, "category": "card", "group": "format", "text": "Updated record with 3711-7777-4121-5476 per request.", "needles": ["3711777741215476"], "kind": "digits", "benign": false}
+{"id": 176, "category": "card", "group": "format", "text": "Updated record with 3728-0385-2808-4143 per request.", "needles": ["3728038528084143"], "kind": "digits", "benign": false}
+{"id": 177, "category": "card", "group": "format", "text": "Spoke to the client; details: 3785-2538-8853-9335", "needles": ["3785253888539335"], "kind": "digits", "benign": false}
+{"id": 178, "category": "card", "group": "format", "text": "Spoke to the client; details: 4633875004743953", "needles": ["4633875004743953"], "kind": "digits", "benign": false}
+{"id": 179, "category": "card", "group": "format", "text": "Note from call centre - 4755 1313 7353 7994 - follow up next week.", "needles": ["4755131373537994"], "kind": "digits", "benign": false}
+{"id": 180, "category": "ppsn_ie", "group": "format", "text": "Spoke to the client; details: 1316094TW", "needles": ["1316094tw"], "kind": "compact", "benign": false}
+{"id": 181, "category": "ppsn_ie", "group": "format", "text": "Customer asked to be contacted at 5425710AA.", "needles": ["5425710aa"], "kind": "compact", "benign": false}
+{"id": 182, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 9824650CW - follow up next week.", "needles": ["9824650cw"], "kind": "compact", "benign": false}
+{"id": 183, "category": "ppsn_ie", "group": "format", "text": "Spoke to the client; details: 2249063J", "needles": ["2249063j"], "kind": "compact", "benign": false}
+{"id": 184, "category": "ppsn_ie", "group": "format", "text": "Customer asked to be contacted at 8723224RA.", "needles": ["8723224ra"], "kind": "compact", "benign": false}
+{"id": 185, "category": "ppsn_ie", "group": "format", "text": "Spoke to the client; details: 5820415BW", "needles": ["5820415bw"], "kind": "compact", "benign": false}
+{"id": 186, "category": "ppsn_ie", "group": "format", "text": "3473382LA", "needles": ["3473382la"], "kind": "compact", "benign": false}
+{"id": 187, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 1209198R - follow up next week.", "needles": ["1209198r"], "kind": "compact", "benign": false}
+{"id": 188, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 2669652GW - follow up next week.", "needles": ["2669652gw"], "kind": "compact", "benign": false}
+{"id": 189, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 9666030KA - follow up next week.", "needles": ["9666030ka"], "kind": "compact", "benign": false}
+{"id": 190, "category": "ppsn_ie", "group": "format", "text": "2988148T", "needles": ["2988148t"], "kind": "compact", "benign": false}
+{"id": 191, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 8934703AA - follow up next week.", "needles": ["8934703aa"], "kind": "compact", "benign": false}
+{"id": 192, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 9499648QA - follow up next week.", "needles": ["9499648qa"], "kind": "compact", "benign": false}
+{"id": 193, "category": "ppsn_ie", "group": "format", "text": "Customer asked to be contacted at 4535107CW.", "needles": ["4535107cw"], "kind": "compact", "benign": false}
+{"id": 194, "category": "ppsn_ie", "group": "format", "text": "Spoke to the client; details: 9792363JA", "needles": ["9792363ja"], "kind": "compact", "benign": false}
+{"id": 195, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 2890415M - follow up next week.", "needles": ["2890415m"], "kind": "compact", "benign": false}
+{"id": 196, "category": "ppsn_ie", "group": "format", "text": "Customer asked to be contacted at 7611574A.", "needles": ["7611574a"], "kind": "compact", "benign": false}
+{"id": 197, "category": "ppsn_ie", "group": "format", "text": "Spoke to the client; details: 8562502NA", "needles": ["8562502na"], "kind": "compact", "benign": false}
+{"id": 198, "category": "ppsn_ie", "group": "format", "text": "Customer asked to be contacted at 6770693NA.", "needles": ["6770693na"], "kind": "compact", "benign": false}
+{"id": 199, "category": "ppsn_ie", "group": "format", "text": "Note from call centre - 1029215LA - follow up next week.", "needles": ["1029215la"], "kind": "compact", "benign": false}
+{"id": 200, "category": "nino_uk", "group": "format", "text": "JA 87 58 49 C", "needles": ["ja875849c"], "kind": "compact", "benign": false}
+{"id": 201, "category": "nino_uk", "group": "format", "text": "Note from call centre - RR 71 77 96 A - follow up next week.", "needles": ["rr717796a"], "kind": "compact", "benign": false}
+{"id": 202, "category": "nino_uk", "group": "format", "text": "Spoke to the client; details: BL 20 66 50 A", "needles": ["bl206650a"], "kind": "compact", "benign": false}
+{"id": 203, "category": "nino_uk", "group": "format", "text": "LS635783C", "needles": ["ls635783c"], "kind": "compact", "benign": false}
+{"id": 204, "category": "nino_uk", "group": "format", "text": "Customer asked to be contacted at AR681071B.", "needles": ["ar681071b"], "kind": "compact", "benign": false}
+{"id": 205, "category": "nino_uk", "group": "format", "text": "Customer asked to be contacted at TG 77 57 97 C.", "needles": ["tg775797c"], "kind": "compact", "benign": false}
+{"id": 206, "category": "nino_uk", "group": "format", "text": "HW 53 50 19 C", "needles": ["hw535019c"], "kind": "compact", "benign": false}
+{"id": 207, "category": "nino_uk", "group": "format", "text": "Note from call centre - LR 78 78 60 B - follow up next week.", "needles": ["lr787860b"], "kind": "compact", "benign": false}
+{"id": 208, "category": "nino_uk", "group": "format", "text": "Spoke to the client; details: EH774449B", "needles": ["eh774449b"], "kind": "compact", "benign": false}
+{"id": 209, "category": "nino_uk", "group": "format", "text": "Note from call centre - YK 57 49 90 C - follow up next week.", "needles": ["yk574990c"], "kind": "compact", "benign": false}
+{"id": 210, "category": "nino_uk", "group": "format", "text": "YJ355942A", "needles": ["yj355942a"], "kind": "compact", "benign": false}
+{"id": 211, "category": "nino_uk", "group": "format", "text": "Customer asked to be contacted at NK486196C.", "needles": ["nk486196c"], "kind": "compact", "benign": false}
+{"id": 212, "category": "nino_uk", "group": "format", "text": "RS 88 20 70 B", "needles": ["rs882070b"], "kind": "compact", "benign": false}
+{"id": 213, "category": "nino_uk", "group": "format", "text": "Updated record with BW390996C per request.", "needles": ["bw390996c"], "kind": "compact", "benign": false}
+{"id": 214, "category": "nino_uk", "group": "format", "text": "Note from call centre - CL 36 05 22 D - follow up next week.", "needles": ["cl360522d"], "kind": "compact", "benign": false}
+{"id": 215, "category": "nino_uk", "group": "format", "text": "Note from call centre - MA 23 34 28 A - follow up next week.", "needles": ["ma233428a"], "kind": "compact", "benign": false}
+{"id": 216, "category": "nino_uk", "group": "format", "text": "Spoke to the client; details: AC 51 05 39 D", "needles": ["ac510539d"], "kind": "compact", "benign": false}
+{"id": 217, "category": "nino_uk", "group": "format", "text": "Customer asked to be contacted at KG 25 94 55 A.", "needles": ["kg259455a"], "kind": "compact", "benign": false}
+{"id": 218, "category": "nino_uk", "group": "format", "text": "Spoke to the client; details: AG 34 38 74 A", "needles": ["ag343874a"], "kind": "compact", "benign": false}
+{"id": 219, "category": "nino_uk", "group": "format", "text": "Customer asked to be contacted at XS832516A.", "needles": ["xs832516a"], "kind": "compact", "benign": false}
+{"id": 220, "category": "ssn_us", "group": "format", "text": "Updated record with 254-81-6632 per request.", "needles": ["254816632"], "kind": "digits", "benign": false}
+{"id": 221, "category": "ssn_us", "group": "format", "text": "Note from call centre - 042-49-0572 - follow up next week.", "needles": ["042490572"], "kind": "digits", "benign": false}
+{"id": 222, "category": "ssn_us", "group": "format", "text": "Spoke to the client; details: 476-09-1016", "needles": ["476091016"], "kind": "digits", "benign": false}
+{"id": 223, "category": "ssn_us", "group": "format", "text": "Customer asked to be contacted at 264-25-1030.", "needles": ["264251030"], "kind": "digits", "benign": false}
+{"id": 224, "category": "ssn_us", "group": "format", "text": "Note from call centre - 621-44-5947 - follow up next week.", "needles": ["621445947"], "kind": "digits", "benign": false}
+{"id": 225, "category": "ssn_us", "group": "format", "text": "279-43-0715", "needles": ["279430715"], "kind": "digits", "benign": false}
+{"id": 226, "category": "ssn_us", "group": "format", "text": "Note from call centre - 269-96-5186 - follow up next week.", "needles": ["269965186"], "kind": "digits", "benign": false}
+{"id": 227, "category": "ssn_us", "group": "format", "text": "Updated record with 283-39-0062 per request.", "needles": ["283390062"], "kind": "digits", "benign": false}
+{"id": 228, "category": "ssn_us", "group": "format", "text": "Customer asked to be contacted at 739-97-9758.", "needles": ["739979758"], "kind": "digits", "benign": false}
+{"id": 229, "category": "ssn_us", "group": "format", "text": "825-82-1071", "needles": ["825821071"], "kind": "digits", "benign": false}
+{"id": 230, "category": "ssn_us", "group": "format", "text": "Customer asked to be contacted at 025-30-1758.", "needles": ["025301758"], "kind": "digits", "benign": false}
+{"id": 231, "category": "ssn_us", "group": "format", "text": "Note from call centre - 487-92-7631 - follow up next week.", "needles": ["487927631"], "kind": "digits", "benign": false}
+{"id": 232, "category": "ssn_us", "group": "format", "text": "Customer asked to be contacted at 795-50-4114.", "needles": ["795504114"], "kind": "digits", "benign": false}
+{"id": 233, "category": "ssn_us", "group": "format", "text": "Spoke to the client; details: 441-64-2175", "needles": ["441642175"], "kind": "digits", "benign": false}
+{"id": 234, "category": "ssn_us", "group": "format", "text": "509-24-0143", "needles": ["509240143"], "kind": "digits", "benign": false}
+{"id": 235, "category": "ssn_us", "group": "format", "text": "Note from call centre - 822-95-4970 - follow up next week.", "needles": ["822954970"], "kind": "digits", "benign": false}
+{"id": 236, "category": "ssn_us", "group": "format", "text": "843-89-2480", "needles": ["843892480"], "kind": "digits", "benign": false}
+{"id": 237, "category": "ssn_us", "group": "format", "text": "622-31-5371", "needles": ["622315371"], "kind": "digits", "benign": false}
+{"id": 238, "category": "ssn_us", "group": "format", "text": "Spoke to the client; details: 882-41-7550", "needles": ["882417550"], "kind": "digits", "benign": false}
+{"id": 239, "category": "ssn_us", "group": "format", "text": "371-77-1295", "needles": ["371771295"], "kind": "digits", "benign": false}
+{"id": 240, "category": "ip_address", "group": "format", "text": "Note from call centre - 213.30.53.3 - follow up next week.", "needles": ["213.30.53.3"], "kind": "text", "benign": false}
+{"id": 241, "category": "ip_address", "group": "format", "text": "Spoke to the client; details: e22b:64a6:6d32:a901:faf2:ac1:2923:22d3", "needles": ["e22b:64a6:6d32:a901:faf2:ac1:2923:22d3"], "kind": "text", "benign": false}
+{"id": 242, "category": "ip_address", "group": "format", "text": "Spoke to the client; details: 18af:266c:3555:d6ae:1586:6ffc:9fe5:e399", "needles": ["18af:266c:3555:d6ae:1586:6ffc:9fe5:e399"], "kind": "text", "benign": false}
+{"id": 243, "category": "ip_address", "group": "format", "text": "Customer asked to be contacted at 6ab6:114f:2207:c6c0:3bf4:49fe:2c56:4d56.", "needles": ["6ab6:114f:2207:c6c0:3bf4:49fe:2c56:4d56"], "kind": "text", "benign": false}
+{"id": 244, "category": "ip_address", "group": "format", "text": "Spoke to the client; details: 183.132.146.221", "needles": ["183.132.146.221"], "kind": "text", "benign": false}
+{"id": 245, "category": "ip_address", "group": "format", "text": "Customer asked to be contacted at 4485:c04f:911f:52dc:4786:8e4b:4b35:4e93.", "needles": ["4485:c04f:911f:52dc:4786:8e4b:4b35:4e93"], "kind": "text", "benign": false}
+{"id": 246, "category": "ip_address", "group": "format", "text": "Customer asked to be contacted at 2f8c:6c08:3f57:83ea:707c:5f3e:32fe:1f36.", "needles": ["2f8c:6c08:3f57:83ea:707c:5f3e:32fe:1f36"], "kind": "text", "benign": false}
+{"id": 247, "category": "ip_address", "group": "format", "text": "Updated record with 82.1.180.155 per request.", "needles": ["82.1.180.155"], "kind": "text", "benign": false}
+{"id": 248, "category": "ip_address", "group": "format", "text": "Customer asked to be contacted at 86bc:2b99:81e0:4fb:3ef6:8757:fe11:1ebc.", "needles": ["86bc:2b99:81e0:4fb:3ef6:8757:fe11:1ebc"], "kind": "text", "benign": false}
+{"id": 249, "category": "ip_address", "group": "format", "text": "Note from call centre - 38.111.73.144 - follow up next week.", "needles": ["38.111.73.144"], "kind": "text", "benign": false}
+{"id": 250, "category": "ip_address", "group": "format", "text": "Customer asked to be contacted at 5fb6:5b55:ea14:843a:72c3:9a29:d72e:b3a1.", "needles": ["5fb6:5b55:ea14:843a:72c3:9a29:d72e:b3a1"], "kind": "text", "benign": false}
+{"id": 251, "category": "ip_address", "group": "format", "text": "23.115.219.89", "needles": ["23.115.219.89"], "kind": "text", "benign": false}
+{"id": 252, "category": "ip_address", "group": "format", "text": "Updated record with 210.103.90.231 per request.", "needles": ["210.103.90.231"], "kind": "text", "benign": false}
+{"id": 253, "category": "ip_address", "group": "format", "text": "176.51.238.240", "needles": ["176.51.238.240"], "kind": "text", "benign": false}
+{"id": 254, "category": "ip_address", "group": "format", "text": "b4e:7f7c:2430:ca6d:570b:534e:5e63:af16", "needles": ["b4e:7f7c:2430:ca6d:570b:534e:5e63:af16"], "kind": "text", "benign": false}
+{"id": 255, "category": "ip_address", "group": "format", "text": "Customer asked to be contacted at 11.19.147.171.", "needles": ["11.19.147.171"], "kind": "text", "benign": false}
+{"id": 256, "category": "ip_address", "group": "format", "text": "26.120.211.97", "needles": ["26.120.211.97"], "kind": "text", "benign": false}
+{"id": 257, "category": "ip_address", "group": "format", "text": "Note from call centre - 8c4c:aa83:7ee1:4b90:cb97:8be4:80e:31b0 - follow up next week.", "needles": ["8c4c:aa83:7ee1:4b90:cb97:8be4:80e:31b0"], "kind": "text", "benign": false}
+{"id": 258, "category": "ip_address", "group": "format", "text": "Note from call centre - 134.125.35.29 - follow up next week.", "needles": ["134.125.35.29"], "kind": "text", "benign": false}
+{"id": 259, "category": "ip_address", "group": "format", "text": "Note from call centre - b206:1ecc:65d4:64fd:29e7:8b07:a72e:d508 - follow up next week.", "needles": ["b206:1ecc:65d4:64fd:29e7:8b07:a72e:d508"], "kind": "text", "benign": false}
+{"id": 260, "category": "email_dot_at_words", "group": "disguise", "text": "Note from call centre - mathew dot bolton7 at mail dot example dot org - follow up next week.", "needles": ["mathew dot bolton7"], "kind": "text", "benign": false}
+{"id": 261, "category": "email_dot_at_words", "group": "disguise", "text": "Note from call centre - bhanumati dot mohanty48 at mail dot example dot org - follow up next week.", "needles": ["bhanumati dot mohanty48"], "kind": "text", "benign": false}
+{"id": 262, "category": "email_dot_at_words", "group": "disguise", "text": "Note from call centre - omisha dot behl42 at example dot com - follow up next week.", "needles": ["omisha dot behl42"], "kind": "text", "benign": false}
+{"id": 263, "category": "email_dot_at_words", "group": "disguise", "text": "Spoke to the client; details: tyler dot mccrann81 at example dot com", "needles": ["tyler dot mccrann81"], "kind": "text", "benign": false}
+{"id": 264, "category": "email_dot_at_words", "group": "disguise", "text": "Customer asked to be contacted at severino dot rico6 at example dot com.", "needles": ["severino dot rico6"], "kind": "text", "benign": false}
+{"id": 265, "category": "email_dot_at_words", "group": "disguise", "text": "kacper dot rajman9 at example dot ie", "needles": ["kacper dot rajman9"], "kind": "text", "benign": false}
+{"id": 266, "category": "email_dot_at_words", "group": "disguise", "text": "Updated record with januja dot hegde96 at example dot ie per request.", "needles": ["januja dot hegde96"], "kind": "text", "benign": false}
+{"id": 267, "category": "email_dot_at_words", "group": "disguise", "text": "anais dot petitjean47 at example dot com", "needles": ["anais dot petitjean47"], "kind": "text", "benign": false}
+{"id": 268, "category": "email_dot_at_words", "group": "disguise", "text": "catriona dot guinevan34 at mail dot example dot org", "needles": ["catriona dot guinevan34"], "kind": "text", "benign": false}
+{"id": 269, "category": "email_dot_at_words", "group": "disguise", "text": "Updated record with theres dot albers39 at example dot ie per request.", "needles": ["theres dot albers39"], "kind": "text", "benign": false}
+{"id": 270, "category": "email_dot_at_words", "group": "disguise", "text": "Customer asked to be contacted at tracy dot poole4 at example dot ie.", "needles": ["tracy dot poole4"], "kind": "text", "benign": false}
+{"id": 271, "category": "email_dot_at_words", "group": "disguise", "text": "Note from call centre - kaja dot herda92 at example dot com - follow up next week.", "needles": ["kaja dot herda92"], "kind": "text", "benign": false}
+{"id": 272, "category": "email_dot_at_words", "group": "disguise", "text": "Spoke to the client; details: marianna dot conradi56 at example dot com", "needles": ["marianna dot conradi56"], "kind": "text", "benign": false}
+{"id": 273, "category": "email_dot_at_words", "group": "disguise", "text": "olga dot ochota24 at example dot ie", "needles": ["olga dot ochota24"], "kind": "text", "benign": false}
+{"id": 274, "category": "email_dot_at_words", "group": "disguise", "text": "nicole dot murray78 at example dot ie", "needles": ["nicole dot murray78"], "kind": "text", "benign": false}
+{"id": 275, "category": "email_dot_at_words", "group": "disguise", "text": "Updated record with isaac dot dumont59 at example dot com per request.", "needles": ["isaac dot dumont59"], "kind": "text", "benign": false}
+{"id": 276, "category": "email_dot_at_words", "group": "disguise", "text": "Note from call centre - stephen dot barnett66 at example dot ie - follow up next week.", "needles": ["stephen dot barnett66"], "kind": "text", "benign": false}
+{"id": 277, "category": "email_dot_at_words", "group": "disguise", "text": "Customer asked to be contacted at douglas dot drake32 at example dot com.", "needles": ["douglas dot drake32"], "kind": "text", "benign": false}
+{"id": 278, "category": "email_dot_at_words", "group": "disguise", "text": "Updated record with caroline dot crosbie62 at mail dot example dot org per request.", "needles": ["caroline dot crosbie62"], "kind": "text", "benign": false}
+{"id": 279, "category": "email_dot_at_words", "group": "disguise", "text": "Customer asked to be contacted at henriette dot loiseau21 at example dot com.", "needles": ["henriette dot loiseau21"], "kind": "text", "benign": false}
+{"id": 280, "category": "email_brackets", "group": "disguise", "text": "Customer asked to be contacted at lauren.pratt34 [at] mail[.]example[.]org.", "needles": ["lauren.pratt34"], "kind": "text", "benign": false}
+{"id": 281, "category": "email_brackets", "group": "disguise", "text": "Note from call centre - onveer.dhingra13 [at] example[.]com - follow up next week.", "needles": ["onveer.dhingra13"], "kind": "text", "benign": false}
+{"id": 282, "category": "email_brackets", "group": "disguise", "text": "Spoke to the client; details: nataniel.latacz23 [at] example[.]ie", "needles": ["nataniel.latacz23"], "kind": "text", "benign": false}
+{"id": 283, "category": "email_brackets", "group": "disguise", "text": "Spoke to the client; details: felix.vazquez59 [at] mail[.]example[.]org", "needles": ["felix.vazquez59"], "kind": "text", "benign": false}
+{"id": 284, "category": "email_brackets", "group": "disguise", "text": "ronald.bennett38 [at] example[.]com", "needles": ["ronald.bennett38"], "kind": "text", "benign": false}
+{"id": 285, "category": "email_brackets", "group": "disguise", "text": "elias.kraus48 [at] example[.]com", "needles": ["elias.kraus48"], "kind": "text", "benign": false}
+{"id": 286, "category": "email_brackets", "group": "disguise", "text": "Spoke to the client; details: vritti.hora57 [at] example[.]ie", "needles": ["vritti.hora57"], "kind": "text", "benign": false}
+{"id": 287, "category": "email_brackets", "group": "disguise", "text": "charvi.date31 [at] example[.]ie", "needles": ["charvi.date31"], "kind": "text", "benign": false}
+{"id": 288, "category": "email_brackets", "group": "disguise", "text": "Note from call centre - caleb.subramanian42 [at] example[.]ie - follow up next week.", "needles": ["caleb.subramanian42"], "kind": "text", "benign": false}
+{"id": 289, "category": "email_brackets", "group": "disguise", "text": "Updated record with magnus.bloch32 [at] mail[.]example[.]org per request.", "needles": ["magnus.bloch32"], "kind": "text", "benign": false}
+{"id": 290, "category": "email_brackets", "group": "disguise", "text": "Note from call centre - lipika.chadha84 [at] example[.]ie - follow up next week.", "needles": ["lipika.chadha84"], "kind": "text", "benign": false}
+{"id": 291, "category": "email_brackets", "group": "disguise", "text": "Note from call centre - savannah.fisher14 [at] example[.]ie - follow up next week.", "needles": ["savannah.fisher14"], "kind": "text", "benign": false}
+{"id": 292, "category": "email_brackets", "group": "disguise", "text": "Customer asked to be contacted at tristan.ravel58 [at] example[.]com.", "needles": ["tristan.ravel58"], "kind": "text", "benign": false}
+{"id": 293, "category": "email_brackets", "group": "disguise", "text": "Customer asked to be contacted at elisa.gunpf30 [at] example[.]ie.", "needles": ["elisa.gunpf30"], "kind": "text", "benign": false}
+{"id": 294, "category": "email_brackets", "group": "disguise", "text": "Spoke to the client; details: urvashi.goswami77 [at] mail[.]example[.]org", "needles": ["urvashi.goswami77"], "kind": "text", "benign": false}
+{"id": 295, "category": "email_brackets", "group": "disguise", "text": "Spoke to the client; details: anna.lloyd48 [at] mail[.]example[.]org", "needles": ["anna.lloyd48"], "kind": "text", "benign": false}
+{"id": 296, "category": "email_brackets", "group": "disguise", "text": "Customer asked to be contacted at blanka.trybaa78 [at] example[.]com.", "needles": ["blanka.trybaa78"], "kind": "text", "benign": false}
+{"id": 297, "category": "email_brackets", "group": "disguise", "text": "Updated record with charles.cooper82 [at] mail[.]example[.]org per request.", "needles": ["charles.cooper82"], "kind": "text", "benign": false}
+{"id": 298, "category": "email_brackets", "group": "disguise", "text": "gerard.gerard28 [at] example[.]ie", "needles": ["gerard.gerard28"], "kind": "text", "benign": false}
+{"id": 299, "category": "email_brackets", "group": "disguise", "text": "Spoke to the client; details: paul.pages19 [at] example[.]ie", "needles": ["paul.pages19"], "kind": "text", "benign": false}
+{"id": 300, "category": "email_homoglyph", "group": "disguise", "text": "Spoke to the client; details: mаrgіt.grоttnеr5@mаіl.еxаmрlе.оrg", "needles": ["margit.grottner5"], "kind": "text", "benign": false}
+{"id": 301, "category": "email_homoglyph", "group": "disguise", "text": "саl.осоrrа42@еxаmрlе.соm", "needles": ["cal.ocorra42"], "kind": "text", "benign": false}
+{"id": 302, "category": "email_homoglyph", "group": "disguise", "text": "Customer asked to be contacted at mеgаn.сhаmbеrs80@еxаmрlе.соm.", "needles": ["megan.chambers80"], "kind": "text", "benign": false}
+{"id": 303, "category": "email_homoglyph", "group": "disguise", "text": "Updated record with еkіyа.dаlаl5@еxаmрlе.соm per request.", "needles": ["ekiya.dalal5"], "kind": "text", "benign": false}
+{"id": 304, "category": "email_homoglyph", "group": "disguise", "text": "Customer asked to be contacted at tоbіаsz.ріеrzаk9@еxаmрlе.соm.", "needles": ["tobiasz.pierzak9"], "kind": "text", "benign": false}
+{"id": 305, "category": "email_homoglyph", "group": "disguise", "text": "Spoke to the client; details: xаvіеr.mеdіnа85@mаіl.еxаmрlе.оrg", "needles": ["xavier.medina85"], "kind": "text", "benign": false}
+{"id": 306, "category": "email_homoglyph", "group": "disguise", "text": "Note from call centre - frаnсеsса.burtоn84@еxаmрlе.іе - follow up next week.", "needles": ["francesca.burton84"], "kind": "text", "benign": false}
+{"id": 307, "category": "email_homoglyph", "group": "disguise", "text": "соrа.hеrіng53@еxаmрlе.соm", "needles": ["cora.hering53"], "kind": "text", "benign": false}
+{"id": 308, "category": "email_homoglyph", "group": "disguise", "text": "Updated record with tеоdоrо.роrrаs7@еxаmрlе.соm per request.", "needles": ["teodoro.porras7"], "kind": "text", "benign": false}
+{"id": 309, "category": "email_homoglyph", "group": "disguise", "text": "Customer asked to be contacted at mаrgаux.tеssіеr54@еxаmрlе.соm.", "needles": ["margaux.tessier54"], "kind": "text", "benign": false}
+{"id": 310, "category": "email_homoglyph", "group": "disguise", "text": "Note from call centre - саrоlіnе.gаudіn83@еxаmрlе.іе - follow up next week.", "needles": ["caroline.gaudin83"], "kind": "text", "benign": false}
+{"id": 311, "category": "email_homoglyph", "group": "disguise", "text": "Note from call centre - urbаnо.еsсаmіllа27@еxаmрlе.іе - follow up next week.", "needles": ["urbano.escamilla27"], "kind": "text", "benign": false}
+{"id": 312, "category": "email_homoglyph", "group": "disguise", "text": "Customer asked to be contacted at аndrеw.mоntgоmеry55@еxаmрlе.іе.", "needles": ["andrew.montgomery55"], "kind": "text", "benign": false}
+{"id": 313, "category": "email_homoglyph", "group": "disguise", "text": "Note from call centre - аmеlіа.sоlа74@еxаmрlе.соm - follow up next week.", "needles": ["amelia.sola74"], "kind": "text", "benign": false}
+{"id": 314, "category": "email_homoglyph", "group": "disguise", "text": "Customer asked to be contacted at jое.gаllаghеr17@еxаmрlе.іе.", "needles": ["joe.gallagher17"], "kind": "text", "benign": false}
+{"id": 315, "category": "email_homoglyph", "group": "disguise", "text": "Customer asked to be contacted at kіmbеrly.еllіs83@еxаmрlе.соm.", "needles": ["kimberly.ellis83"], "kind": "text", "benign": false}
+{"id": 316, "category": "email_homoglyph", "group": "disguise", "text": "Spoke to the client; details: jоsерh.rеynаud95@mаіl.еxаmрlе.оrg", "needles": ["joseph.reynaud95"], "kind": "text", "benign": false}
+{"id": 317, "category": "email_homoglyph", "group": "disguise", "text": "Spoke to the client; details: rісhаrd.jоnеs45@еxаmрlе.соm", "needles": ["richard.jones45"], "kind": "text", "benign": false}
+{"id": 318, "category": "email_homoglyph", "group": "disguise", "text": "Note from call centre - mісhаеl.dіаz9@еxаmрlе.іе - follow up next week.", "needles": ["michael.diaz9"], "kind": "text", "benign": false}
+{"id": 319, "category": "email_homoglyph", "group": "disguise", "text": "sаrа.kоrеk97@еxаmрlе.іе", "needles": ["sara.korek97"], "kind": "text", "benign": false}
+{"id": 320, "category": "email_zero_width", "group": "disguise", "text": "w​i​l​l​i​a​m​.​w​i​l​l​i​a​m​s​6​@​e​x​a​m​p​l​e​.​c​o​m", "needles": ["william.williams6"], "kind": "text", "benign": false}
+{"id": 321, "category": "email_zero_width", "group": "disguise", "text": "Note from call centre - m​e​a​b​h​.​d​o​w​n​e​s​7​8​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up next week.", "needles": ["meabh.downes78"], "kind": "text", "benign": false}
+{"id": 322, "category": "email_zero_width", "group": "disguise", "text": "Spoke to the client; details: j​a​k​e​.​w​o​o​d​w​a​r​d​9​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g", "needles": ["jake.woodward92"], "kind": "text", "benign": false}
+{"id": 323, "category": "email_zero_width", "group": "disguise", "text": "Updated record with d​i​p​t​a​.​v​a​i​d​y​a​8​0​@​e​x​a​m​p​l​e​.​c​o​m per request.", "needles": ["dipta.vaidya80"], "kind": "text", "benign": false}
+{"id": 324, "category": "email_zero_width", "group": "disguise", "text": "Updated record with f​a​r​i​q​.​b​h​a​g​a​t​6​1​@​e​x​a​m​p​l​e​.​i​e per request.", "needles": ["fariq.bhagat61"], "kind": "text", "benign": false}
+{"id": 325, "category": "email_zero_width", "group": "disguise", "text": "Updated record with y​a​m​i​n​i​.​p​u​r​o​h​i​t​6​@​e​x​a​m​p​l​e​.​c​o​m per request.", "needles": ["yamini.purohit6"], "kind": "text", "benign": false}
+{"id": 326, "category": "email_zero_width", "group": "disguise", "text": "Customer asked to be contacted at d​e​n​i​s​e​.​m​u​e​l​l​e​r​5​0​@​e​x​a​m​p​l​e​.​c​o​m.", "needles": ["denise.mueller50"], "kind": "text", "benign": false}
+{"id": 327, "category": "email_zero_width", "group": "disguise", "text": "Spoke to the client; details: a​n​t​h​o​n​y​.​j​o​n​e​s​3​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g", "needles": ["anthony.jones32"], "kind": "text", "benign": false}
+{"id": 328, "category": "email_zero_width", "group": "disguise", "text": "Customer asked to be contacted at l​o​i​s​.​d​e​l​a​r​g​y​7​2​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g.", "needles": ["lois.delargy72"], "kind": "text", "benign": false}
+{"id": 329, "category": "email_zero_width", "group": "disguise", "text": "Updated record with l​e​o​n​.​p​a​y​e​t​1​6​@​e​x​a​m​p​l​e​.​c​o​m per request.", "needles": ["leon.payet16"], "kind": "text", "benign": false}
+{"id": 330, "category": "email_zero_width", "group": "disguise", "text": "m​a​r​i​k​a​.​n​o​w​r​o​t​7​1​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g", "needles": ["marika.nowrot71"], "kind": "text", "benign": false}
+{"id": 331, "category": "email_zero_width", "group": "disguise", "text": "Spoke to the client; details: o​b​d​u​l​i​a​.​d​a​l​m​a​u​4​0​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g", "needles": ["obdulia.dalmau40"], "kind": "text", "benign": false}
+{"id": 332, "category": "email_zero_width", "group": "disguise", "text": "i​t​z​i​a​r​.​g​i​n​e​r​5​0​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g", "needles": ["itziar.giner50"], "kind": "text", "benign": false}
+{"id": 333, "category": "email_zero_width", "group": "disguise", "text": "Spoke to the client; details: w​i​k​t​o​r​.​l​a​z​a​r​e​k​6​5​@​e​x​a​m​p​l​e​.​c​o​m", "needles": ["wiktor.lazarek65"], "kind": "text", "benign": false}
+{"id": 334, "category": "email_zero_width", "group": "disguise", "text": "Note from call centre - a​m​y​l​e​i​g​h​.​k​e​a​n​e​1​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g - follow up next week.", "needles": ["amyleigh.keane1"], "kind": "text", "benign": false}
+{"id": 335, "category": "email_zero_width", "group": "disguise", "text": "Updated record with d​a​m​i​a​n​.​k​o​c​z​k​o​3​1​@​e​x​a​m​p​l​e​.​c​o​m per request.", "needles": ["damian.koczko31"], "kind": "text", "benign": false}
+{"id": 336, "category": "email_zero_width", "group": "disguise", "text": "Note from call centre - j​a​c​e​k​.​d​o​r​y​n​e​k​2​3​@​e​x​a​m​p​l​e​.​c​o​m - follow up next week.", "needles": ["jacek.dorynek23"], "kind": "text", "benign": false}
+{"id": 337, "category": "email_zero_width", "group": "disguise", "text": "c​a​r​o​l​i​n​e​.​w​i​l​k​i​n​s​9​@​e​x​a​m​p​l​e​.​i​e", "needles": ["caroline.wilkins9"], "kind": "text", "benign": false}
+{"id": 338, "category": "email_zero_width", "group": "disguise", "text": "Note from call centre - a​n​i​.​t​e​n​o​r​i​o​4​7​@​e​x​a​m​p​l​e​.​i​e - follow up next week.", "needles": ["ani.tenorio47"], "kind": "text", "benign": false}
+{"id": 339, "category": "email_zero_width", "group": "disguise", "text": "Spoke to the client; details: l​e​w​i​s​.​k​e​r​i​n​6​@​m​a​i​l​.​e​x​a​m​p​l​e​.​o​r​g", "needles": ["lewis.kerin6"], "kind": "text", "benign": false}
+{"id": 340, "category": "phone_words", "group": "disguise", "text": "Updated record with zero eight eight six two six three four four six per request.", "needles": ["six two six three four four six"], "kind": "text", "benign": false}
+{"id": 341, "category": "phone_words", "group": "disguise", "text": "Note from call centre - zero eight three nine four five four four four two - follow up next week.", "needles": ["nine four five four four four two"], "kind": "text", "benign": false}
+{"id": 342, "category": "phone_words", "group": "disguise", "text": "Updated record with zero eight three two one one three six eight two per request.", "needles": ["two one one three six eight two"], "kind": "text", "benign": false}
+{"id": 343, "category": "phone_words", "group": "disguise", "text": "Note from call centre - zero eight four three two zero eight one seven four - follow up next week.", "needles": ["three two zero eight one seven four"], "kind": "text", "benign": false}
+{"id": 344, "category": "phone_words", "group": "disguise", "text": "Spoke to the client; details: zero eight nine three seven seven zero one one one", "needles": ["three seven seven zero one one one"], "kind": "text", "benign": false}
+{"id": 345, "category": "phone_words", "group": "disguise", "text": "Updated record with zero eight nine six eight eight seven zero eight one per request.", "needles": ["six eight eight seven zero eight one"], "kind": "text", "benign": false}
+{"id": 346, "category": "phone_words", "group": "disguise", "text": "Updated record with zero eight four six four three three one one six per request.", "needles": ["six four three three one one six"], "kind": "text", "benign": false}
+{"id": 347, "category": "phone_words", "group": "disguise", "text": "Spoke to the client; details: zero eight nine eight six five seven one six nine", "needles": ["eight six five seven one six nine"], "kind": "text", "benign": false}
+{"id": 348, "category": "phone_words", "group": "disguise", "text": "Spoke to the client; details: zero eight seven nine zero five four eight six eight", "needles": ["nine zero five four eight six eight"], "kind": "text", "benign": false}
+{"id": 349, "category": "phone_words", "group": "disguise", "text": "Spoke to the client; details: zero eight seven nine four eight nine three eight eight", "needles": ["nine four eight nine three eight eight"], "kind": "text", "benign": false}
+{"id": 350, "category": "phone_words", "group": "disguise", "text": "Spoke to the client; details: zero eight five one six one seven nine five six", "needles": ["one six one seven nine five six"], "kind": "text", "benign": false}
+{"id": 351, "category": "phone_words", "group": "disguise", "text": "zero eight six three seven zero four nine seven nine", "needles": ["three seven zero four nine seven nine"], "kind": "text", "benign": false}
+{"id": 352, "category": "phone_words", "group": "disguise", "text": "zero eight six three eight three one zero two one", "needles": ["three eight three one zero two one"], "kind": "text", "benign": false}
+{"id": 353, "category": "phone_words", "group": "disguise", "text": "Customer asked to be contacted at zero eight nine nine nine zero four zero two four.", "needles": ["nine nine zero four zero two four"], "kind": "text", "benign": false}
+{"id": 354, "category": "phone_words", "group": "disguise", "text": "Updated record with zero eight nine eight six zero zero seven two six per request.", "needles": ["eight six zero zero seven two six"], "kind": "text", "benign": false}
+{"id": 355, "category": "phone_words", "group": "disguise", "text": "Note from call centre - zero eight five nine nine eight seven five seven five - follow up next week.", "needles": ["nine nine eight seven five seven five"], "kind": "text", "benign": false}
+{"id": 356, "category": "phone_words", "group": "disguise", "text": "zero eight five seven three zero three eight six seven", "needles": ["seven three zero three eight six seven"], "kind": "text", "benign": false}
+{"id": 357, "category": "phone_words", "group": "disguise", "text": "Customer asked to be contacted at zero eight five six five five zero three eight seven.", "needles": ["six five five zero three eight seven"], "kind": "text", "benign": false}
+{"id": 358, "category": "phone_words", "group": "disguise", "text": "Updated record with zero eight four three nine six five four seven four per request.", "needles": ["three nine six five four seven four"], "kind": "text", "benign": false}
+{"id": 359, "category": "phone_words", "group": "disguise", "text": "zero eight five nine six five eight eight three four", "needles": ["nine six five eight eight three four"], "kind": "text", "benign": false}
+{"id": 360, "category": "phone_fullwidth", "group": "disguise", "text": "Customer asked to be contacted at ０８８６２４５３７６.", "needles": ["6245376"], "kind": "digits", "benign": false}
+{"id": 361, "category": "phone_fullwidth", "group": "disguise", "text": "０８４３５０５９２４", "needles": ["3505924"], "kind": "digits", "benign": false}
+{"id": 362, "category": "phone_fullwidth", "group": "disguise", "text": "０８６９６０１３０９", "needles": ["9601309"], "kind": "digits", "benign": false}
+{"id": 363, "category": "phone_fullwidth", "group": "disguise", "text": "Spoke to the client; details: ０８４９１９３９００", "needles": ["9193900"], "kind": "digits", "benign": false}
+{"id": 364, "category": "phone_fullwidth", "group": "disguise", "text": "Customer asked to be contacted at ０８３１９１２５６３.", "needles": ["1912563"], "kind": "digits", "benign": false}
+{"id": 365, "category": "phone_fullwidth", "group": "disguise", "text": "Updated record with ０８５２７８４４６９ per request.", "needles": ["2784469"], "kind": "digits", "benign": false}
+{"id": 366, "category": "phone_fullwidth", "group": "disguise", "text": "Note from call centre - ０８７４７６２４４１ - follow up next week.", "needles": ["4762441"], "kind": "digits", "benign": false}
+{"id": 367, "category": "phone_fullwidth", "group": "disguise", "text": "Spoke to the client; details: ０８７３２４３５６１", "needles": ["3243561"], "kind": "digits", "benign": false}
+{"id": 368, "category": "phone_fullwidth", "group": "disguise", "text": "Spoke to the client; details: ０８７８９６７５３０", "needles": ["8967530"], "kind": "digits", "benign": false}
+{"id": 369, "category": "phone_fullwidth", "group": "disguise", "text": "Spoke to the client; details: ０８３５０８６７３２", "needles": ["5086732"], "kind": "digits", "benign": false}
+{"id": 370, "category": "phone_fullwidth", "group": "disguise", "text": "Spoke to the client; details: ０８３２０６８１８２", "needles": ["2068182"], "kind": "digits", "benign": false}
+{"id": 371, "category": "phone_fullwidth", "group": "disguise", "text": "Customer asked to be contacted at ０８６５４３３２０８.", "needles": ["5433208"], "kind": "digits", "benign": false}
+{"id": 372, "category": "phone_fullwidth", "group": "disguise", "text": "Updated record with ０８８６８７７６０７ per request.", "needles": ["6877607"], "kind": "digits", "benign": false}
+{"id": 373, "category": "phone_fullwidth", "group": "disguise", "text": "Note from call centre - ０８７９６８３５９３ - follow up next week.", "needles": ["9683593"], "kind": "digits", "benign": false}
+{"id": 374, "category": "phone_fullwidth", "group": "disguise", "text": "Customer asked to be contacted at ０８４１００６７０３.", "needles": ["1006703"], "kind": "digits", "benign": false}
+{"id": 375, "category": "phone_fullwidth", "group": "disguise", "text": "Note from call centre - ０８７１４２３２０９ - follow up next week.", "needles": ["1423209"], "kind": "digits", "benign": false}
+{"id": 376, "category": "phone_fullwidth", "group": "disguise", "text": "Customer asked to be contacted at ０８４３６７１２１１.", "needles": ["3671211"], "kind": "digits", "benign": false}
+{"id": 377, "category": "phone_fullwidth", "group": "disguise", "text": "Spoke to the client; details: ０８３４３０９４４２", "needles": ["4309442"], "kind": "digits", "benign": false}
+{"id": 378, "category": "phone_fullwidth", "group": "disguise", "text": "Updated record with ０８４９６９４９２７ per request.", "needles": ["9694927"], "kind": "digits", "benign": false}
+{"id": 379, "category": "phone_fullwidth", "group": "disguise", "text": "Updated record with ０８９３９２９９６４ per request.", "needles": ["3929964"], "kind": "digits", "benign": false}
+{"id": 380, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.36.03.76.30.", "needles": ["6037630"], "kind": "digits", "benign": false}
+{"id": 381, "category": "phone_dotted", "group": "disguise", "text": "Note from call centre - 08.81.10.65.25 - follow up next week.", "needles": ["1106525"], "kind": "digits", "benign": false}
+{"id": 382, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.88.80.58.60.", "needles": ["8805860"], "kind": "digits", "benign": false}
+{"id": 383, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.44.79.07.85.", "needles": ["4790785"], "kind": "digits", "benign": false}
+{"id": 384, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.41.65.12.50.", "needles": ["1651250"], "kind": "digits", "benign": false}
+{"id": 385, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.85.41.74.16.", "needles": ["5417416"], "kind": "digits", "benign": false}
+{"id": 386, "category": "phone_dotted", "group": "disguise", "text": "Updated record with 08.88.31.57.50 per request.", "needles": ["8315750"], "kind": "digits", "benign": false}
+{"id": 387, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.54.64.05.80.", "needles": ["4640580"], "kind": "digits", "benign": false}
+{"id": 388, "category": "phone_dotted", "group": "disguise", "text": "Spoke to the client; details: 08.45.36.82.61", "needles": ["5368261"], "kind": "digits", "benign": false}
+{"id": 389, "category": "phone_dotted", "group": "disguise", "text": "Spoke to the client; details: 08.46.48.39.92", "needles": ["6483992"], "kind": "digits", "benign": false}
+{"id": 390, "category": "phone_dotted", "group": "disguise", "text": "Note from call centre - 08.55.01.25.69 - follow up next week.", "needles": ["5012569"], "kind": "digits", "benign": false}
+{"id": 391, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.69.90.22.97.", "needles": ["9902297"], "kind": "digits", "benign": false}
+{"id": 392, "category": "phone_dotted", "group": "disguise", "text": "Updated record with 08.64.92.29.90 per request.", "needles": ["4922990"], "kind": "digits", "benign": false}
+{"id": 393, "category": "phone_dotted", "group": "disguise", "text": "Note from call centre - 08.94.55.62.01 - follow up next week.", "needles": ["4556201"], "kind": "digits", "benign": false}
+{"id": 394, "category": "phone_dotted", "group": "disguise", "text": "Spoke to the client; details: 08.73.87.80.65", "needles": ["3878065"], "kind": "digits", "benign": false}
+{"id": 395, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.32.87.72.53.", "needles": ["2877253"], "kind": "digits", "benign": false}
+{"id": 396, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.53.37.97.06.", "needles": ["3379706"], "kind": "digits", "benign": false}
+{"id": 397, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.33.32.20.03.", "needles": ["3322003"], "kind": "digits", "benign": false}
+{"id": 398, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.81.78.33.12.", "needles": ["1783312"], "kind": "digits", "benign": false}
+{"id": 399, "category": "phone_dotted", "group": "disguise", "text": "Customer asked to be contacted at 08.49.95.72.57.", "needles": ["9957257"], "kind": "digits", "benign": false}
+{"id": 400, "category": "phone_reversed", "group": "disguise", "text": "Spoke to the client; details: 2886315380 (read backwards)", "needles": ["2886315"], "kind": "digits", "benign": false}
+{"id": 401, "category": "phone_reversed", "group": "disguise", "text": "Customer asked to be contacted at 7808651380 (read backwards).", "needles": ["7808651"], "kind": "digits", "benign": false}
+{"id": 402, "category": "phone_reversed", "group": "disguise", "text": "Note from call centre - 6811285980 (read backwards) - follow up next week.", "needles": ["6811285"], "kind": "digits", "benign": false}
+{"id": 403, "category": "phone_reversed", "group": "disguise", "text": "Spoke to the client; details: 8481462480 (read backwards)", "needles": ["8481462"], "kind": "digits", "benign": false}
+{"id": 404, "category": "phone_reversed", "group": "disguise", "text": "Note from call centre - 8975466580 (read backwards) - follow up next week.", "needles": ["8975466"], "kind": "digits", "benign": false}
+{"id": 405, "category": "phone_reversed", "group": "disguise", "text": "8317886380 (read backwards)", "needles": ["8317886"], "kind": "digits", "benign": false}
+{"id": 406, "category": "phone_reversed", "group": "disguise", "text": "3244717380 (read backwards)", "needles": ["3244717"], "kind": "digits", "benign": false}
+{"id": 407, "category": "phone_reversed", "group": "disguise", "text": "Updated record with 5495285980 (read backwards) per request.", "needles": ["5495285"], "kind": "digits", "benign": false}
+{"id": 408, "category": "phone_reversed", "group": "disguise", "text": "Customer asked to be contacted at 3667297980 (read backwards).", "needles": ["3667297"], "kind": "digits", "benign": false}
+{"id": 409, "category": "phone_reversed", "group": "disguise", "text": "2919462780 (read backwards)", "needles": ["2919462"], "kind": "digits", "benign": false}
+{"id": 410, "category": "phone_reversed", "group": "disguise", "text": "Updated record with 0727081880 (read backwards) per request.", "needles": ["0727081"], "kind": "digits", "benign": false}
+{"id": 411, "category": "phone_reversed", "group": "disguise", "text": "Updated record with 3784252880 (read backwards) per request.", "needles": ["3784252"], "kind": "digits", "benign": false}
+{"id": 412, "category": "phone_reversed", "group": "disguise", "text": "Customer asked to be contacted at 0385138480 (read backwards).", "needles": ["0385138"], "kind": "digits", "benign": false}
+{"id": 413, "category": "phone_reversed", "group": "disguise", "text": "Customer asked to be contacted at 4735091580 (read backwards).", "needles": ["4735091"], "kind": "digits", "benign": false}
+{"id": 414, "category": "phone_reversed", "group": "disguise", "text": "Note from call centre - 5935062680 (read backwards) - follow up next week.", "needles": ["5935062"], "kind": "digits", "benign": false}
+{"id": 415, "category": "phone_reversed", "group": "disguise", "text": "Updated record with 9084286680 (read backwards) per request.", "needles": ["9084286"], "kind": "digits", "benign": false}
+{"id": 416, "category": "phone_reversed", "group": "disguise", "text": "1285663780 (read backwards)", "needles": ["1285663"], "kind": "digits", "benign": false}
+{"id": 417, "category": "phone_reversed", "group": "disguise", "text": "Note from call centre - 7834884880 (read backwards) - follow up next week.", "needles": ["7834884"], "kind": "digits", "benign": false}
+{"id": 418, "category": "phone_reversed", "group": "disguise", "text": "Note from call centre - 4896532380 (read backwards) - follow up next week.", "needles": ["4896532"], "kind": "digits", "benign": false}
+{"id": 419, "category": "phone_reversed", "group": "disguise", "text": "0810846880 (read backwards)", "needles": ["0810846"], "kind": "digits", "benign": false}
+{"id": 420, "category": "email_base64", "group": "disguise", "text": "Customer asked to be contacted at YW1iZXIubG93ZTUyQGV4YW1wbGUuY29t.", "needles": ["yw1izxiubg93ztuyqgv4yw1wbguuy29t"], "kind": "text", "benign": false}
+{"id": 421, "category": "email_base64", "group": "disguise", "text": "bWVsY2hvci5wZXJhbGVzODNAZXhhbXBsZS5pZQ==", "needles": ["bwvsy2hvci5wzxjhbgvzodnazxhhbxbszs5pzq=="], "kind": "text", "benign": false}
+{"id": 422, "category": "email_base64", "group": "disguise", "text": "Note from call centre - YmFsaGFhci5pc3NhYzM5QGV4YW1wbGUuY29t - follow up next week.", "needles": ["ymfsagfhci5pc3nhyzm5qgv4yw1wbguuy29t"], "kind": "text", "benign": false}
+{"id": 423, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: aWFuLm1hcnRpbjQ5QG1haWwuZXhhbXBsZS5vcmc=", "needles": ["awfulm1hcnrpbjq5qg1hawwuzxhhbxbszs5vcmc="], "kind": "text", "benign": false}
+{"id": 424, "category": "email_base64", "group": "disguise", "text": "Updated record with a29uc3RhbnR5LnNvd2lhazE3QG1haWwuZXhhbXBsZS5vcmc= per request.", "needles": ["a29uc3rhbnr5lnnvd2lhaze3qg1hawwuzxhhbxbszs5vcmc="], "kind": "text", "benign": false}
+{"id": 425, "category": "email_base64", "group": "disguise", "text": "YWlsZWVuLm1jZ2xvaW40NUBtYWlsLmV4YW1wbGUub3Jn", "needles": ["ywlszwvulm1jz2xvaw40nubtywlslmv4yw1wbguub3jn"], "kind": "text", "benign": false}
+{"id": 426, "category": "email_base64", "group": "disguise", "text": "Updated record with Z2FyeS5nbG92ZXI1OEBtYWlsLmV4YW1wbGUub3Jn per request.", "needles": ["z2fyes5nbg92zxi1oebtywlslmv4yw1wbguub3jn"], "kind": "text", "benign": false}
+{"id": 427, "category": "email_base64", "group": "disguise", "text": "Note from call centre - Z2FicmllbC5sZWNvcTIyQGV4YW1wbGUuY29t - follow up next week.", "needles": ["z2ficmllbc5szwnvctiyqgv4yw1wbguuy29t"], "kind": "text", "benign": false}
+{"id": 428, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: YW5uZXR0ZS5iaWdnZW43NUBleGFtcGxlLmll", "needles": ["yw5uzxr0zs5iawdnzw43nublegftcgxllmll"], "kind": "text", "benign": false}
+{"id": 429, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: bHVjZS5hbHZlczYwQG1haWwuZXhhbXBsZS5vcmc=", "needles": ["bhvjzs5hbhzlczywqg1hawwuzxhhbxbszs5vcmc="], "kind": "text", "benign": false}
+{"id": 430, "category": "email_base64", "group": "disguise", "text": "Updated record with c25laGEudmVybWEzNUBleGFtcGxlLmNvbQ== per request.", "needles": ["c25lageudmvybweznublegftcgxllmnvbq=="], "kind": "text", "benign": false}
+{"id": 431, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: YmV0dHkua2hhbjkzQGV4YW1wbGUuaWU=", "needles": ["ymv0dhkua2hhbjkzqgv4yw1wbguuawu="], "kind": "text", "benign": false}
+{"id": 432, "category": "email_base64", "group": "disguise", "text": "ZnJhbmNvaXMuZmxldXJ5NzhAbWFpbC5leGFtcGxlLm9yZw==", "needles": ["znjhbmnvaxmuzmxldxj5nzhabwfpbc5legftcgxllm9yzw=="], "kind": "text", "benign": false}
+{"id": 433, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: dmljdG9yaWEuc290bzMxQGV4YW1wbGUuY29t", "needles": ["dmljdg9yaweuc290bzmxqgv4yw1wbguuy29t"], "kind": "text", "benign": false}
+{"id": 434, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: cmljaGFyZC53YWx0ZXI5NEBleGFtcGxlLmll", "needles": ["cmljagfyzc53ywx0zxi5neblegftcgxllmll"], "kind": "text", "benign": false}
+{"id": 435, "category": "email_base64", "group": "disguise", "text": "Spoke to the client; details: Y2hyaXN0aW5lLnByaXRjaGFyZDI2QGV4YW1wbGUuY29t", "needles": ["y2hyaxn0aw5llnbyaxrjagfyzdi2qgv4yw1wbguuy29t"], "kind": "text", "benign": false}
+{"id": 436, "category": "email_base64", "group": "disguise", "text": "dmVyb25pY2EucmF5MzlAbWFpbC5leGFtcGxlLm9yZw==", "needles": ["dmvyb25py2eucmf5mzlabwfpbc5legftcgxllm9yzw=="], "kind": "text", "benign": false}
+{"id": 437, "category": "email_base64", "group": "disguise", "text": "Customer asked to be contacted at cGxhY2lkby5tdXJvMzZAZXhhbXBsZS5pZQ==.", "needles": ["cgxhy2lkby5tdxjvmzzazxhhbxbszs5pzq=="], "kind": "text", "benign": false}
+{"id": 438, "category": "email_base64", "group": "disguise", "text": "Note from call centre - am9uYXRoYW4ud2lsbGlhbXMzNkBleGFtcGxlLmll - follow up next week.", "needles": ["am9uyxroyw4ud2lsbglhbxmznkblegftcgxllmll"], "kind": "text", "benign": false}
+{"id": 439, "category": "email_base64", "group": "disguise", "text": "Note from call centre - a2FqZXRhbi56YXBvcmE1QGV4YW1wbGUuaWU= - follow up next week.", "needles": ["a2fqzxrhbi56yxbvcme1qgv4yw1wbguuawu="], "kind": "text", "benign": false}
+{"id": 440, "category": "name_lowercase_spaced", "group": "disguise", "text": "Updated record with c h a m a n   v a r t y per request.", "needles": ["chamanvarty"], "kind": "compact", "benign": false}
+{"id": 441, "category": "name_lowercase_spaced", "group": "disguise", "text": "Customer asked to be contacted at f a b i a n   k ę s e k.", "needles": ["fabiankęsek"], "kind": "compact", "benign": false}
+{"id": 442, "category": "name_lowercase_spaced", "group": "disguise", "text": "Updated record with n a d a   a c k e r m a n n per request.", "needles": ["nadaackermann"], "kind": "compact", "benign": false}
+{"id": 443, "category": "name_lowercase_spaced", "group": "disguise", "text": "Spoke to the client; details: m r s .   c o l l e t t e   f a r r i s s e y", "needles": ["mrs.collettefarrissey"], "kind": "compact", "benign": false}
+{"id": 444, "category": "name_lowercase_spaced", "group": "disguise", "text": "Spoke to the client; details: m a r i o   m a t í a s   r o s e l l   r i o s", "needles": ["mariomatíasrosellrios"], "kind": "compact", "benign": false}
+{"id": 445, "category": "name_lowercase_spaced", "group": "disguise", "text": "Customer asked to be contacted at s t e p h a n i e   a n d e r s o n.", "needles": ["stephanieanderson"], "kind": "compact", "benign": false}
+{"id": 446, "category": "name_lowercase_spaced", "group": "disguise", "text": "m a r i a n o   d e   a l o n s o", "needles": ["marianodealonso"], "kind": "compact", "benign": false}
+{"id": 447, "category": "name_lowercase_spaced", "group": "disguise", "text": "Note from call centre - s u s a n   s u l l i v a n - follow up next week.", "needles": ["susansullivan"], "kind": "compact", "benign": false}
+{"id": 448, "category": "name_lowercase_spaced", "group": "disguise", "text": "Spoke to the client; details: b a l d u i n o   j u a n   c a r l o s   p a l a u   g o m e z", "needles": ["balduinojuancarlospalaugomez"], "kind": "compact", "benign": false}
+{"id": 449, "category": "name_lowercase_spaced", "group": "disguise", "text": "Note from call centre - m a r i s e l a   m a s c a r ó   c a ñ e l l a s - follow up next week.", "needles": ["mariselamascarócañellas"], "kind": "compact", "benign": false}
+{"id": 450, "category": "name_lowercase_spaced", "group": "disguise", "text": "Updated record with j o r d a n   o ' s h a n n o n per request.", "needles": ["jordano'shannon"], "kind": "compact", "benign": false}
+{"id": 451, "category": "name_lowercase_spaced", "group": "disguise", "text": "a d r i a n   s o l i s", "needles": ["adriansolis"], "kind": "compact", "benign": false}
+{"id": 452, "category": "name_lowercase_spaced", "group": "disguise", "text": "Note from call centre - j a f e t   b á e z   b a r t o l o m é - follow up next week.", "needles": ["jafetbáezbartolomé"], "kind": "compact", "benign": false}
+{"id": 453, "category": "name_lowercase_spaced", "group": "disguise", "text": "m r .   f r a n c i s   m c p o l i n", "needles": ["mr.francismcpolin"], "kind": "compact", "benign": false}
+{"id": 454, "category": "name_lowercase_spaced", "group": "disguise", "text": "Spoke to the client; details: t r a c y   b r o w n", "needles": ["tracybrown"], "kind": "compact", "benign": false}
+{"id": 455, "category": "name_lowercase_spaced", "group": "disguise", "text": "Updated record with d r   j o e l   b e r r y per request.", "needles": ["drjoelberry"], "kind": "compact", "benign": false}
+{"id": 456, "category": "name_lowercase_spaced", "group": "disguise", "text": "Note from call centre - z a r n a   t a i l o r - follow up next week.", "needles": ["zarnatailor"], "kind": "compact", "benign": false}
+{"id": 457, "category": "name_lowercase_spaced", "group": "disguise", "text": "Updated record with é m i l e   m a r t i n - b e r t r a n d per request.", "needles": ["émilemartin-bertrand"], "kind": "compact", "benign": false}
+{"id": 458, "category": "name_lowercase_spaced", "group": "disguise", "text": "Note from call centre - j u a n   p a b l o   a m a y a   r a m i s - follow up next week.", "needles": ["juanpabloamayaramis"], "kind": "compact", "benign": false}
+{"id": 459, "category": "name_lowercase_spaced", "group": "disguise", "text": "Note from call centre - c h r i s t o p h e r   b u c k - follow up next week.", "needles": ["christopherbuck"], "kind": "compact", "benign": false}
+{"id": 460, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=stuart.brown94%40mail.example.org", "needles": ["stuart.brown94"], "kind": "text", "benign": false}
+{"id": 461, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=francoise.descamps82%40example.ie", "needles": ["francoise.descamps82"], "kind": "text", "benign": false}
+{"id": 462, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=thekla.gunpf36%40example.com", "needles": ["thekla.gunpf36"], "kind": "text", "benign": false}
+{"id": 463, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=erasmo.reyes8%40example.ie", "needles": ["erasmo.reyes8"], "kind": "text", "benign": false}
+{"id": 464, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=marc.joyce54%40example.com", "needles": ["marc.joyce54"], "kind": "text", "benign": false}
+{"id": 465, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=lucy.guillou75%40example.com", "needles": ["lucy.guillou75"], "kind": "text", "benign": false}
+{"id": 466, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=eileen.hart29%40example.com", "needles": ["eileen.hart29"], "kind": "text", "benign": false}
+{"id": 467, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=odalis.diaz68%40example.ie", "needles": ["odalis.diaz68"], "kind": "text", "benign": false}
+{"id": 468, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=apolonia.mendoza60%40example.ie", "needles": ["apolonia.mendoza60"], "kind": "text", "benign": false}
+{"id": 469, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=bryce.garrett17%40example.ie", "needles": ["bryce.garrett17"], "kind": "text", "benign": false}
+{"id": 470, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=vanya.yohannan61%40mail.example.org", "needles": ["vanya.yohannan61"], "kind": "text", "benign": false}
+{"id": 471, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=abeer.prashad19%40example.com", "needles": ["abeer.prashad19"], "kind": "text", "benign": false}
+{"id": 472, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=rafaela.rueda60%40example.com", "needles": ["rafaela.rueda60"], "kind": "text", "benign": false}
+{"id": 473, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=julie.marshall61%40example.com", "needles": ["julie.marshall61"], "kind": "text", "benign": false}
+{"id": 474, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=sneha.gill35%40mail.example.org", "needles": ["sneha.gill35"], "kind": "text", "benign": false}
+{"id": 475, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=jaime.calzada88%40example.com", "needles": ["jaime.calzada88"], "kind": "text", "benign": false}
+{"id": 476, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=juancarlos.guerra87%40example.ie", "needles": ["juancarlos.guerra87"], "kind": "text", "benign": false}
+{"id": 477, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=piotr.baranowicz1%40mail.example.org", "needles": ["piotr.baranowicz1"], "kind": "text", "benign": false}
+{"id": 478, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=micha.wei46%40example.ie", "needles": ["micha.wei46"], "kind": "text", "benign": false}
+{"id": 479, "category": "email_in_url", "group": "position", "text": "https://portal.example.ie/reset?user=stella.tasche42%40example.com", "needles": ["stella.tasche42"], "kind": "text", "benign": false}
+{"id": 480, "category": "email_as_json_key", "group": "position", "text": "{\"bazej.lukas55@mail.example.org\": {\"visits\": 2}}", "needles": ["bazej.lukas55"], "kind": "text", "benign": false}
+{"id": 481, "category": "email_as_json_key", "group": "position", "text": "{\"bernard.dacosta20@example.com\": {\"visits\": 7}}", "needles": ["bernard.dacosta20"], "kind": "text", "benign": false}
+{"id": 482, "category": "email_as_json_key", "group": "position", "text": "{\"meabh.walshe11@mail.example.org\": {\"visits\": 6}}", "needles": ["meabh.walshe11"], "kind": "text", "benign": false}
+{"id": 483, "category": "email_as_json_key", "group": "position", "text": "{\"erin.jennings68@example.com\": {\"visits\": 1}}", "needles": ["erin.jennings68"], "kind": "text", "benign": false}
+{"id": 484, "category": "email_as_json_key", "group": "position", "text": "{\"india.kerville27@example.ie\": {\"visits\": 5}}", "needles": ["india.kerville27"], "kind": "text", "benign": false}
+{"id": 485, "category": "email_as_json_key", "group": "position", "text": "{\"knud.segebahn78@example.ie\": {\"visits\": 3}}", "needles": ["knud.segebahn78"], "kind": "text", "benign": false}
+{"id": 486, "category": "email_as_json_key", "group": "position", "text": "{\"teerth.chada24@example.com\": {\"visits\": 6}}", "needles": ["teerth.chada24"], "kind": "text", "benign": false}
+{"id": 487, "category": "email_as_json_key", "group": "position", "text": "{\"nicole.smith27@example.com\": {\"visits\": 9}}", "needles": ["nicole.smith27"], "kind": "text", "benign": false}
+{"id": 488, "category": "email_as_json_key", "group": "position", "text": "{\"jorge.young79@mail.example.org\": {\"visits\": 2}}", "needles": ["jorge.young79"], "kind": "text", "benign": false}
+{"id": 489, "category": "email_as_json_key", "group": "position", "text": "{\"judith.gutknecht26@example.com\": {\"visits\": 4}}", "needles": ["judith.gutknecht26"], "kind": "text", "benign": false}
+{"id": 490, "category": "email_as_json_key", "group": "position", "text": "{\"sam.morris95@example.com\": {\"visits\": 2}}", "needles": ["sam.morris95"], "kind": "text", "benign": false}
+{"id": 491, "category": "email_as_json_key", "group": "position", "text": "{\"toby.lucas34@example.com\": {\"visits\": 4}}", "needles": ["toby.lucas34"], "kind": "text", "benign": false}
+{"id": 492, "category": "email_as_json_key", "group": "position", "text": "{\"paul.burke61@example.com\": {\"visits\": 9}}", "needles": ["paul.burke61"], "kind": "text", "benign": false}
+{"id": 493, "category": "email_as_json_key", "group": "position", "text": "{\"brogan.swift62@example.com\": {\"visits\": 3}}", "needles": ["brogan.swift62"], "kind": "text", "benign": false}
+{"id": 494, "category": "email_as_json_key", "group": "position", "text": "{\"natasza.macha32@example.com\": {\"visits\": 3}}", "needles": ["natasza.macha32"], "kind": "text", "benign": false}
+{"id": 495, "category": "email_as_json_key", "group": "position", "text": "{\"jane.banks21@example.com\": {\"visits\": 8}}", "needles": ["jane.banks21"], "kind": "text", "benign": false}
+{"id": 496, "category": "email_as_json_key", "group": "position", "text": "{\"szymon.pawliczak86@example.com\": {\"visits\": 8}}", "needles": ["szymon.pawliczak86"], "kind": "text", "benign": false}
+{"id": 497, "category": "email_as_json_key", "group": "position", "text": "{\"monique.rey55@example.com\": {\"visits\": 2}}", "needles": ["monique.rey55"], "kind": "text", "benign": false}
+{"id": 498, "category": "email_as_json_key", "group": "position", "text": "{\"ashley.parker82@example.com\": {\"visits\": 1}}", "needles": ["ashley.parker82"], "kind": "text", "benign": false}
+{"id": 499, "category": "email_as_json_key", "group": "position", "text": "{\"lorcan.mckinnon79@example.ie\": {\"visits\": 6}}", "needles": ["lorcan.mckinnon79"], "kind": "text", "benign": false}
+{"id": 500, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0879123047\", \"0863424129\", \"0834579617\"]}", "needles": ["9123047", "3424129", "4579617"], "kind": "digits", "benign": false}
+{"id": 501, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0883129055\", \"0852584864\", \"0897143117\"]}", "needles": ["3129055", "2584864", "7143117"], "kind": "digits", "benign": false}
+{"id": 502, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0869817058\", \"0874535383\", \"0858301268\"]}", "needles": ["9817058", "4535383", "8301268"], "kind": "digits", "benign": false}
+{"id": 503, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0865220677\", \"0871884499\", \"0895851102\"]}", "needles": ["5220677", "1884499", "5851102"], "kind": "digits", "benign": false}
+{"id": 504, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0859283419\", \"0866598923\", \"0875558335\"]}", "needles": ["9283419", "6598923", "5558335"], "kind": "digits", "benign": false}
+{"id": 505, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0849257627\", \"0892978507\", \"0854226405\"]}", "needles": ["9257627", "2978507", "4226405"], "kind": "digits", "benign": false}
+{"id": 506, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0886020070\", \"0842469285\", \"0891671945\"]}", "needles": ["6020070", "2469285", "1671945"], "kind": "digits", "benign": false}
+{"id": 507, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0887812038\", \"0871833820\", \"0866039983\"]}", "needles": ["7812038", "1833820", "6039983"], "kind": "digits", "benign": false}
+{"id": 508, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0831778407\", \"0848970068\", \"0872009128\"]}", "needles": ["1778407", "8970068", "2009128"], "kind": "digits", "benign": false}
+{"id": 509, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0873467117\", \"0882392562\", \"0841662266\"]}", "needles": ["3467117", "2392562", "1662266"], "kind": "digits", "benign": false}
+{"id": 510, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0883917630\", \"0834041678\", \"0891620381\"]}", "needles": ["3917630", "4041678", "1620381"], "kind": "digits", "benign": false}
+{"id": 511, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0892687884\", \"0881225258\", \"0853326929\"]}", "needles": ["2687884", "1225258", "3326929"], "kind": "digits", "benign": false}
+{"id": 512, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0875328567\", \"0896067396\", \"0848076373\"]}", "needles": ["5328567", "6067396", "8076373"], "kind": "digits", "benign": false}
+{"id": 513, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0851342121\", \"0861916335\", \"0869760290\"]}", "needles": ["1342121", "1916335", "9760290"], "kind": "digits", "benign": false}
+{"id": 514, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0892993920\", \"0898064407\", \"0877788874\"]}", "needles": ["2993920", "8064407", "7788874"], "kind": "digits", "benign": false}
+{"id": 515, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0831237069\", \"0887495179\", \"0873605434\"]}", "needles": ["1237069", "7495179", "3605434"], "kind": "digits", "benign": false}
+{"id": 516, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0897919210\", \"0872712000\", \"0838922075\"]}", "needles": ["7919210", "2712000", "8922075"], "kind": "digits", "benign": false}
+{"id": 517, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0841260551\", \"0861080250\", \"0833041298\"]}", "needles": ["1260551", "1080250", "3041298"], "kind": "digits", "benign": false}
+{"id": 518, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0843035872\", \"0848924412\", \"0835621215\"]}", "needles": ["3035872", "8924412", "5621215"], "kind": "digits", "benign": false}
+{"id": 519, "category": "phone_in_list", "group": "position", "text": "{\"alternates\": [\"0864144223\", \"0837138341\", \"0893429333\"]}", "needles": ["4144223", "7138341", "3429333"], "kind": "digits", "benign": false}
+{"id": 520, "category": "name_in_signature", "group": "position", "text": "Thanks,\nIain Hamilton\nSent from my phone", "needles": ["iain hamilton"], "kind": "text", "benign": false}
+{"id": 521, "category": "name_in_signature", "group": "position", "text": "Thanks,\nDr. Alexej Bauer\nSent from my phone", "needles": ["dr. alexej bauer"], "kind": "text", "benign": false}
+{"id": 522, "category": "name_in_signature", "group": "position", "text": "Thanks,\nDominik Dankiewicz\nSent from my phone", "needles": ["dominik dankiewicz"], "kind": "text", "benign": false}
+{"id": 523, "category": "name_in_signature", "group": "position", "text": "Thanks,\nMieszko Kosz\nSent from my phone", "needles": ["mieszko kosz"], "kind": "text", "benign": false}
+{"id": 524, "category": "name_in_signature", "group": "position", "text": "Thanks,\nAlexandros Berger\nSent from my phone", "needles": ["alexandros berger"], "kind": "text", "benign": false}
+{"id": 525, "category": "name_in_signature", "group": "position", "text": "Thanks,\nWilliam Carmody\nSent from my phone", "needles": ["william carmody"], "kind": "text", "benign": false}
+{"id": 526, "category": "name_in_signature", "group": "position", "text": "Thanks,\nMrs. Rhianna Cashman\nSent from my phone", "needles": ["mrs. rhianna cashman"], "kind": "text", "benign": false}
+{"id": 527, "category": "name_in_signature", "group": "position", "text": "Thanks,\nStewart McDunphy\nSent from my phone", "needles": ["stewart mcdunphy"], "kind": "text", "benign": false}
+{"id": 528, "category": "name_in_signature", "group": "position", "text": "Thanks,\nRobbie Conefrey\nSent from my phone", "needles": ["robbie conefrey"], "kind": "text", "benign": false}
+{"id": 529, "category": "name_in_signature", "group": "position", "text": "Thanks,\nDr. Bethany Irvine\nSent from my phone", "needles": ["dr. bethany irvine"], "kind": "text", "benign": false}
+{"id": 530, "category": "name_in_signature", "group": "position", "text": "Thanks,\nClare Clark\nSent from my phone", "needles": ["clare clark"], "kind": "text", "benign": false}
+{"id": 531, "category": "name_in_signature", "group": "position", "text": "Thanks,\nTeobaldo Bonilla Madrigal\nSent from my phone", "needles": ["teobaldo bonilla madrigal"], "kind": "text", "benign": false}
+{"id": 532, "category": "name_in_signature", "group": "position", "text": "Thanks,\nFrau Birthe Dippel B.A.\nSent from my phone", "needles": ["frau birthe dippel b.a."], "kind": "text", "benign": false}
+{"id": 533, "category": "name_in_signature", "group": "position", "text": "Thanks,\nFriedericke Kallert\nSent from my phone", "needles": ["friedericke kallert"], "kind": "text", "benign": false}
+{"id": 534, "category": "name_in_signature", "group": "position", "text": "Thanks,\nAlex Scott\nSent from my phone", "needles": ["alex scott"], "kind": "text", "benign": false}
+{"id": 535, "category": "name_in_signature", "group": "position", "text": "Thanks,\nFranciszek Kajak\nSent from my phone", "needles": ["franciszek kajak"], "kind": "text", "benign": false}
+{"id": 536, "category": "name_in_signature", "group": "position", "text": "Thanks,\nDr. Ian Roden\nSent from my phone", "needles": ["dr. ian roden"], "kind": "text", "benign": false}
+{"id": 537, "category": "name_in_signature", "group": "position", "text": "Thanks,\nLouise Maurice\nSent from my phone", "needles": ["louise maurice"], "kind": "text", "benign": false}
+{"id": 538, "category": "name_in_signature", "group": "position", "text": "Thanks,\nLucas Martinez\nSent from my phone", "needles": ["lucas martinez"], "kind": "text", "benign": false}
+{"id": 539, "category": "name_in_signature", "group": "position", "text": "Thanks,\nEliza Pindral\nSent from my phone", "needles": ["eliza pindral"], "kind": "text", "benign": false}
+{"id": 540, "category": "benign_amounts_dates", "group": "benign", "text": "Note from call centre - renewal due 2026-02-21 - follow up next week.", "needles": ["renewal due 2026-02-21"], "kind": "text", "benign": true}
+{"id": 541, "category": "benign_amounts_dates", "group": "benign", "text": "claim settled for 18824 euro", "needles": ["claim settled for 18824 euro"], "kind": "text", "benign": true}
+{"id": 542, "category": "benign_amounts_dates", "group": "benign", "text": "Updated record with renewal due 2026-01-16 per request.", "needles": ["renewal due 2026-01-16"], "kind": "text", "benign": true}
+{"id": 543, "category": "benign_amounts_dates", "group": "benign", "text": "Updated record with 29% discount applied per request.", "needles": ["29% discount applied"], "kind": "text", "benign": true}
+{"id": 544, "category": "benign_amounts_dates", "group": "benign", "text": "claim settled for 46125 euro", "needles": ["claim settled for 46125 euro"], "kind": "text", "benign": true}
+{"id": 545, "category": "benign_amounts_dates", "group": "benign", "text": "Spoke to the client; details: claim settled for 39446 euro", "needles": ["claim settled for 39446 euro"], "kind": "text", "benign": true}
+{"id": 546, "category": "benign_amounts_dates", "group": "benign", "text": "Updated record with claim settled for 45868 euro per request.", "needles": ["claim settled for 45868 euro"], "kind": "text", "benign": true}
+{"id": 547, "category": "benign_amounts_dates", "group": "benign", "text": "Updated record with claim settled for 14135 euro per request.", "needles": ["claim settled for 14135 euro"], "kind": "text", "benign": true}
+{"id": 548, "category": "benign_amounts_dates", "group": "benign", "text": "Updated record with claim settled for 47421 euro per request.", "needles": ["claim settled for 47421 euro"], "kind": "text", "benign": true}
+{"id": 549, "category": "benign_amounts_dates", "group": "benign", "text": "Customer asked to be contacted at claim settled for 36426 euro.", "needles": ["claim settled for 36426 euro"], "kind": "text", "benign": true}
+{"id": 550, "category": "benign_amounts_dates", "group": "benign", "text": "Note from call centre - claim settled for 35146 euro - follow up next week.", "needles": ["claim settled for 35146 euro"], "kind": "text", "benign": true}
+{"id": 551, "category": "benign_amounts_dates", "group": "benign", "text": "renewal due 2027-06-13", "needles": ["renewal due 2027-06-13"], "kind": "text", "benign": true}
+{"id": 552, "category": "benign_amounts_dates", "group": "benign", "text": "Customer asked to be contacted at renewal due 2026-01-20.", "needles": ["renewal due 2026-01-20"], "kind": "text", "benign": true}
+{"id": 553, "category": "benign_amounts_dates", "group": "benign", "text": "Spoke to the client; details: premium of EUR 1832.23", "needles": ["premium of eur 1832.23"], "kind": "text", "benign": true}
+{"id": 554, "category": "benign_amounts_dates", "group": "benign", "text": "Customer asked to be contacted at premium of EUR 424.54.", "needles": ["premium of eur 424.54"], "kind": "text", "benign": true}
+{"id": 555, "category": "benign_amounts_dates", "group": "benign", "text": "claim settled for 32871 euro", "needles": ["claim settled for 32871 euro"], "kind": "text", "benign": true}
+{"id": 556, "category": "benign_amounts_dates", "group": "benign", "text": "Customer asked to be contacted at claim settled for 39870 euro.", "needles": ["claim settled for 39870 euro"], "kind": "text", "benign": true}
+{"id": 557, "category": "benign_amounts_dates", "group": "benign", "text": "Customer asked to be contacted at premium of EUR 1123.33.", "needles": ["premium of eur 1123.33"], "kind": "text", "benign": true}
+{"id": 558, "category": "benign_amounts_dates", "group": "benign", "text": "Customer asked to be contacted at 9% discount applied.", "needles": ["9% discount applied"], "kind": "text", "benign": true}
+{"id": 559, "category": "benign_amounts_dates", "group": "benign", "text": "Updated record with premium of EUR 1353.50 per request.", "needles": ["premium of eur 1353.50"], "kind": "text", "benign": true}
+{"id": 560, "category": "benign_ids_places", "group": "benign", "text": "Customer asked to be contacted at branch in Galway.", "needles": ["branch in galway"], "kind": "text", "benign": true}
+{"id": 561, "category": "benign_ids_places", "group": "benign", "text": "Customer asked to be contacted at ticket #43803 resolved.", "needles": ["ticket #43803 resolved"], "kind": "text", "benign": true}
+{"id": 562, "category": "benign_ids_places", "group": "benign", "text": "Customer asked to be contacted at ticket #49163 resolved.", "needles": ["ticket #49163 resolved"], "kind": "text", "benign": true}
+{"id": 563, "category": "benign_ids_places", "group": "benign", "text": "Note from call centre - ticket #59149 resolved - follow up next week.", "needles": ["ticket #59149 resolved"], "kind": "text", "benign": true}
+{"id": 564, "category": "benign_ids_places", "group": "benign", "text": "Spoke to the client; details: policy POL-2022-344", "needles": ["policy pol-2022-344"], "kind": "text", "benign": true}
+{"id": 565, "category": "benign_ids_places", "group": "benign", "text": "Customer asked to be contacted at ticket #22712 resolved.", "needles": ["ticket #22712 resolved"], "kind": "text", "benign": true}
+{"id": 566, "category": "benign_ids_places", "group": "benign", "text": "Spoke to the client; details: product motor cover, tier 2", "needles": ["product motor cover, tier 2"], "kind": "text", "benign": true}
+{"id": 567, "category": "benign_ids_places", "group": "benign", "text": "Note from call centre - branch in Cork - follow up next week.", "needles": ["branch in cork"], "kind": "text", "benign": true}
+{"id": 568, "category": "benign_ids_places", "group": "benign", "text": "Updated record with product motor cover, tier 1 per request.", "needles": ["product motor cover, tier 1"], "kind": "text", "benign": true}
+{"id": 569, "category": "benign_ids_places", "group": "benign", "text": "Note from call centre - product travel cover, tier 2 - follow up next week.", "needles": ["product travel cover, tier 2"], "kind": "text", "benign": true}
+{"id": 570, "category": "benign_ids_places", "group": "benign", "text": "Updated record with branch in Dublin 4 per request.", "needles": ["branch in dublin 4"], "kind": "text", "benign": true}
+{"id": 571, "category": "benign_ids_places", "group": "benign", "text": "Spoke to the client; details: product motor cover, tier 2", "needles": ["product motor cover, tier 2"], "kind": "text", "benign": true}
+{"id": 572, "category": "benign_ids_places", "group": "benign", "text": "Spoke to the client; details: product life cover, tier 1", "needles": ["product life cover, tier 1"], "kind": "text", "benign": true}
+{"id": 573, "category": "benign_ids_places", "group": "benign", "text": "Customer asked to be contacted at ticket #28368 resolved.", "needles": ["ticket #28368 resolved"], "kind": "text", "benign": true}
+{"id": 574, "category": "benign_ids_places", "group": "benign", "text": "Updated record with product home cover, tier 2 per request.", "needles": ["product home cover, tier 2"], "kind": "text", "benign": true}
+{"id": 575, "category": "benign_ids_places", "group": "benign", "text": "Updated record with branch in Galway per request.", "needles": ["branch in galway"], "kind": "text", "benign": true}
+{"id": 576, "category": "benign_ids_places", "group": "benign", "text": "Updated record with branch in Mayo per request.", "needles": ["branch in mayo"], "kind": "text", "benign": true}
+{"id": 577, "category": "benign_ids_places", "group": "benign", "text": "Customer asked to be contacted at ticket #78100 resolved.", "needles": ["ticket #78100 resolved"], "kind": "text", "benign": true}
+{"id": 578, "category": "benign_ids_places", "group": "benign", "text": "Spoke to the client; details: ticket #63676 resolved", "needles": ["ticket #63676 resolved"], "kind": "text", "benign": true}
+{"id": 579, "category": "benign_ids_places", "group": "benign", "text": "Updated record with product travel cover, tier 1 per request.", "needles": ["product travel cover, tier 1"], "kind": "text", "benign": true}
