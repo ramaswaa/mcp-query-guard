@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-query-guard"
+version = "0.1.0"
+description = "Query-aware field lineage checks for AI agents querying MongoDB over MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["mcp>=2.3,<3", "pyyaml>=6.0", "cryptography>=42"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pymongo>=4.8"]
+presidio = ["presidio-analyzer>=2.2", "presidio-anonymizer>=2.2"]
+aws = ["boto3>=1.35"]
+
+[project.scripts]
+queryguard = "queryguard.mcp_proxy:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/queryguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

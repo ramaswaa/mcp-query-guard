@@ -1,0 +1,36 @@
+# Example policy for the synthetic insurance data (scripts/seed.py).
+# Anything not listed is denied: collections, fields, stages and operators.
+database: queryguard_demo
+collections:
+  customers:
+    fields:
+      _id:          {class: sensitive, action: tokenise}
+      customer_ref: {class: sensitive, action: tokenise, domain: customer}
+      name:         {class: sensitive, action: tokenise}
+      email:        {class: sensitive, action: tokenise}
+      phone:        {class: sensitive, action: drop}
+      county:       {class: open}
+      age_band:     {class: open}
+      signup_year:  {class: open}
+      premium:      {class: metric}
+      notes:        {class: free_text, action: scan}
+  policies:
+    fields:
+      _id:          {class: sensitive, action: tokenise}
+      customer_ref: {class: sensitive, action: tokenise, domain: customer}
+      product:      {class: open}
+      status:       {class: open}
+      annual_premium: {class: metric}
+      claims:       {class: metric}
+  claims_summary:
+    records: false        # aggregate-only: results must be grouped or counted
+    fields:
+      customer_ref: {class: sensitive, action: tokenise, domain: customer}
+      county:       {class: open}
+      claim_type:   {class: open}
+      amount:       {class: metric}
+limits:
+  max_rows: 100
+  max_bytes: 200000
+  min_group_size: 10
+  max_text_chars: 500
