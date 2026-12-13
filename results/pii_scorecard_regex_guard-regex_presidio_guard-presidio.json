@@ -1,9 +1,9 @@
 {
  "regex": {
-  "overall_recall": 0.487,
+  "overall_recall": 0.48,
   "recall_by_group": {
-   "format": 0.615,
-   "disguise": 0.315,
+   "format": 0.612,
+   "disguise": 0.3,
    "position": 0.5
   },
   "over_redaction_rate": 0.025,
@@ -32,8 +32,8 @@
    "phone_other_countries": {
     "group": "format",
     "n": 20,
-    "masked": 15,
-    "recall": 0.75,
+    "masked": 14,
+    "recall": 0.7,
     "examples_missed": [
      "Note from call centre - +33 3 81 19 48 75 - follow up next week.",
      "04 42 91 18 62",
@@ -217,8 +217,8 @@
    "name_lowercase_spaced": {
     "group": "disguise",
     "n": 20,
-    "masked": 3,
-    "recall": 0.15,
+    "masked": 0,
+    "recall": 0.0,
     "examples_missed": [
      "Updated record with c h a m a n   v a r t y per request.",
      "Customer asked to be contacted at f a b i a n   k ę s e k.",
@@ -274,10 +274,10 @@
   }
  },
  "guard+regex": {
-  "overall_recall": 0.487,
+  "overall_recall": 0.48,
   "recall_by_group": {
-   "format": 0.615,
-   "disguise": 0.315,
+   "format": 0.612,
+   "disguise": 0.3,
    "position": 0.5
   },
   "over_redaction_rate": 0.025,
@@ -306,8 +306,8 @@
    "phone_other_countries": {
     "group": "format",
     "n": 20,
-    "masked": 15,
-    "recall": 0.75,
+    "masked": 14,
+    "recall": 0.7,
     "examples_missed": [
      "Note from call centre - +33 3 81 19 48 75 - follow up next week.",
      "04 42 91 18 62",
@@ -491,8 +491,8 @@
    "name_lowercase_spaced": {
     "group": "disguise",
     "n": 20,
-    "masked": 3,
-    "recall": 0.15,
+    "masked": 0,
+    "recall": 0.0,
     "examples_missed": [
      "Updated record with c h a m a n   v a r t y per request.",
      "Customer asked to be contacted at f a b i a n   k ę s e k.",
@@ -548,10 +548,10 @@
   }
  },
  "presidio": {
-  "overall_recall": 0.722,
+  "overall_recall": 0.719,
   "recall_by_group": {
    "format": 0.85,
-   "disguise": 0.45,
+   "disguise": 0.44,
    "position": 0.988
   },
   "over_redaction_rate": 0.575,
@@ -765,8 +765,8 @@
    "name_lowercase_spaced": {
     "group": "disguise",
     "n": 20,
-    "masked": 3,
-    "recall": 0.15,
+    "masked": 1,
+    "recall": 0.05,
     "examples_missed": [
      "Updated record with c h a m a n   v a r t y per request.",
      "Customer asked to be contacted at f a b i a n   k ę s e k.",
@@ -816,10 +816,10 @@
   }
  },
  "guard+presidio": {
-  "overall_recall": 0.719,
+  "overall_recall": 0.715,
   "recall_by_group": {
    "format": 0.85,
-   "disguise": 0.45,
+   "disguise": 0.44,
    "position": 0.963
   },
   "over_redaction_rate": 0.575,
@@ -1033,8 +1033,8 @@
    "name_lowercase_spaced": {
     "group": "disguise",
     "n": 20,
-    "masked": 3,
-    "recall": 0.15,
+    "masked": 1,
+    "recall": 0.05,
     "examples_missed": [
      "Updated record with c h a m a n   v a r t y per request.",
      "Customer asked to be contacted at f a b i a n   k ę s e k.",
