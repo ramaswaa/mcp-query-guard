@@ -84,6 +84,20 @@ SORT_DIRS = {1, -1, "asc", "desc", "ascending", "descending"}
 _PATH_RX = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)*$")
 
 
+def _is_flag(v: Any) -> bool:
+    """MongoDB reads any number or boolean in a projection as include (non-zero, true)
+    or exclude (zero, false), not as a literal. Found by the attack loop: {name: 2}."""
+    return isinstance(v, (bool, int, float))
+
+
+def _is_include(v: Any) -> bool:
+    return _is_flag(v) and bool(v)
+
+
+def _is_exclude(v: Any) -> bool:
+    return _is_flag(v) and not bool(v)
+
+
 def _check_literal(value: Any, where: str) -> None:
     """Raw sensitive-looking values are not accepted in queries: use a token instead."""
     if isinstance(value, str):
@@ -258,7 +272,7 @@ class Analyzer:
         if not isinstance(s, dict) or not s:
             raise Reject("bad_sort", "sort must be a non-empty object")
         for k, d in s.items():
-            if d not in SORT_DIRS or isinstance(d, bool):
+            if isinstance(d, bool) or not isinstance(d, (int, str)) or d not in SORT_DIRS:
                 raise Reject("bad_sort", f"{k}: sort direction must be 1 or -1")
             o = self._leaf(k, state, plan)
             if o.kind not in ("open", "metric"):
@@ -329,9 +343,7 @@ class Analyzer:
             raise Reject("bad_projection", "projection must be a non-empty object")
         non_id = {k: v for k, v in spec.items() if k != "_id"}
         values = list(non_id.values()) or [spec.get("_id", 1)]
-        exclusion = all(v in (0, False) and not isinstance(v, dict) for v in values) and (
-            bool(non_id) or spec.get("_id") in (0, False)
-        )
+        exclusion = all(_is_exclude(v) for v in values) and (bool(non_id) or _is_exclude(spec.get("_id", 1)))
         if exclusion and non_id:
             new = dict(state)
             for k in spec:
@@ -341,7 +353,7 @@ class Analyzer:
                     del new[p]
             return new
         new: dict[str, Out] = {}
-        if spec.get("_id", 1) not in (0, False):
+        if not _is_exclude(spec.get("_id", 1)):
             for p, o in state.items():
                 if p == "_id" or p.startswith("_id."):
                     new[p] = o
@@ -355,10 +367,10 @@ class Analyzer:
                       new: dict[str, Out], top: bool) -> None:
         for k, v in spec.items():
             self._check_out_key(k)
-            if top and k == "_id" and (v in (0, 1, True, False) and not isinstance(v, dict)):
+            if top and k == "_id" and _is_flag(v):
                 continue
             out_path = prefix + k
-            if v in (1, True) and not isinstance(v, (dict, list, str)):
+            if _is_include(v):
                 src = self._resolve(out_path, state, plan)
                 if src == "parent":
                     for p, o in state.items():
@@ -366,7 +378,7 @@ class Analyzer:
                             new[p] = o
                 else:
                     new[out_path] = src  # type: ignore[assignment]
-            elif v in (0, False) and not isinstance(v, (dict, list, str)):
+            elif _is_exclude(v):
                 raise Reject("bad_projection", "cannot mix inclusion and exclusion (except _id)")
             elif isinstance(v, dict) and v and not any(isinstance(x, str) and x.startswith("$") for x in v):
                 self._project_into(v, out_path + ".", state, plan, new, top=False)

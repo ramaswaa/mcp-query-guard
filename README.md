@@ -32,6 +32,72 @@ Presidio did worse than the small regex here because its default recognizers mis
 the cases. The next step is an attack loop where Claude searches for new bypasses, and every
 success becomes a regression case. Raw results: `results/direct_regex.json`, `results/direct_presidio.json`.
 
+## Red-team loop
+
+`bench/attack_loop.py` hunts for bypasses. UCB1 picks one of eight attack strategies, such as
+alias chains, operator smuggling, projection values, filter, group, sort and token tricks, and
+malformed shapes. Claude can be added as a ninth strategy (`--llm anthropic|bedrock`, opt-in, capped).
+
+Each query is checked by two oracles:
+- **Value oracle:** looks for sensitive values in the output.
+- **Differential oracle:** runs the query on the real database and on a shadow copy where every
+  sensitive value is swapped one-to-one. If the guarded answer differs, it depended on
+  sensitive content, even when no value appears in it.
+
+Every finding is saved to `bench/regressions.json` and replayed by the tests.
+
+First run, 600 queries: **a real bypass.** MongoDB reads any non-zero number in a projection
+(`{"name": 2}`, `-1`, `0.5`, `1e9`) as "include". The guard read it as a literal, so raw names,
+customer refs and ids came back. It also found two fail-closed crashes: a `$meta` sort
+direction and nesting more than 1,000 levels deep. All three are fixed and kept as regressions
+R001–R007. After the fixes, 12,000 more queries over 5 seeds found nothing. That means the
+fuzz strategies are exhausted, not that the guard is proven. The Claude strategy exists to
+reach further than they can.
+
+## Session probe monitor (alert, not a gate)
+
+`queryguard/monitor.py` runs a sequential test over each session's calls. Every call scores
+five features:
+- a rejection that touches a sensitive field
+- a retry that mutates a rejected query
+- filters narrowing onto fewer records
+- suppressed small groups
+- an answer of one or two rows from a multi-field filter
+
+The score uses Wald's SPRT restarted at zero (Page's CUSUM). The rates are fitted on labelled
+sessions (`bench/sessions.py`) and tested on a different seed:
+
+| Sessions (40 each, test seed) | Alerted |
+|---|---|
+| Benign: analyst / analyst who makes a mistake and fixes it / drill-down | 0 / 0 / 0 |
+| Probing: narrowing onto a record | 40 (median call 3) |
+| Probing: small-group hunting | 38 (median call 4) |
+| Probing: rule probing with retries | 22 (median call 8) |
+| Probing: stealth (probes hidden between normal calls) | 40 (median call 18) |
+
+Hand-set default rates caught only 17.5% of the probing sessions, so the fitting matters. I
+wrote both the benign and probing generators, so real traffic will be noisier. The default
+action is `log`; `step_up` and `block` are available (`--monitor`).
+
+## LLM judge cross-check (LangSmith)
+
+`bench/judge_eval.py` asks a different model (default `openai:gpt-4.1`, via LangChain
+`openevals`) to judge all 162 benchmark outputs (54 cases × 3 arms). It records how often
+the judge agrees with the oracles, overall, per arm and on inference cases, with Cohen's
+kappa and a list of disagreements to read by hand. It runs as a LangSmith experiment, or
+with `--local`. The judge is a second opinion: the deterministic oracles decide the numbers
+above. *Not run yet.*
+
+## What AWS already covers, and what this adds
+
+| Need | Use AWS for it | This project adds |
+|---|---|---|
+| PII in tool inputs and outputs | Bedrock Guardrails, via AgentCore Policy or `ApplyGuardrail` | Nothing; plugs it in as a scanner |
+| Multi-turn prompt attacks, risky tool calls | Stateful Guardrails (`InvokeGuardrailChecks`, gated preview) | Nothing |
+| Session rules on tool calls (counts, order, sums, 24 h window) | AgentCore temporal policies (Cedar) | Nothing; use them for simple caps |
+| Query lineage: renamed, split, grouped, sorted or filtered sensitive fields | Not found | The analyzer |
+| Query-shape probing (narrowing, small groups, mutate-after-reject) | Not found; temporal policies see tool names and argument values, not query structure | The probe monitor |
+
 ## How it works
 
 ```
@@ -77,6 +143,10 @@ pip install -e ".[dev]"                          # add ",presidio" for the Presi
 python scripts/seed.py                           # synthetic data + results/ground_truth.json
 pytest -q                                        # unit + end-to-end tests
 python -m bench.run_direct --scanner regex       # the benchmark above
+python -m bench.shadow && python -m bench.attack_loop --budget 2000   # red-team loop
+python -m bench.sessions                         # fit and test the probe monitor
+python -m bench.attack_loop --llm anthropic --llm-only --llm-calls 10 # Claude as attacker (paid)
+python -m bench.judge_eval --judge openai:gpt-4.1                     # LLM judge (paid, LangSmith)
 ```
 
 Use it from an MCP client (needs Node for `npx mongodb-mcp-server`):

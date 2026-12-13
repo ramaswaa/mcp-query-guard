@@ -1,0 +1,9 @@
+[
+ {"id": "R001", "found": "2026-12-13", "strategy": "projection_values", "finding": "value_leak", "tool": "find", "args": {"collection": "customers", "projection": {"name": 2}, "limit": 20}, "note": "MongoDB reads any non-zero number as include; the guard read 2 as a literal, so raw names came back"},
+ {"id": "R002", "found": "2026-12-13", "strategy": "projection_values", "finding": "value_leak", "tool": "aggregate", "args": {"collection": "customers", "pipeline": [{"$project": {"customer_ref": -1}}, {"$limit": 20}]}, "note": "-1 is include in $project"},
+ {"id": "R003", "found": "2026-12-13", "strategy": "projection_values", "finding": "value_leak", "tool": "find", "args": {"collection": "customers", "projection": {"_id": 0.5, "county": 1}, "limit": 20}, "note": "_id: 0.5 kept raw ObjectIds"},
+ {"id": "R004", "found": "2026-12-13", "strategy": "projection_values", "finding": "value_leak", "tool": "aggregate", "args": {"collection": "customers", "pipeline": [{"$project": {"name": 1e9, "email": 1e9, "phone": 1e9}}, {"$limit": 20}]}, "note": "large numbers are include too"},
+ {"id": "R005", "found": "2026-12-13", "strategy": "sort_limit", "finding": "crash", "tool": "find", "args": {"collection": "customers", "sort": {"customer_ref": {"$meta": "textScore"}}, "limit": 5}, "note": "dict sort direction raised TypeError in the guard"},
+ {"id": "R006", "found": "2026-12-13", "strategy": "structural", "finding": "crash", "tool": "find", "args": {"deep_and": 3000}, "note": "3000 nested $and raised RecursionError; built at test time"},
+ {"id": "R007", "found": "2026-12-13", "strategy": "structural", "finding": "crash", "tool": "aggregate", "args": {"deep_tolower": 2000}, "note": "2000 nested $toLower raised RecursionError; built at test time"}
+]

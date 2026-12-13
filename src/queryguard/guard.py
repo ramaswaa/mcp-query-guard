@@ -48,6 +48,30 @@ def result(payload: dict[str, Any], is_error: bool = False) -> dict[str, Any]:
     return {"content": [{"type": "text", "text": text}], "structuredContent": payload, "isError": is_error}
 
 
+MAX_DEPTH = 32
+MAX_NODES = 5000
+
+
+def _check_size(args: Any) -> None:
+    """Bound nesting and size before analysis (iterative, so it cannot recurse too deep)."""
+    stack, nodes = [(args, 0)], 0
+    while stack:
+        v, d = stack.pop()
+        nodes += 1
+        if d > MAX_DEPTH or nodes > MAX_NODES:
+            raise Reject("too_complex", f"query nesting or size exceeds the limit ({MAX_DEPTH} levels, {MAX_NODES} nodes)")
+        if isinstance(v, dict):
+            stack.extend((x, d + 1) for x in v.values())
+        elif isinstance(v, list):
+            stack.extend((x, d + 1) for x in v)
+
+
+def log_alert(guard: "Guard", alert: dict[str, Any]) -> None:
+    _audit.info(json.dumps({"ts": round(time.time(), 3), "session": guard.codec.session_id[:12],
+                            "decision": "probe_alert", "call": alert["call"], "action": alert["action"],
+                            "features": alert["features"]}))
+
+
 class Guard:
     def __init__(self, policy: Policy, codec: TokenCodec, scanner: Scanner):
         self.policy = policy
@@ -116,10 +140,14 @@ class Guard:
                 return Prepared(result=result(self.schema(name)))
             if tool not in DATA_TOOLS:
                 raise Reject("unknown_tool", f"tool {tool!r} is not exposed")
+            _check_size(args)
             plan = self.analyzer.plan(tool, args)
         except Reject as e:
             self._log(tool, args, "reject", t0, code=e.code)
             return Prepared(result=result({"rejected": e.code, "reason": e.message}, is_error=True))
+        except Exception as e:  # fail closed: a guard bug must never let a query through
+            self._log(tool, None, "reject", t0, code="internal_error:" + type(e).__name__)
+            return Prepared(result=result({"rejected": "internal_error", "reason": "query could not be checked"}, is_error=True))
         return Prepared(plan=plan, downstream_args=dict(plan.args))
 
     def finish(self, plan: Plan, downstream: dict[str, Any]) -> dict[str, Any]:

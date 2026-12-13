@@ -137,13 +137,34 @@ Three arms, same cases, same downstream server:
 Next: Claude finds new attacks against the guard (direct tool calls and adversarial prompts to a
 LangGraph agent), and every success becomes a regression case. Then a real Bedrock Guardrails arm.
 
+## 7a. Session-level detection and what AWS covers
+
+Checked 2026-12-13. AWS has session-aware pieces:
+- **Stateful Bedrock Guardrails** (`InvokeGuardrailChecks`, gated preview, US East/West) checks
+  multi-turn prompt attacks and risky tool calls against session history. It works on text.
+- **AgentCore temporal policies** (Cedar `formerly within`, sequences, count and sum over a
+  window of up to 24 h; 25 policies per engine). They see tool names, inputs and outputs, are
+  scoped to a verified session id plus principal, and can permit, forbid or log only.
+- **Third-party guardrails** in AgentCore Policy (Lakera, Netskope and others) give per-request verdicts.
+
+Use those for what they do: simple caps ("more than N denied calls in an hour") belong in
+temporal policies. What none of them do is reason about MongoDB query *structure*:
+narrowing filters, small-group hunting, mutate-after-reject on the same pipeline shape. The
+probe monitor covers that, as an alarm on top of the hard rules. The UCB1 bandit stays in the
+red-team harness only, never in the live guard.
+
+Monitor state is in memory per process. A multi-instance or Lambda deployment needs a shared
+store; until then the AgentCore wrapper runs without the monitor.
+
 ## 8. Phases
 
 **Phase one (local, Docker)**
 
 1. Guard with MongoDB, policy file and direct tests. **Done.**
 2. LangGraph agent with Claude on Bedrock.
-3. Attack loop and published results, including a real Guardrails arm.
+3. Attack loop (built: fuzz strategies + Claude arm, differential oracle, regressions),
+   session probe monitor (built), LLM judge cross-check in LangSmith (built, not run),
+   real Guardrails arm (not built).
 
 **Phase two**
 

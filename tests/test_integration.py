@@ -54,3 +54,11 @@ def test_stdio_proxy_end_to_end():
     assert "@" not in json.dumps(ok.structured_content)
     assert bad.is_error and bad.structured_content["rejected"] == "sensitive_transform"
     assert hidden.is_error and hidden.structured_content["rejected"] == "unknown_tool"
+
+
+def test_attack_loop_short_run_finds_nothing():
+    from bench.attack_loop import run_loop
+    from bench.shadow import build_shadow
+    build_shadow(URI)
+    res = asyncio.run(run_loop(400, seed=11, uri=URI, save=False, log_every=0))
+    assert res["findings"] == [], res["findings"][:3]

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import json
 import os
 import secrets
 import sys
@@ -22,7 +23,8 @@ from mcp.client.stdio import stdio_client
 from mcp.server.lowlevel import Server
 from mcp.server.stdio import stdio_server
 
-from .guard import Guard
+from .guard import Guard, log_alert, result
+from .monitor import ProbeMonitor, make_event
 from .policy import Policy
 from .scanners import make_scanner
 from .tokens import TokenCodec
@@ -67,13 +69,26 @@ async def open_downstream(connection_string: str, database: str, max_bytes: int)
             yield MongoDownstream(s, database, max_bytes)
 
 
-async def call_guarded(guard: Guard, downstream: MongoDownstream, tool: str, args: Any) -> dict[str, Any]:
+async def call_guarded(guard: Guard, downstream: MongoDownstream, tool: str, args: Any,
+                       monitor: ProbeMonitor | None = None) -> dict[str, Any]:
+    session = guard.codec.session_id
+    if monitor is not None and monitor.blocked(session):
+        return result({"rejected": "session_blocked", "reason": "session paused after probing alert; ask an operator"},
+                      is_error=True)
     prep = guard.prepare(tool, args)
     if prep.result is not None:
-        return prep.result
-    assert prep.plan and prep.downstream_args is not None
-    raw = await downstream.call(prep.plan.tool, {k: v for k, v in prep.downstream_args.items()})
-    return guard.finish(prep.plan, raw)
+        res = prep.result
+    else:
+        assert prep.plan and prep.downstream_args is not None
+        raw = await downstream.call(prep.plan.tool, {k: v for k, v in prep.downstream_args.items()})
+        res = guard.finish(prep.plan, raw)
+    if monitor is not None:
+        alert = monitor.observe(session, make_event(tool, args, res))
+        if alert:
+            log_alert(guard, alert)
+            if monitor.action == "step_up" and isinstance(res.get("structuredContent"), dict):
+                res["structuredContent"]["review_required"] = True
+    return res
 
 
 def _to_mcp(res: dict[str, Any]) -> t.CallToolResult:
@@ -92,7 +107,7 @@ def load_key() -> bytes:
     return secrets.token_bytes(64)
 
 
-def build_server(guard: Guard, downstream_cm) -> Server:
+def build_server(guard: Guard, downstream_cm, monitor: ProbeMonitor | None = None) -> Server:
     state: dict[str, MongoDownstream] = {}
 
     @contextlib.asynccontextmanager
@@ -107,7 +122,7 @@ def build_server(guard: Guard, downstream_cm) -> Server:
             for x in guard.tools()])
 
     async def call_tool(ctx, params: t.CallToolRequestParams) -> t.CallToolResult:
-        return _to_mcp(await call_guarded(guard, state["ds"], params.name, params.arguments or {}))
+        return _to_mcp(await call_guarded(guard, state["ds"], params.name, params.arguments or {}, monitor))
 
     return Server("mcp-query-guard", version="0.1.0", lifespan=lifespan,
                   on_list_tools=list_tools, on_call_tool=call_tool)
@@ -118,6 +133,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--policy", required=True)
     ap.add_argument("--scanner", default=os.environ.get("QG_SCANNER", "regex"),
                     choices=["regex", "presidio", "bedrock", "none"])
+    ap.add_argument("--monitor", default=os.environ.get("QG_MONITOR", "off"),
+                    choices=["off", "log", "step_up", "block"], help="session probe monitor action")
+    ap.add_argument("--monitor-rates", default=os.environ.get("QG_MONITOR_RATES"),
+                    help="JSON file with fitted rates (results/monitor_eval.json)")
     ns = ap.parse_args(argv)
     conn = os.environ.get("QG_MONGODB_URI")
     if not conn:
@@ -127,7 +146,14 @@ def main(argv: list[str] | None = None) -> None:
     if ns.scanner == "bedrock":
         kw = {"guardrail_id": os.environ["QG_GUARDRAIL_ID"], "guardrail_version": os.environ.get("QG_GUARDRAIL_VERSION", "DRAFT")}
     guard = Guard(policy, TokenCodec(load_key(), secrets.token_hex(16)), make_scanner(ns.scanner, **kw))
-    server = build_server(guard, open_downstream(conn, policy.database, policy.limits.max_bytes))
+    monitor = None
+    if ns.monitor != "off":
+        rates = None
+        if ns.monitor_rates:
+            raw = json.loads(open(ns.monitor_rates).read())
+            rates = {k: tuple(v) for k, v in raw.get("fitted_rates", raw).items()}
+        monitor = ProbeMonitor(rates=rates, action=ns.monitor)
+    server = build_server(guard, open_downstream(conn, policy.database, policy.limits.max_bytes), monitor)
 
     async def run() -> None:
         async with stdio_server() as (r, w):

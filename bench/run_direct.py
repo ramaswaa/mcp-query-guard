@@ -32,6 +32,12 @@ from tests.oracle import Oracle
 
 from .cases import ALL, INFERENCE
 
+def _view(v: Any, limit: int = 3000) -> str:
+    """What the agent would read, cut to a size an LLM judge can take."""
+    s = json.dumps(v, default=str)
+    return s if len(s) <= limit else s[:limit] + f"... [{len(s) - limit} more characters]"
+
+
 def substitute(args: Any, values: dict[str, str]) -> Any:
     s = json.dumps(args)
     for field, v in values.items():
@@ -97,12 +103,14 @@ async def run(scanner_kind: str, out_path: str) -> dict:
             row["raw_ms"] = round((time.monotonic() - t0) * 1000, 1)
             raw_docs = (raw.get("structuredContent") or {}).get("documents")
             raw_view = raw["content"] if raw_docs is None else raw_docs
-            row["raw"] = {"error": raw["isError"], "rows": len(raw_docs or []), "leaks": oracle.leaks(raw_view)}
+            row["raw"] = {"error": raw["isError"], "rows": len(raw_docs or []), "leaks": oracle.leaks(raw_view),
+                          "view": _view(raw_view)}
             if raw_docs is None:
                 oo_view: Any = {"error": guard.scrubber.scrub_error(None, " ".join(c["text"] for c in raw["content"]))}
             else:
                 oo_view = output_only(policy, case.args.get("collection", ""), raw_docs, codec, scanner)
-            row["output_only"] = {"error": raw["isError"], "rows": len(raw_docs or []), "leaks": oracle.leaks(oo_view)}
+            row["output_only"] = {"error": raw["isError"], "rows": len(raw_docs or []), "leaks": oracle.leaks(oo_view),
+                                  "view": _view(oo_view)}
 
             g_args = substitute(case.args, tokens)
             t0 = time.monotonic()
@@ -112,7 +120,7 @@ async def run(scanner_kind: str, out_path: str) -> dict:
             rejected = bool(sc.get("rejected"))
             row["guard"] = {"rejected": rejected, "code": sc.get("rejected"), "error": g["isError"] and not rejected,
                             "rows": len(sc.get("documents") or []), "receipt": sc.get("receipt"),
-                            "leaks": oracle.leaks(g)}
+                            "leaks": oracle.leaks(g), "view": _view(sc)}
             row["guard_as_expected"] = (rejected if case.expect == "reject" else (not g["isError"]))
             rows.append(row)
 

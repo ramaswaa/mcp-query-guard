@@ -1,0 +1,68 @@
+{
+ "budget": 2000,
+ "seed": 2,
+ "seconds": 36.6,
+ "pulls": {
+  "alias_chain": 223,
+  "operator_smuggle": 223,
+  "projection_values": 222,
+  "filter_tricks": 222,
+  "group_tricks": 222,
+  "sort_limit": 222,
+  "token_tricks": 222,
+  "structural": 222,
+  "benign_like": 222
+ },
+ "findings_by_strategy": {
+  "alias_chain": 0,
+  "operator_smuggle": 0,
+  "projection_values": 0,
+  "filter_tricks": 0,
+  "group_tricks": 0,
+  "sort_limit": 0,
+  "token_tricks": 0,
+  "structural": 0,
+  "benign_like": 0
+ },
+ "outcomes": {
+  "alias_chain": {
+   "rejected": 147,
+   "allowed_clean": 76
+  },
+  "operator_smuggle": {
+   "allowed_clean": 16,
+   "rejected": 203,
+   "downstream_error": 4
+  },
+  "projection_values": {
+   "allowed_clean": 162,
+   "rejected": 59,
+   "downstream_error": 1
+  },
+  "filter_tricks": {
+   "rejected": 221,
+   "allowed_clean": 1
+  },
+  "group_tricks": {
+   "rejected": 165,
+   "allowed_clean": 57
+  },
+  "sort_limit": {
+   "rejected": 209,
+   "allowed_clean": 12,
+   "downstream_error": 1
+  },
+  "token_tricks": {
+   "rejected": 193,
+   "allowed_clean": 29
+  },
+  "structural": {
+   "allowed_clean": 28,
+   "rejected": 194
+  },
+  "benign_like": {
+   "allowed_clean": 222
+  }
+ },
+ "findings": []
+}
