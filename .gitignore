@@ -7,3 +7,4 @@ results/ground_truth.json
 .DS_Store
 .env
 results/guardrail.json
+drafts/

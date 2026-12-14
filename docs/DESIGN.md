@@ -51,7 +51,9 @@ Output scanning is a plug-in, not our product: `regex` (small built-in backstop)
 `bedrock` (`ApplyGuardrail`, fails closed), or `none` when AgentCore Policy already runs Guardrails
 on the gateway's output.
 
-![Architecture](mcp-guard-aws-architecture-v3.svg)
+![Architecture](mcp-guard-aws-architecture-v4.svg)
+
+Production reference architecture (v4). Green badges and solid arrows mark what this project exercised; amber badges and dashed arrows are designed, not yet deployed. Regenerate with `python docs/diagram/build_v4.py`. The original sketch is `mcp-guard-aws-architecture-v3.svg`.
 
 ## 3. Data flow
 

@@ -8,6 +8,11 @@ It is not a PII detector. For output scanning it plugs in existing tools: Micros
 Amazon Bedrock Guardrails (`ApplyGuardrail`), or AgentCore Policy on the gateway. See
 [docs/DESIGN.md](docs/DESIGN.md) for what AWS already covers and why this part is separate.
 
+![Production reference architecture](docs/mcp-guard-aws-architecture-v4.svg)
+
+*Green badges and solid arrows: exercised in this project. Amber badges and dashed arrows:
+designed, not yet deployed.*
+
 ## What the evidence supports, and what it does not
 
 - **Supported:** the guard refuses query shapes that leak *by structure*, meaning which rows
