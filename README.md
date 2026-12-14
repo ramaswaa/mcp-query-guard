@@ -13,6 +13,11 @@ Amazon Bedrock Guardrails (`ApplyGuardrail`), or AgentCore Policy on the gateway
 *Green badges and solid arrows: exercised in this project. Amber badges and dashed arrows:
 designed, not yet deployed.*
 
+**One question, end to end** (steps 1–8 of the diagram above; drawn with [Archify](https://github.com/tt-a1i/archify),
+source in `docs/diagram/flow.sequence.json`):
+
+![Request flow](docs/mcp-guard-flow.svg)
+
 ## What the evidence supports, and what it does not
 
 - **Supported:** the guard refuses query shapes that leak *by structure*, meaning which rows

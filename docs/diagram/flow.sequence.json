@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "One question through MCP Query Guard: AI agent → MCP → MongoDB Atlas",
+    "subtitle": "Steps 1–8 of the reference architecture. The query is checked before it runs; the result is cleaned after.",
+    "output": "docs/mcp-guard-flow.html",
+    "quality_profile": "showcase",
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "user",
+      "label": "User",
+      "type": "frontend",
+      "icon": "person"
+    },
+    {
+      "id": "agent",
+      "label": "Agent",
+      "sublabel": "LangGraph",
+      "type": "backend"
+    },
+    {
+      "id": "llm",
+      "label": "Claude",
+      "sublabel": "Bedrock",
+      "type": "cloud",
+      "brand": "claude"
+    },
+    {
+      "id": "gw",
+      "label": "AgentCore GW",
+      "sublabel": "MCP endpoint",
+      "type": "cloud"
+    },
+    {
+      "id": "guard",
+      "label": "Query Guard",
+      "sublabel": "Lambda",
+      "type": "security"
+    },
+    {
+      "id": "mcp",
+      "label": "MongoDB MCP",
+      "sublabel": "read-only",
+      "type": "backend"
+    },
+    {
+      "id": "atlas",
+      "label": "Atlas",
+      "sublabel": "PrivateLink",
+      "type": "database",
+      "brand": "mongodb"
+    },
+    {
+      "id": "gr",
+      "label": "Guardrails",
+      "sublabel": "PII backstop",
+      "type": "security"
+    },
+    {
+      "id": "ops",
+      "label": "CloudWatch",
+      "sublabel": "audit",
+      "type": "messagebus"
+    }
+  ],
+  "segments": [
+    {
+      "from": 140,
+      "to": 255,
+      "label": "Ask"
+    },
+    {
+      "from": 275,
+      "to": 460,
+      "label": "Check the query before it runs"
+    },
+    {
+      "from": 480,
+      "to": 630,
+      "label": "Run read-only"
+    },
+    {
+      "from": 650,
+      "to": 800,
+      "label": "Clean the result"
+    },
+    {
+      "from": 820,
+      "to": 930,
+      "label": "Audit and answer"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "user",
+      "to": "agent",
+      "y": 160,
+      "label": "1 · question",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "agent",
+      "to": "llm",
+      "y": 200,
+      "label": "2 · reason, pick a tool"
+    },
+    {
+      "id": "m2r",
+      "from": "llm",
+      "to": "agent",
+      "y": 235,
+      "label": "aggregate(...)",
+      "variant": "return"
+    },
+    {
+      "id": "m3",
+      "from": "agent",
+      "to": "gw",
+      "y": 295,
+      "label": "3 · MCP tools/call",
+      "variant": "emphasis",
+      "payload": {
+        "summary": "The agent wrote this query itself",
+        "contentType": "application/json",
+        "sample": {
+          "collection": "customers",
+          "pipeline": [
+            {
+              "$group": {
+                "_id": "$county",
+                "avg": {
+                  "$avg": "$premium"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m4",
+      "from": "gw",
+      "to": "guard",
+      "y": 335,
+      "label": "4 · check lineage + policy",
+      "variant": "security"
+    },
+    {
+      "id": "m4x",
+      "from": "guard",
+      "to": "gw",
+      "y": 375,
+      "label": "leaks by structure → rejected",
+      "variant": "dashed",
+      "note": "sort by phone, regex on email: DB never called"
+    },
+    {
+      "id": "m4ok",
+      "from": "guard",
+      "to": "gw",
+      "y": 455,
+      "label": "allowed: limits added",
+      "variant": "return"
+    },
+    {
+      "id": "m5",
+      "from": "gw",
+      "to": "mcp",
+      "y": 495,
+      "label": "5 · MCP aggregate"
+    },
+    {
+      "id": "m5a",
+      "from": "mcp",
+      "to": "atlas",
+      "y": 535,
+      "label": "read-only query"
+    },
+    {
+      "id": "m5b",
+      "from": "atlas",
+      "to": "mcp",
+      "y": 575,
+      "label": "documents",
+      "variant": "return"
+    },
+    {
+      "id": "m5c",
+      "from": "mcp",
+      "to": "gw",
+      "y": 610,
+      "label": "MCP result",
+      "variant": "return"
+    },
+    {
+      "id": "m6",
+      "from": "gw",
+      "to": "guard",
+      "y": 665,
+      "label": "6 · scrub by lineage",
+      "variant": "security"
+    },
+    {
+      "id": "m6r",
+      "from": "guard",
+      "to": "gw",
+      "y": 705,
+      "label": "tokenised, small groups hidden",
+      "variant": "return"
+    },
+    {
+      "id": "m7",
+      "from": "gw",
+      "to": "gr",
+      "y": 745,
+      "label": "7 · PII check on output",
+      "variant": "security"
+    },
+    {
+      "id": "m7r",
+      "from": "gr",
+      "to": "gw",
+      "y": 780,
+      "label": "masked if anything slipped",
+      "variant": "return"
+    },
+    {
+      "id": "m8",
+      "from": "guard",
+      "to": "ops",
+      "y": 840,
+      "label": "8 · decision, never values"
+    },
+    {
+      "id": "m8b",
+      "from": "gw",
+      "to": "agent",
+      "y": 875,
+      "label": "safe result + receipt",
+      "variant": "return"
+    },
+    {
+      "id": "m9",
+      "from": "agent",
+      "to": "user",
+      "y": 910,
+      "label": "answer",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "agent",
+      "from": 160,
+      "to": 910
+    },
+    {
+      "participant": "gw",
+      "from": 295,
+      "to": 875
+    },
+    {
+      "participant": "guard",
+      "from": 335,
+      "to": 840
+    },
+    {
+      "participant": "mcp",
+      "from": 495,
+      "to": 610
+    }
+  ]
+}
