@@ -100,6 +100,13 @@ def arrow(pts, dashed=False, color="#232F3E", both=False, label=None, lx=None, l
         step(nx, ny, num)
 
 
+def pill(x, y, text="MCP"):
+    w = len(text) * 7.2 + 14
+    svg.append(f'<rect x="{x - w / 2}" y="{y - 10}" width="{w}" height="19" rx="9.5" fill="white" '
+               f'stroke="#8C4FFF" stroke-width="1.5"/>')
+    t(x, y + 4, text, size=11, weight="bold", fill="#6B2FD6")
+
+
 def step(x, y, n):
     svg.append(f'<circle cx="{x}" cy="{y}" r="11" fill="#232F3E"/>')
     t(x, y + 4.5, str(n), size=12, weight="bold", fill="white")
@@ -113,7 +120,8 @@ def build() -> str:
     svg.append(f'<rect width="{W}" height="{H}" fill="white"/>')
 
     # Title
-    t(30, 34, "MCP Query Guard: production reference architecture on AWS", size=22, weight="bold", anchor="start")
+    t(30, 34, "MCP Query Guard: AI agent → MCP → MongoDB Atlas, production reference architecture on AWS",
+      size=22, weight="bold", anchor="start")
     t(30, 56, "Query-aware lineage guard for AI agents reading MongoDB Atlas through MCP. "
               "Plain Python on the hot path, no LLM. Fail closed.", size=13.5, fill="#414750", anchor="start")
 
@@ -133,7 +141,7 @@ def build() -> str:
     # Managed AI lane
     group(255, 152, 1090, 196, "Managed services (regional)", "#01A88D", fill="#F2FBF9")
     node(360, 186, "Amazon Bedrock", ["Claude (agent model)"], "tested", icon_name="bedrock")
-    node(640, 186, "AgentCore Gateway", ["MCP endpoint · inbound IAM/OAuth", "per-session id header"], "designed",
+    node(640, 186, "AgentCore Gateway", ["MCP endpoint (streamable HTTP)", "IAM/OAuth · per-session id"], "designed",
          cat="ai", glyph="GW")
     node(930, 186, "AgentCore Policy + Guardrails", ["PII masking on tool I/O", "Cedar temporal limits"],
          "designed", icon_name="guardrails")
@@ -161,8 +169,8 @@ def build() -> str:
         "designed")
 
     # MCP server + endpoint
-    box(860, 470, 210, 150, "MongoDB MCP server", ["ECS Fargate · --readOnly", "read-only Atlas DB user",
-                                                   "export / logs / explain hidden"], "tested")
+    box(860, 470, 210, 150, "MongoDB MCP server", ["official server · ECS Fargate", "--readOnly, read-only DB user",
+                                                   "9 of 13 tools hidden by guard"], "tested")
     node(1240, 492, "PrivateLink endpoint", ["interface VPC endpoint", "to Atlas"], "designed", cat="net",
          glyph="PL")
     # probe monitor state
@@ -209,13 +217,17 @@ def build() -> str:
     step(390, 365, 2)
     arrow([(453, 470), (488, 470), (488, 360), (600, 360), (600, 324)], dashed=True)
     step(488, 410, 3)
+    pill(545, 360, "MCP tools/call")
     arrow([(640, 324), (640, 434)], dashed=True)
-    step(662, 360, 4)
+    pill(640, 341, "MCP")
+    step(677, 341, 4)
     arrow([(785, 509), (860, 540)], dashed=True)
     step(822, 545, 5)
+    pill(812, 498, "MCP")
     arrow([(1070, 545), (1212, 545)], dashed=True)
     arrow([(1268, 520), (1500, 300)], dashed=True, label="PrivateLink (TLS)", lx=1330, ly=455)
-    arrow([(860, 600), (785, 645)], dashed=True, label="raw docs", lx=848, ly=640)
+    arrow([(860, 600), (785, 645)], dashed=True)
+    pill(860, 650, "MCP result")
     step(838, 612, 6)
     arrow([(655, 612), (655, 584)], dashed=True)  # plan rebuilt from the original request
     arrow([(700, 300), (900, 300)], dashed=True)
@@ -232,7 +244,7 @@ def build() -> str:
     # Local deployment (tested) strip
     group(20, 1122, 1365, 100, "Alternative deployment (tested): local / non-AWS, same core", "#1E8E3E",
           fill="#F3FAF4")
-    lines(700, 1170, ["agent ─MCP stdio─▶ queryguard proxy (secrets from 0600 files, monitor in-process) "
+    lines(700, 1170, ["agent ─MCP (stdio)─▶ queryguard MCP proxy (secrets from 0600 files, monitor in-process) "
                       "─MCP─▶ MongoDB MCP server --readOnly ─TLS─▶ MongoDB Atlas or local MongoDB"],
           size=13, fill="#16191F")
     lines(700, 1194, ["121 tests · 40 hand-written attacks · 12,000 fuzz queries · 160 LLM attacks · "
@@ -245,11 +257,13 @@ def build() -> str:
     svg.append('<path d="M1420 1050 L1470 1050" stroke="#232F3E" stroke-width="1.7" stroke-dasharray="7 5" '
                'marker-end="url(#ah)"/>')
     t(1480, 1054, "designed, not yet deployed", size=11.5, anchor="start")
+    pill(1445, 1070, "MCP")
+    t(1480, 1074, "Model Context Protocol hop", size=11.5, anchor="start")
     steps = ["1 user asks   2 agent reasons with Claude", "3 tool call to gateway (IAM, session id)",
              "4 check query: allowlist, lineage, policy", "5 read-only query via MCP server → Atlas",
              "6 scrub results by lineage, tokenise", "7 Guardrails PII backstop on output",
              "8 audit, probe score, alert"]
-    lines(1420, 1080, steps, size=11, gap=17, anchor="start", fill="#414750")
+    lines(1420, 1100, steps, size=11, gap=16, anchor="start", fill="#414750")
 
     svg.append("</svg>")
     return "".join(svg)
